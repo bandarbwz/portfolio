@@ -19,15 +19,14 @@ const LanguageContext = createContext<LanguageContextValue>({
 const STORAGE_KEY = "portfolio-lang";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "ar" || saved === "en") {
-        return saved;
-      }
+  const [lang, setLangState] = useState<Lang>("ar");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "en") {
+      queueMicrotask(() => setLangState("en"));
     }
-    return "ar";
-  });
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
