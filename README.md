@@ -17,15 +17,15 @@ Cyberjaya, Malaysia
 
 I’m **Bandar K. Bawazir**, a Software Engineering student at City University Malaysia and a former Business Data Analyst at Sanad Seasons. I build web applications and practical AI tools, and won 1st Place at the **NMKKN AI Hackathon 2026** out of 10,000+ participants.
 
-## What’s Inside
+## What’s Inside (Single-Page Landing Page)
 
-- **Home (`/`)** — Quick intro, featured work, and hackathon highlight.
-- **About (`/about`)** — Background, education, technical & soft skills, and languages.
-- **Experience (`/experience`)** — Data analysis work, student leadership, and volunteering.
-- **Projects (`/projects`)** — **FinTwin**, **UniFlyleaf**, and **Smart Blood Bank Management System**.
-- **Achievements (`/achievements`)** — Hackathon awards and Dean’s List honors.
-- **Certificates (`/certificates`)** — Certifications from Tuwaiq Academy, Huawei, LinkedIn Learning, and E-Box.
-- **Contact (`/contact`)** — Direct email, phone, and social links.
+- **Hero (`#hero`)** — Intro, key highlights, and quick actions.
+- **About (`#about`)** — Background, education, technical & soft skills, and languages.
+- **Experience (`#experience`)** — Data analysis work, student leadership, and volunteering.
+- **Projects (`#projects`)** — **FinTwin**, **UniFlyleaf**, and **Smart Blood Bank Management System**.
+- **Achievements (`#achievements`)** — Hackathon awards and Dean’s List honors.
+- **Certificates (`#certificates`)** — Certifications from Tuwaiq Academy, Huawei, LinkedIn Learning, and E-Box.
+- **Contact (`#contact`)** — Direct email, phone, and social links.
 
 ## Tech Stack
 

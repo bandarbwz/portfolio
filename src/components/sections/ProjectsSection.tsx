@@ -1,15 +1,15 @@
 "use client";
 
-import { PageHeader } from "@/components/PageHeader";
+import { SectionHeading } from "@/components/SectionHeading";
 import { projects } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
-export default function ProjectsPage() {
+export function ProjectsSection() {
   const { lang } = useLanguage();
 
   return (
-    <div>
-      <PageHeader
+    <section id="projects">
+      <SectionHeading
         title={lang === "ar" ? "المشاريع" : "Projects"}
         subtitle={
           lang === "ar"
@@ -22,14 +22,14 @@ export default function ProjectsPage() {
         {projects.map((project) => (
           <article
             key={project.title}
-            className="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-5"
+            className="space-y-5 rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/50 sm:p-8"
           >
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <h2 className="font-display text-2xl font-bold text-foreground">
+                  <h3 className="font-display text-2xl font-bold text-foreground">
                     {project.title}
-                  </h2>
+                  </h3>
                   {project.highlight && (
                     <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
                       {project.highlight[lang]}
@@ -49,7 +49,7 @@ export default function ProjectsPage() {
               {project.description[lang]}
             </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <span
@@ -87,6 +87,6 @@ export default function ProjectsPage() {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

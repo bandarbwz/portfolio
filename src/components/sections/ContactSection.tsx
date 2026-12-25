@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { PageHeader } from "@/components/PageHeader";
+import { SectionHeading } from "@/components/SectionHeading";
 import { profile } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
-export default function ContactPage() {
+export function ContactSection() {
   const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
 
@@ -20,8 +20,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="space-y-10">
-      <PageHeader
+    <section id="contact" className="space-y-8">
+      <SectionHeading
         title={lang === "ar" ? "تواصل معي" : "Contact"}
         subtitle={
           lang === "ar"
@@ -31,7 +31,7 @@ export default function ContactPage() {
       />
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-surface p-6 space-y-3">
+        <div className="space-y-3 rounded-2xl border border-border bg-surface p-6">
           <p className="text-xs font-medium text-muted">
             {lang === "ar" ? "البريد الإلكتروني" : "Email"}
           </p>
@@ -61,13 +61,13 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-6 space-y-3">
+        <div className="space-y-3 rounded-2xl border border-border bg-surface p-6">
           <p className="text-xs font-medium text-muted">
             {lang === "ar" ? "رقم الجوال" : "Phone"}
           </p>
           <p
             dir="ltr"
-            className="font-display text-lg font-bold text-foreground text-start"
+            className="font-display text-start text-lg font-bold text-foreground"
           >
             {profile.phone}
           </p>
@@ -104,6 +104,6 @@ export default function ContactPage() {
           </p>
         </a>
       </div>
-    </div>
+    </section>
   );
 }

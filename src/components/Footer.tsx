@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { profile } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
@@ -40,9 +39,9 @@ export function Footer() {
           >
             {profile.email}
           </a>
-          <Link href="/contact" className="transition-colors hover:text-accent">
+          <a href="#contact" className="transition-colors hover:text-accent">
             {lang === "ar" ? "تواصل معي" : "Contact"}
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

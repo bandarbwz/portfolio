@@ -39,13 +39,13 @@ export const profile = {
 };
 
 export const navLinks = [
-  { href: "/", label: { ar: "البداية", en: "Home" } },
-  { href: "/about", label: { ar: "عنّي", en: "About" } },
-  { href: "/experience", label: { ar: "الخبرات", en: "Experience" } },
-  { href: "/projects", label: { ar: "المشاريع", en: "Projects" } },
-  { href: "/achievements", label: { ar: "الإنجازات", en: "Achievements" } },
-  { href: "/certificates", label: { ar: "الشهادات", en: "Certificates" } },
-  { href: "/contact", label: { ar: "تواصل", en: "Contact" } },
+  { href: "#hero", label: { ar: "البداية", en: "Home" } },
+  { href: "#about", label: { ar: "عنّي", en: "About" } },
+  { href: "#experience", label: { ar: "الخبرات", en: "Experience" } },
+  { href: "#projects", label: { ar: "المشاريع", en: "Projects" } },
+  { href: "#achievements", label: { ar: "الإنجازات", en: "Achievements" } },
+  { href: "#certificates", label: { ar: "الشهادات", en: "Certificates" } },
+  { href: "#contact", label: { ar: "تواصل", en: "Contact" } },
 ];
 
 export const aboutContent = {

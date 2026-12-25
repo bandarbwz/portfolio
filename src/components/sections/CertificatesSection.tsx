@@ -1,15 +1,15 @@
 "use client";
 
-import { PageHeader } from "@/components/PageHeader";
+import { SectionHeading } from "@/components/SectionHeading";
 import { certificates } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
-export default function CertificatesPage() {
+export function CertificatesSection() {
   const { lang } = useLanguage();
 
   return (
-    <div>
-      <PageHeader
+    <section id="certificates">
+      <SectionHeading
         title={lang === "ar" ? "الشهادات والدورات" : "Certificates & Courses"}
         subtitle={
           lang === "ar"
@@ -22,13 +22,13 @@ export default function CertificatesPage() {
         {certificates.map((cert, idx) => (
           <article
             key={idx}
-            className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 space-y-4"
+            className="flex flex-col justify-between space-y-4 rounded-2xl border border-border bg-surface p-6"
           >
             <div className="space-y-2">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="font-display text-lg font-bold text-foreground">
+                <h3 className="font-display text-lg font-bold text-foreground">
                   {cert.title[lang]}
-                </h2>
+                </h3>
                 <span className="shrink-0 text-xs font-medium text-accent">
                   {cert.date[lang]}
                 </span>
@@ -56,6 +56,6 @@ export default function CertificatesPage() {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,15 +1,15 @@
 "use client";
 
-import { PageHeader } from "@/components/PageHeader";
+import { SectionHeading } from "@/components/SectionHeading";
 import { experiences } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
-export default function ExperiencePage() {
+export function ExperienceSection() {
   const { lang } = useLanguage();
 
   return (
-    <div>
-      <PageHeader
+    <section id="experience">
+      <SectionHeading
         title={lang === "ar" ? "الخبرات والقيادة" : "Experience & Leadership"}
         subtitle={
           lang === "ar"
@@ -22,13 +22,13 @@ export default function ExperiencePage() {
         {experiences.map((exp, idx) => (
           <article
             key={idx}
-            className="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-4"
+            className="space-y-4 rounded-2xl border border-border bg-surface p-6 sm:p-8"
           >
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
               <div>
-                <h2 className="font-display text-xl font-bold text-foreground">
+                <h3 className="font-display text-xl font-bold text-foreground">
                   {exp.role[lang]}
-                </h2>
+                </h3>
                 <p className="mt-1 text-sm font-medium text-accent">
                   {exp.org[lang]}
                 </p>
@@ -47,6 +47,6 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
