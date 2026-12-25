@@ -1,0 +1,109 @@
+"use client";
+
+import { useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
+import { profile } from "@/data/portfolio";
+import { useLanguage } from "@/lib/i18n";
+
+export default function ContactPage() {
+  const { lang } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts
+    }
+  };
+
+  return (
+    <div className="space-y-10">
+      <PageHeader
+        title={lang === "ar" ? "تواصل معي" : "Contact"}
+        subtitle={
+          lang === "ar"
+            ? "متاح للتعاون في المشاريع التقنية، فرص التدريب، أو الحديث عن الأفكار الجديدة."
+            : "Open to collaborating on software and AI projects, internships, or new ideas."
+        }
+      />
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="rounded-2xl border border-border bg-surface p-6 space-y-3">
+          <p className="text-xs font-medium text-muted">
+            {lang === "ar" ? "البريد الإلكتروني" : "Email"}
+          </p>
+          <p className="font-display text-lg font-bold text-foreground">
+            {profile.email}
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-xl bg-foreground px-4 py-2 text-xs font-medium text-background transition-colors hover:bg-accent"
+            >
+              {lang === "ar" ? "إرسال رسالة" : "Send Email"}
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              {copied
+                ? lang === "ar"
+                  ? "تم النسخ"
+                  : "Copied"
+                : lang === "ar"
+                  ? "نسخ البريد"
+                  : "Copy Email"}
+            </button>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-surface p-6 space-y-3">
+          <p className="text-xs font-medium text-muted">
+            {lang === "ar" ? "رقم الجوال" : "Phone"}
+          </p>
+          <p
+            dir="ltr"
+            className="font-display text-lg font-bold text-foreground text-start"
+          >
+            {profile.phone}
+          </p>
+          <p className="text-xs text-muted">{profile.location[lang]}</p>
+        </div>
+
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent"
+        >
+          <p className="text-xs font-medium text-muted">LinkedIn</p>
+          <p className="mt-2 font-display text-lg font-bold text-foreground">
+            /in/bandarbawazir
+          </p>
+          <p className="mt-1 text-xs text-accent">
+            {lang === "ar" ? "فتح الحساب ←" : "Open Profile →"}
+          </p>
+        </a>
+
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent"
+        >
+          <p className="text-xs font-medium text-muted">GitHub</p>
+          <p className="mt-2 font-display text-lg font-bold text-foreground">
+            @bandarbwz
+          </p>
+          <p className="mt-1 text-xs text-accent">
+            {lang === "ar" ? "استعراض المستودعات ←" : "View Repositories →"}
+          </p>
+        </a>
+      </div>
+    </div>
+  );
+}
