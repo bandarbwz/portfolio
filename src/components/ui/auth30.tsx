@@ -47,6 +47,10 @@ export function Auth30({
   return (
     <div
       dir="ltr"
+      style={{
+        fontFamily:
+          '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif',
+      }}
       className={cn(
         "flex h-full w-full items-center justify-center px-4 py-4",
         className
@@ -69,7 +73,7 @@ export function Auth30({
               className={cn(
                 "size-3 rounded-full border border-[#ebe6dc]/60 transition-all duration-200",
                 index < effectiveLength
-                  ? "scale-110 border-[#ebe6dc] bg-[#ebe6dc]"
+                  ? "scale-110 border-[#ebe6dc] bg-[#ebe6dc] shadow-[0_0_8px_rgba(235,230,220,0.45)]"
                   : "bg-transparent"
               )}
             />
@@ -82,7 +86,7 @@ export function Auth30({
               key={digit}
               type="button"
               onClick={() => append(digit)}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-lg font-medium text-[#ebe6dc] backdrop-blur-md transition-all duration-150 hover:bg-white/20 active:scale-95 sm:size-12"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.09] text-lg font-normal text-[#ebe6dc] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22)] backdrop-blur-xl transition-all duration-150 hover:bg-white/[0.18] active:scale-95 sm:size-12"
             >
               {digit}
             </button>
@@ -93,9 +97,9 @@ export function Auth30({
               type="button"
               aria-label={labels.biometric}
               onClick={onUnlock}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#ebe6dc]/80 transition-all duration-150 hover:bg-white/15 hover:text-[#ebe6dc] active:scale-95 sm:size-12"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#ebe6dc]/80 transition-all duration-150 hover:bg-white/[0.12] hover:text-[#ebe6dc] active:scale-95 sm:size-12"
             >
-              <Fingerprint className="size-5" />
+              <Fingerprint className="size-5" strokeWidth={1.75} />
             </button>
           ) : (
             <span aria-hidden="true" />
@@ -104,7 +108,7 @@ export function Auth30({
           <button
             type="button"
             onClick={() => append("0")}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-lg font-medium text-[#ebe6dc] backdrop-blur-md transition-all duration-150 hover:bg-white/20 active:scale-95 sm:size-12"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.09] text-lg font-normal text-[#ebe6dc] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22)] backdrop-blur-xl transition-all duration-150 hover:bg-white/[0.18] active:scale-95 sm:size-12"
           >
             0
           </button>
@@ -113,10 +117,10 @@ export function Auth30({
             type="button"
             aria-label={labels.backspace}
             onClick={backspace}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#ebe6dc]/80 transition-all duration-150 hover:bg-white/15 hover:text-[#ebe6dc] active:scale-95 disabled:opacity-35 sm:size-12"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#ebe6dc]/80 transition-all duration-150 hover:bg-white/[0.12] hover:text-[#ebe6dc] active:scale-95 disabled:opacity-35 sm:size-12"
             disabled={pin.length === 0}
           >
-            <Delete className="size-5" />
+            <Delete className="size-5" strokeWidth={1.75} />
           </button>
         </div>
       </div>
