@@ -61,8 +61,8 @@ const PERSPECTIVE = 900;
 const MAX_STRETCH = 64;
 const FIRST_DELAY = 1100;
 const FLIP_DELAY = 700;
-const SWING_K = 28;
-const SWING_DAMP = 2.2;
+const SWING_K = 22;
+const SWING_DAMP = 2.4;
 const LAG = 0.12;
 const REEL_K = 220;
 const REEL_ZETA = 0.5;
@@ -449,11 +449,10 @@ function Band({ tone, tall }: { tone: string; tall?: boolean }) {
       aria-hidden="true"
       className={`absolute inset-x-0 top-0 block ${tone} ${tall ? "h-[4.3em]" : "h-[2.15em]"}`}
       style={{
-        background:
-          "repeating-linear-gradient(135deg, transparent 0 0.45em, rgba(255,255,255,0.08) 0.45em 0.56em), linear-gradient(145deg, #d4d6db 0%, #7c7e84 28%, #b5b7bd 55%, #63656b 84%, #c8cacf 100%)",
+        background: "currentColor",
       }}
     >
-      <span className="absolute inset-x-0 bottom-0 h-px bg-black/20" />
+      <span className="absolute inset-x-0 bottom-0 h-px bg-black/15" />
     </span>
   );
 }
@@ -520,10 +519,12 @@ const BadgeFaces = React.memo(function BadgeFaces({
   const digits = String(seed % 1000000000).padStart(9, "0");
   const variant = item.variant ?? "id";
 
+  const [failed, setFailed] = React.useState(false);
+
   const logoOnlyBackFace = (
     <span
       data-face="back"
-      className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[1em] pt-[2.2em] pb-[0.8em] text-card-foreground [backface-visibility:hidden]"
+      className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[0.85em] border border-border bg-card px-[1em] pt-[2.2em] pb-[0.8em] text-card-foreground [backface-visibility:hidden]"
       style={{ transform: "rotateY(180deg) translateZ(1px)" }}
     >
       <Band tone={tone} />
@@ -542,7 +543,6 @@ const BadgeFaces = React.memo(function BadgeFaces({
           maskSize: "contain",
         }}
       />
-      <Finish />
     </span>
   );
 
@@ -551,7 +551,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
       <>
         <span
           data-face="front"
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[1.35em] pt-[2.5em] pb-[1.1em] text-card-foreground [backface-visibility:hidden]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-background px-[1.35em] pt-[2.5em] pb-[1.1em] text-foreground [backface-visibility:hidden]"
           style={{ transform: "translateZ(1px)" }}
         >
           <Band tone={tone} />
@@ -568,13 +568,12 @@ const BadgeFaces = React.memo(function BadgeFaces({
             <span
               data-bio
               dir="auto"
-              className="my-auto block text-[0.8em] leading-[1.5] text-card-foreground"
+              className="my-auto block text-[0.8em] leading-[1.5] text-foreground"
             >
               {item.bio}
             </span>
           )}
           <span aria-hidden="true" className="h-[0.2em]" />
-          <Finish />
         </span>
         {logoOnlyBackFace}
       </>
@@ -587,40 +586,39 @@ const BadgeFaces = React.memo(function BadgeFaces({
       <>
         <span
           data-face="front"
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[1.05em] pt-[2.7em] pb-[0.85em] text-card-foreground [backface-visibility:hidden]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-foreground px-[1.05em] pt-[2.7em] pb-[0.85em] text-background [backface-visibility:hidden]"
           style={{ transform: "translateZ(1px)" }}
         >
           <Band tone={tone} />
           <Hole />
-          <span className="block border-b border-border pb-[0.4em] text-[0.66em] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+          <span className="block border-b border-background/20 pb-[0.4em] text-[0.66em] font-semibold tracking-[0.22em] text-background/70 uppercase">
             {item.role}
           </span>
           <span className="my-auto flex flex-col gap-[1.05em]">
             {eduList.map((edu, idx) => (
               <span key={idx} dir="auto" className="block space-y-[0.22em]">
-                <span className="block text-[0.58em] font-medium text-muted-foreground">
+                <span className="block text-[0.58em] font-medium text-background/70">
                   {edu.period}
                 </span>
-                <span className="block text-[0.8em] leading-[1.35] font-semibold text-card-foreground">
+                <span className="block text-[0.8em] leading-[1.35] font-semibold text-background">
                   {edu.degree}
                 </span>
-                <span className="block text-[0.66em] leading-[1.35] text-muted-foreground">
+                <span className="block text-[0.66em] leading-[1.35] text-background/75">
                   {edu.school}
                 </span>
               </span>
             ))}
           </span>
-          <span className="block w-full border-t border-dashed border-border pt-[0.45em]">
+          <span className="block w-full border-t border-dashed border-background/25 pt-[0.45em]">
             <svg
               aria-hidden="true"
               viewBox={`0 0 ${bars.width} 20`}
               preserveAspectRatio="none"
-              className="block h-[1.2em] w-full text-foreground/75"
+              className="block h-[1.2em] w-full text-background/80"
             >
               <path d={bars.d} fill="currentColor" />
             </svg>
           </span>
-          <Finish />
         </span>
         {logoOnlyBackFace}
       </>
@@ -631,20 +629,25 @@ const BadgeFaces = React.memo(function BadgeFaces({
     <>
       <span
         data-face="front"
-        className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]"
+        className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-border bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]"
         style={{ transform: "translateZ(1px)" }}
       >
         <Band tone={tone} tall />
         <Hole />
-        <span
-          className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
-          style={{
-            boxShadow:
-              "0 0.12em 0.35em color-mix(in oklab, var(--color-foreground) 14%, transparent)",
-          }}
-        >
+        <span className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]">
           <span className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-background/60">
             <Silhouette />
+            {item.image && !failed && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={item.image}
+                alt={item.name}
+                draggable={false}
+                decoding="async"
+                onError={() => setFailed(true)}
+                className="pointer-events-none absolute inset-0 block size-full select-none object-cover"
+              />
+            )}
           </span>
         </span>
         <span className="mt-[0.55em] block w-full truncate text-center text-[1.08em] leading-tight font-semibold">
@@ -671,7 +674,6 @@ const BadgeFaces = React.memo(function BadgeFaces({
             {digits}
           </span>
         </span>
-        <Finish />
       </span>
       {logoOnlyBackFace}
     </>
@@ -897,8 +899,8 @@ export function TeamLanyardRail({
           if (i !== s.drag) {
             const restoring = now > s.free;
             const ax = restoring
-              ? -130 * ((s.x[i] ?? 0) - (s.tx[i] ?? 0)) -
-                2 * Math.sqrt(130) * 0.86 * before
+              ? -72 * ((s.x[i] ?? 0) - (s.tx[i] ?? 0)) -
+                2 * Math.sqrt(72) * 0.82 * before
               : -3.2 * before;
             s.vx[i] = before + ax * h;
             s.x[i] = (s.x[i] ?? 0) + (s.vx[i] ?? 0) * h;
@@ -1577,8 +1579,8 @@ export function TeamLanyardRail({
   const centerIndex = size.carousel
     ? (active ?? carouselIndex)
     : null;
-  const line1 = person ? `${person.name} — ${person.role}` : caption;
-  const line2 = person ? (showingBack ? labels.back : labels.flip) : "";
+  const line1 = caption;
+  const line2 = "";
 
   return (
     <div

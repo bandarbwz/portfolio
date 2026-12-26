@@ -24,6 +24,7 @@ export function AboutSection() {
       lang === "ar"
         ? "جامعة سيتي الماليزية"
         : "City University of Malaysia",
+    image: "/images/bandar-avatar.jpg",
     tone: 1,
     drop: 8,
   };
