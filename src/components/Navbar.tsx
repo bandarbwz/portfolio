@@ -103,15 +103,17 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`group flex cursor-pointer items-center gap-3 py-1 font-medium text-[#ebe6dc] uppercase ${
-                lang === "ar" ? "text-xs tracking-normal" : "text-[11px] tracking-[0.22em]"
+              className={`group flex cursor-pointer items-center gap-3 py-1 font-medium text-[#ebe6dc] uppercase leading-none ${
+                lang === "ar"
+                  ? "text-[11px] tracking-normal"
+                  : "text-[10px] tracking-[0.24em]"
               }`}
               aria-expanded={menuOpen}
               aria-label="Toggle menu"
             >
               <span className="relative inline-block h-4 w-14 overflow-hidden text-right">
                 <span
-                  className={`absolute inset-0 flex items-center justify-end transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute inset-0 flex items-center justify-end leading-none transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen
                       ? "-translate-y-full opacity-0"
                       : "translate-y-0 opacity-100"
@@ -120,7 +122,7 @@ export function Navbar() {
                   {lang === "ar" ? "القائمة" : "MENU"}
                 </span>
                 <span
-                  className={`absolute inset-0 flex items-center justify-end transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute inset-0 flex items-center justify-end leading-none transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen
                       ? "translate-y-0 opacity-100"
                       : "translate-y-full opacity-0"
@@ -130,30 +132,30 @@ export function Navbar() {
                 </span>
               </span>
 
-              {/* Crisp integer-pixel 3-line asymmetric icon with smooth hover choreography */}
+              {/* Rounded-cap 3-line icon that morphs in-place into a centered × */}
               <span
-                className={`flex w-7 flex-col items-start gap-[5px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`relative block h-4 w-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   menuOpen ? "group-hover:rotate-90" : ""
                 }`}
                 aria-hidden="true"
               >
                 <span
-                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute left-0 block h-[2px] rounded-full bg-[#ebe6dc] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen
-                      ? "w-5 translate-y-[7px] rotate-45"
-                      : "w-5 group-hover:w-7"
+                      ? "top-1/2 left-1/2 w-4 -translate-x-1/2 -translate-y-1/2 rotate-45"
+                      : "top-[1px] w-5 group-hover:w-7"
                   }`}
                 />
                 <span
-                  className={`block h-[2px] bg-[#ebe6dc] transition-all delay-[60ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute top-1/2 left-0 block h-[2px] -translate-y-1/2 rounded-full bg-[#ebe6dc] transition-all delay-[60ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen ? "w-0 opacity-0" : "w-7 group-hover:w-4"
                   }`}
                 />
                 <span
-                  className={`block h-[2px] bg-[#ebe6dc] transition-all delay-[120ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute left-0 block h-[2px] rounded-full bg-[#ebe6dc] transition-all delay-[120ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen
-                      ? "w-5 -translate-y-[7px] -rotate-45"
-                      : "w-3.5 group-hover:w-6"
+                      ? "top-1/2 left-1/2 w-4 -translate-x-1/2 -translate-y-1/2 -rotate-45"
+                      : "bottom-[1px] w-3.5 group-hover:w-6"
                   }`}
                 />
               </span>
