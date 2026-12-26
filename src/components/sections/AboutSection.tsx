@@ -13,7 +13,9 @@ import { useLanguage } from "@/lib/i18n";
 export function AboutSection() {
   const { lang } = useLanguage();
   const aboutRef = useRef<HTMLDivElement>(null);
+  const bioRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(aboutRef, { once: true, amount: 0.15 });
+  const isBioInView = useInView(bioRef, { once: true, amount: 0.15 });
 
   const bandarBadge: LanyardMember = {
     id: "bandar-khaled",
@@ -90,13 +92,16 @@ export function AboutSection() {
       </div>
 
       {/* Card 1: Full-width Horizontal Bio Card */}
-      <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <div
+        ref={bioRef}
+        className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
+      >
         <TextEffect
           key={`about-bio-${lang}`}
           per="word"
           preset="blur"
-          delay={0.2}
-          trigger={isInView}
+          delay={0.1}
+          trigger={isBioInView}
           className="text-base leading-relaxed text-foreground sm:text-lg"
         >
           {lang === "ar"
