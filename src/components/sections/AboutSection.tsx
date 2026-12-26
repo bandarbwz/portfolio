@@ -13,12 +13,17 @@ import { useLanguage } from "@/lib/i18n";
 export function AboutSection() {
   const { lang } = useLanguage();
   const aboutRef = useRef<HTMLDivElement>(null);
-  const bioRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(aboutRef, { once: true, amount: 0.15 });
-  const isBioInView = useInView(bioRef, { once: true, amount: 0.15 });
+
+  const sharedLinks = [
+    { label: "Email", href: `mailto:${profile.email}` },
+    { label: "LinkedIn", href: profile.linkedin },
+    { label: "GitHub", href: profile.github },
+  ];
 
   const bandarBadge: LanyardMember = {
     id: "bandar-khaled",
+    variant: "id",
     name: lang === "ar" ? "بندر خالد" : "Bandar Khaled",
     role: lang === "ar" ? "هندسة البرمجيات" : "Software Engineering",
     team:
@@ -26,17 +31,43 @@ export function AboutSection() {
         ? "جامعة سيتي • ماليزيا"
         : "City University · Malaysia",
     tone: 1,
-    drop: 10,
+    drop: 8,
+    links: sharedLinks,
+  };
+
+  const bioBadge: LanyardMember = {
+    id: "about-bio",
+    variant: "bio",
+    name: lang === "ar" ? "بندر خالد" : "Bandar Khaled",
+    role: lang === "ar" ? "نبذة عني" : "About Me",
+    team: lang === "ar" ? "الهندسة والذكاء الاصطناعي" : "Web & AI Tools",
+    tone: 2,
+    drop: 18,
     bio:
       lang === "ar"
-        ? "أبني تطبيقات ويب متكاملة ومنتجات ذكاء اصطناعي."
-        : "Building full-stack web apps & AI-powered products.",
-    tags: ["Next.js", "TypeScript", "Python & AI"],
-    links: [
-      { label: "Email", href: `mailto:${profile.email}` },
-      { label: "LinkedIn", href: profile.linkedin },
-      { label: "GitHub", href: profile.github },
-    ],
+        ? "أنا بندر خالد، طالب هندسة برمجيات في جامعة سيتي ماليزيا ولدي خبرة في تحليل البيانات لدى مؤسسة سند المواسم. أركز على بناء تطبيقات ويب نظيفة ومرتكزة على المستخدم وأدوات ذكاء اصطناعي باستخدام React وTypeScript وPython وSupabase. أستمتع بتحويل الأفكار إلى منتجات عملية عبر الهاكاثونات والعمل الجماعي والتعلم المستمر."
+        : "I’m Bandar Khaled, a Software Engineering student at City University Malaysia with a background in data analysis at Sanad Seasons. I focus on building clean, user-centered web applications and AI tools using React, TypeScript, Python, and Supabase. I enjoy turning ideas into working products through hackathons, teamwork, and continuous learning.",
+    tags: ["React", "TypeScript", "Python", "Supabase"],
+    links: sharedLinks,
+  };
+
+  const educationBadge: LanyardMember = {
+    id: "education",
+    variant: "education",
+    name: lang === "ar" ? "التعليم" : "Education",
+    role: lang === "ar" ? "التعليم الأكاديمي" : "Education",
+    team:
+      lang === "ar"
+        ? "جامعة سيتي • ماليزيا"
+        : "City University · Malaysia",
+    tone: 3,
+    drop: 4,
+    education: aboutContent.education.map((edu) => ({
+      degree: edu.degree[lang],
+      school: edu.school[lang],
+      period: edu.period[lang],
+    })),
+    links: sharedLinks,
   };
 
   return (
@@ -64,18 +95,18 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Full-bleed metallic rail spanning edge-to-edge across the viewport */}
+      {/* Full-bleed metallic rail spanning edge-to-edge with 3 hanging cards */}
       <div
         dir="ltr"
         className="relative w-screen"
         style={{ marginInline: "calc(50% - 50vw)" }}
       >
         <TeamLanyardRail
-          items={[bandarBadge]}
+          items={[bandarBadge, bioBadge, educationBadge]}
           caption={
             lang === "ar"
-              ? "اسحب البطاقة أو اضغط لقلبها"
-              : "Pull the badge or click to flip it"
+              ? "اسحب أي بطاقة أو اضغط لقلبها"
+              : "Pull any badge or click to flip it"
           }
           labels={{
             flip:
@@ -91,41 +122,7 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Card 1: Full-width Horizontal Bio Card */}
-      <div
-        ref={bioRef}
-        className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
-      >
-        <TextEffect
-          key={`about-bio-${lang}`}
-          per="word"
-          preset="blur"
-          delay={0.1}
-          trigger={isBioInView}
-          className="text-base leading-relaxed text-foreground sm:text-lg"
-        >
-          {lang === "ar"
-            ? "أنا بندر خالد، طالب هندسة برمجيات في جامعة سيتي ماليزيا. أبني تطبيقات ويب متكاملة وأدوات ذكاء اصطناعي."
-            : "I am Bandar Khaled, Software Engineering student at City University Malaysia. I build full stack web apps and AI tools."}
-        </TextEffect>
-      </div>
-
-      {/* Card 2: Single Combined Education Card (no Dean's List Award, no GPA) */}
-      <div className="grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-2 sm:p-8">
-        {aboutContent.education.map((edu, idx) => (
-          <div key={idx} className="space-y-1.5">
-            <p className="text-xs font-medium text-muted">
-              {edu.period[lang]}
-            </p>
-            <h3 className="font-display text-base font-bold text-foreground">
-              {edu.degree[lang]}
-            </h3>
-            <p className="text-xs text-muted">{edu.school[lang]}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Card 3: Technical Skills & Languages */}
+      {/* Technical Skills & Languages */}
       <div className="grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 md:grid-cols-3">
         <div className="space-y-3 md:col-span-2">
           <h3 className="font-display text-sm font-bold text-foreground">

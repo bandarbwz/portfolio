@@ -7,13 +7,21 @@ export interface LanyardLink {
   href: string;
 }
 
+export interface LanyardEducationItem {
+  degree: string;
+  school: string;
+  period: string;
+}
+
 export interface LanyardMember {
   id: string;
+  variant?: "id" | "bio" | "education";
   name: string;
   role: string;
   team?: string;
   image?: string;
   bio?: string;
+  education?: LanyardEducationItem[];
   tags?: string[];
   links?: LanyardLink[];
   tone?: 1 | 2 | 3 | 4 | 5;
@@ -41,10 +49,10 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   labels?: TeamLanyardRailLabels;
 }
 
-const RATIO = 96 / 62;
-const MAX_W = 148;
-const MIN_RAIL_W = 100;
-const EM = 11.2;
+const RATIO = 1.42;
+const MAX_W = 230;
+const MIN_RAIL_W = 140;
+const EM = 14.5;
 const RAIL_PITCH_MIN = 1.16;
 const RAIL_PITCH_MAX = 1.62;
 const CAROUSEL_PITCH = 1.2;
@@ -156,8 +164,14 @@ function soft(distance: number, max: number) {
 }
 
 function geometry(W: number, items: LanyardMember[]) {
-  const u = W / MAX_W;
-  const H = W * RATIO;
+  const u = Math.min(1.3, W / 165);
+  const Ws = items.map((item) =>
+    item.variant === "bio" ? Math.round(W * 1.48) : W
+  );
+  const Hs = items.map((item, i) =>
+    item.variant === "bio" ? Math.round(W * 1.08) : Math.round((Ws[i] ?? W) * RATIO)
+  );
+  const H = Math.max(W * RATIO, ...Hs);
   const railR = Math.max(3, 4.2 * u);
   const railY = 14 + railR;
   const ring = 9 * u;
@@ -168,7 +182,7 @@ function geometry(W: number, items: LanyardMember[]) {
   const cordRest = 12 * u;
   const clipH = 13 * u;
   const clipW = 30 * u;
-  const base = 56 * u;
+  const base = 46 * u;
   const straps = items.map(
     (item, i) =>
       base + Math.max(0, item.drop ?? DROPS[i % DROPS.length] ?? 0) * u
@@ -176,7 +190,7 @@ function geometry(W: number, items: LanyardMember[]) {
   const reelTops = straps.map((len) => pivotY + len + crimp * 0.6);
   const clipTops = reelTops.map((top) => top + reel * 0.82 + cordRest);
   const cardTops = clipTops.map((top) => top + clipH * 0.62);
-  const pendulum = cardTops.map((top) => top + H / 2 - pivotY);
+  const pendulum = cardTops.map((top, i) => top + (Hs[i] ?? H) / 2 - pivotY);
   const restLength =
     pivotY +
     base +
@@ -186,10 +200,15 @@ function geometry(W: number, items: LanyardMember[]) {
     clipH * 0.62 +
     H / 2 -
     pivotY;
-  const bottom = Math.max(0, ...cardTops.map((top) => top + H));
+  const bottom = Math.max(
+    0,
+    ...cardTops.map((top, i) => top + (Hs[i] ?? H))
+  );
   return {
     W,
     H,
+    Ws,
+    Hs,
     u,
     railR,
     railY,
@@ -218,9 +237,26 @@ function layoutTargets(
   W: number,
   carousel: boolean,
   center: number | null,
-  count: number
+  count: number,
+  Ws?: number[]
 ) {
   if (!carousel) {
+    if (Ws && Ws.length === count && count > 1) {
+      const totalCards = Ws.reduce((sum, w) => sum + w, 0);
+      const gap = clamp(
+        (width - 64 - totalCards) / Math.max(1, count - 1),
+        18,
+        Math.max(24, W * 0.28)
+      );
+      const totalSpan = totalCards + gap * (count - 1);
+      let cursor = width / 2 - totalSpan / 2;
+      const xs = Ws.map((w) => {
+        const cx = cursor + w / 2;
+        cursor += w + gap;
+        return cx;
+      });
+      return { xs, total: 0 };
+    }
     const pitch = clamp(
       (width - 40 - W * 0.6) / Math.max(1, count),
       W * RAIL_PITCH_MIN,
@@ -479,7 +515,184 @@ const BadgeFaces = React.memo(function BadgeFaces({
   const qr = React.useMemo(() => qrPath(seed), [seed]);
   const bars = React.useMemo(() => barcode(seed), [seed]);
   const digits = String(seed % 1000000000).padStart(9, "0");
+  const tags = (item.tags ?? []).slice(0, 4);
   const links = (item.links ?? []).slice(0, 3);
+  const variant = item.variant ?? "id";
+
+  const backFace = (
+    <span
+      data-face="back"
+      className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1em] pt-[2.5em] pb-[0.8em] text-card-foreground [backface-visibility:hidden]"
+      style={{ transform: "rotateY(180deg) translateZ(1px)" }}
+    >
+      <Band tone={tone} />
+      <Hole />
+      <span className="flex flex-1 flex-col items-center justify-center gap-[0.55em]">
+        <span
+          aria-label="BK Logo"
+          className="block h-[2.8em] w-[4.4em] bg-foreground"
+          style={{
+            WebkitMaskImage: 'url("/images/bk-logo.png")',
+            maskImage: 'url("/images/bk-logo.png")',
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+          }}
+        />
+        {tags.length > 0 ? (
+          <span className="flex flex-wrap justify-center gap-[0.3em]">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="block rounded-full border border-border bg-background/60 px-[0.65em] py-[0.18em] text-[0.62em] leading-tight text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </span>
+        ) : (
+          item.team && (
+            <span className="block text-center text-[0.64em] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+              {item.team}
+            </span>
+          )
+        )}
+      </span>
+      <span className="flex items-end justify-between gap-[0.4em]">
+        {links.length > 0 ? (
+          <span
+            aria-hidden="true"
+            className="flex flex-col items-start gap-[0.08em] transition-opacity duration-150 motion-reduce:transition-none"
+            style={{ opacity: "var(--drawn, 1)" }}
+          >
+            {links.map((link) => (
+              <span key={link.label} className={LINK_ROW}>
+                <LinkIcon label={link.label} />
+                {link.label}
+              </span>
+            ))}
+          </span>
+        ) : (
+          <span />
+        )}
+        <svg
+          aria-hidden="true"
+          viewBox="-1 -1 23 23"
+          className="size-[3.1em] shrink-0 text-foreground"
+        >
+          <path d={qr} fill="currentColor" />
+        </svg>
+      </span>
+      <Finish />
+    </span>
+  );
+
+  if (variant === "bio") {
+    return (
+      <>
+        <span
+          data-face="front"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1.35em] pt-[2.7em] pb-[1.15em] text-card-foreground [backface-visibility:hidden]"
+          style={{ transform: "translateZ(1px)" }}
+        >
+          <Band tone={tone} />
+          <Hole />
+          <span className="flex items-center justify-between border-b border-border pb-[0.45em]">
+            <span className="text-[0.68em] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+              {item.role}
+            </span>
+            <span className="text-[0.62em] font-medium text-muted-foreground">
+              {item.name}
+            </span>
+          </span>
+          {item.bio && (
+            <span
+              data-bio
+              className="my-auto block text-[0.85em] leading-[1.52] text-card-foreground"
+            >
+              {item.bio}
+            </span>
+          )}
+          <span className="flex items-center justify-between border-t border-dashed border-border pt-[0.55em] text-[0.58em] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+            <span>{item.team}</span>
+            <span>{digits.slice(0, 6)}</span>
+          </span>
+          <Finish />
+        </span>
+        {backFace}
+        {[0, 1].map((side) => (
+          <span
+            key={side}
+            aria-hidden="true"
+            className="absolute inset-y-0 left-1/2 -ml-px block w-[2px] bg-border"
+            style={{
+              transform: `rotateY(${side ? -90 : 90}deg) translateZ(${side ? 0 : 0}px)`,
+            }}
+          />
+        ))}
+      </>
+    );
+  }
+
+  if (variant === "education") {
+    const eduList = item.education ?? [];
+    return (
+      <>
+        <span
+          data-face="front"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1em] pt-[2.7em] pb-[0.85em] text-card-foreground [backface-visibility:hidden]"
+          style={{ transform: "translateZ(1px)" }}
+        >
+          <Band tone={tone} />
+          <Hole />
+          <span className="block border-b border-border pb-[0.4em] text-[0.66em] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
+            {item.role}
+          </span>
+          <span className="my-auto flex flex-col gap-[0.85em]">
+            {eduList.map((edu, idx) => (
+              <span key={idx} className="block space-y-[0.18em]">
+                <span className="block text-[0.58em] font-medium text-muted-foreground">
+                  {edu.period}
+                </span>
+                <span className="block text-[0.82em] leading-[1.3] font-semibold text-card-foreground">
+                  {edu.degree}
+                </span>
+                <span className="block text-[0.66em] text-muted-foreground">
+                  {edu.school}
+                </span>
+              </span>
+            ))}
+          </span>
+          <span className="block w-full border-t border-dashed border-border pt-[0.45em]">
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 ${bars.width} 20`}
+              preserveAspectRatio="none"
+              className="block h-[1.2em] w-full text-foreground/75"
+            >
+              <path d={bars.d} fill="currentColor" />
+            </svg>
+          </span>
+          <Finish />
+        </span>
+        {backFace}
+        {[0, 1].map((side) => (
+          <span
+            key={side}
+            aria-hidden="true"
+            className="absolute inset-y-0 left-1/2 -ml-px block w-[2px] bg-border"
+            style={{
+              transform: `rotateY(${side ? -90 : 90}deg) translateZ(${side ? 0 : 0}px)`,
+            }}
+          />
+        ))}
+      </>
+    );
+  }
+
   return (
     <>
       <span
@@ -526,64 +739,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
         </span>
         <Finish />
       </span>
-      <span
-        data-face="back"
-        className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[0.85em] pt-[2.5em] pb-[0.75em] text-card-foreground [backface-visibility:hidden]"
-        style={{ transform: "rotateY(180deg) translateZ(1px)" }}
-      >
-        <Band tone={tone} />
-        <Hole />
-        <span className="flex flex-1 flex-col items-center justify-center gap-[0.45em]">
-          <span
-            aria-label="BK Logo"
-            className="block h-[2.8em] w-[4.4em] bg-foreground"
-            style={{
-              WebkitMaskImage: 'url("/images/bk-logo.png")',
-              maskImage: 'url("/images/bk-logo.png")',
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              WebkitMaskPosition: "center",
-              maskPosition: "center",
-              WebkitMaskSize: "contain",
-              maskSize: "contain",
-            }}
-          />
-          {item.bio && (
-            <span
-              data-bio
-              className="line-clamp-3 block text-center text-[0.68em] leading-[1.35] text-muted-foreground"
-            >
-              {item.bio}
-            </span>
-          )}
-        </span>
-        <span className="flex items-end justify-between gap-[0.4em]">
-          {links.length > 0 ? (
-            <span
-              aria-hidden="true"
-              className="flex flex-col items-start gap-[0.08em] transition-opacity duration-150 motion-reduce:transition-none"
-              style={{ opacity: "var(--drawn, 1)" }}
-            >
-              {links.map((link) => (
-                <span key={link.label} className={LINK_ROW}>
-                  <LinkIcon label={link.label} />
-                  {link.label}
-                </span>
-              ))}
-            </span>
-          ) : (
-            <span />
-          )}
-          <svg
-            aria-hidden="true"
-            viewBox="-1 -1 23 23"
-            className="size-[3.2em] shrink-0 text-foreground"
-          >
-            <path d={qr} fill="currentColor" />
-          </svg>
-        </span>
-        <Finish />
-      </span>
+      {backFace}
       {[0, 1].map((side) => (
         <span
           key={side}
@@ -735,10 +891,10 @@ export function TeamLanyardRail({
     if (!stage) return;
     const measure = (width: number) => {
       const n = Math.max(1, live.current.count);
-      const railW = Math.min(MAX_W, (width - 40) / (n * RAIL_PITCH_MIN + 0.4));
+      const railW = Math.min(MAX_W, (width - 64) / (n * 1.32));
       const carousel = railW < MIN_RAIL_W;
       const W =
-        Math.round((carousel ? clamp(width * 0.4, 110, 140) : railW) * 4) / 4;
+        Math.round((carousel ? clamp(width * 0.48, 160, 210) : railW) * 4) / 4;
       setSize((old) =>
         Math.abs(old.width - width) < 0.5 &&
         old.carousel === carousel &&
@@ -761,7 +917,9 @@ export function TeamLanyardRail({
     const g = live.current.geo;
     const slot = slots.current[i];
     if (!slot) return;
-    slot.style.transform = `translate3d(${((s.x[i] ?? 0) - g.W / 2).toFixed(2)}px,0,0)`;
+    const cardW = g.Ws[i] ?? g.W;
+    const cardH = g.Hs[i] ?? g.H;
+    slot.style.transform = `translate3d(${((s.x[i] ?? 0) - cardW / 2).toFixed(2)}px,0,0)`;
     const sw = s.sw[i] ?? 0;
     const swing = swings.current[i];
     if (swing) swing.style.transform = `rotate(${sw.toFixed(3)}deg)`;
@@ -786,7 +944,7 @@ export function TeamLanyardRail({
     }
     const shadow = shadows.current[i];
     if (shadow) {
-      shadow.style.transform = `translate3d(${(g.W * 0.045 + lift * 3 * g.u).toFixed(2)}px,${(g.H * 0.03 + lift * 7 * g.u).toFixed(2)}px,0) scale(${(Math.max(0.12, facing) * (1 + 0.03 * lift + 0.05 * pop)).toFixed(3)},${(1 + 0.03 * lift + 0.05 * pop).toFixed(3)})`;
+      shadow.style.transform = `translate3d(${(cardW * 0.045 + lift * 3 * g.u).toFixed(2)}px,${(cardH * 0.03 + lift * 7 * g.u).toFixed(2)}px,0) scale(${(Math.max(0.12, facing) * (1 + 0.03 * lift + 0.05 * pop)).toFixed(3)},${(1 + 0.03 * lift + 0.05 * pop).toFixed(3)})`;
       shadow.style.opacity = (0.72 + 0.28 * lift).toFixed(3);
     }
     const layer = linkLayers.current[i];
@@ -1063,7 +1221,8 @@ export function TeamLanyardRail({
       size.W,
       size.carousel,
       center,
-      count
+      count,
+      geo.Ws
     );
     L.cyclic = total > 0;
     const fresh = s.x.length !== count || s.carousel !== size.carousel;
@@ -1242,7 +1401,8 @@ export function TeamLanyardRail({
       L.size.W,
       L.size.carousel,
       L.size.carousel ? (L.active ?? L.carouselIndex) : null,
-      L.count
+      L.count,
+      L.geo.Ws
     );
     for (let i = 0; i < L.count; i++)
       s.tx[i] = (xs[i] ?? 0) + (L.size.carousel ? pointer.current.swipe : 0);
@@ -1273,13 +1433,15 @@ export function TeamLanyardRail({
     let best = null as number | null;
     let distance = Infinity;
     for (let i = 0; i < live.current.count; i++) {
+      const cardW = g.Ws[i] ?? g.W;
+      const cardH = g.Hs[i] ?? g.H;
       if (
         y >
-        (g.cardTops[i] ?? 0) + g.H + Math.max(0, s.st[i] ?? 0) + 8
+        (g.cardTops[i] ?? 0) + cardH + Math.max(0, s.st[i] ?? 0) + 8
       )
         continue;
       const d = Math.abs(x - (s.x[i] ?? 0));
-      if (d < g.W / 2 + 6 && d < distance) {
+      if (d < cardW / 2 + 6 && d < distance) {
         best = i;
         distance = d;
       }
@@ -1579,6 +1741,9 @@ export function TeamLanyardRail({
             TONES[((item.tone ?? (i % 5) + 1) - 1) % TONES.length] ?? TONES[0];
           const isActive = active === i;
           const isFlipped = flipped === i;
+          const cardW = g.Ws[i] ?? W;
+          const cardH = g.Hs[i] ?? g.H;
+          const cardBase = item.variant === "bio" ? cardW / 21 : cardW / EM;
           const strap = g.straps[i] ?? 0;
           const reelTop = g.reelTops[i] ?? 0;
           const clipTop = g.clipTops[i] ?? 0;
@@ -1593,7 +1758,7 @@ export function TeamLanyardRail({
               data-lanyard={i}
               className={`pointer-events-none absolute top-0 left-0 ${tone}`}
               style={{
-                width: W,
+                width: cardW,
                 height: g.height,
                 zIndex: isFlipped ? 40 : isActive ? 30 : 10 + i,
               }}
@@ -1602,7 +1767,7 @@ export function TeamLanyardRail({
                 aria-hidden="true"
                 className="absolute block rounded-full"
                 style={{
-                  left: W / 2 - 4.5 * g.u,
+                  left: cardW / 2 - 4.5 * g.u,
                   top: g.railY - g.ring,
                   width: 9 * g.u,
                   height: g.ring * 2,
@@ -1617,7 +1782,7 @@ export function TeamLanyardRail({
                 }}
                 data-swing
                 className="absolute inset-0 block"
-                style={{ transformOrigin: `${W / 2}px ${g.pivotY}px` }}
+                style={{ transformOrigin: `${cardW / 2}px ${g.pivotY}px` }}
               >
                 <span
                   ref={(node) => {
@@ -1631,7 +1796,7 @@ export function TeamLanyardRail({
                   <span
                     className="absolute block bg-black/25 blur-[2px]"
                     style={{
-                      left: W / 2 - g.strapW / 2 + 3 * g.u,
+                      left: cardW / 2 - g.strapW / 2 + 3 * g.u,
                       top: g.pivotY + 3,
                       width: g.strapW,
                       height: strap,
@@ -1640,7 +1805,7 @@ export function TeamLanyardRail({
                   <span
                     className="absolute block"
                     style={{
-                      left: W / 2 - g.strapW / 2,
+                      left: cardW / 2 - g.strapW / 2,
                       top: g.pivotY - 2,
                       width: g.strapW,
                       height: strap + 2,
@@ -1665,7 +1830,7 @@ export function TeamLanyardRail({
                     aria-hidden="true"
                     className="absolute overflow-visible"
                     style={{
-                      left: W / 2 - g.strapW * 0.75,
+                      left: cardW / 2 - g.strapW * 0.75,
                       top: g.pivotY - 4 * g.u,
                       width: g.strapW * 1.5,
                       height: 8 * g.u,
@@ -1693,7 +1858,7 @@ export function TeamLanyardRail({
                   <span
                     className="absolute block rounded-[2px]"
                     style={{
-                      left: W / 2 - g.strapW / 2 - 1.5,
+                      left: cardW / 2 - g.strapW / 2 - 1.5,
                       top: g.pivotY + strap - g.crimp * 0.4,
                       width: g.strapW + 3,
                       height: g.crimp,
@@ -1705,7 +1870,7 @@ export function TeamLanyardRail({
                   <span
                     className="absolute block rounded-full"
                     style={{
-                      left: W / 2 - g.reel / 2,
+                      left: cardW / 2 - g.reel / 2,
                       top: reelTop,
                       width: g.reel,
                       height: g.reel,
@@ -1727,7 +1892,7 @@ export function TeamLanyardRail({
                     }}
                     className="absolute block w-[1.5px] bg-foreground/60"
                     style={{
-                      left: W / 2 - 0.75,
+                      left: cardW / 2 - 0.75,
                       top: reelTop + g.reel * 0.82,
                       height: g.cordRest,
                       transformOrigin: "50% 0",
@@ -1742,9 +1907,9 @@ export function TeamLanyardRail({
                   className="absolute left-0 block"
                   style={{
                     top: clipTop,
-                    width: W,
-                    height: cardOffset + g.H,
-                    transformOrigin: `${W / 2}px 0px`,
+                    width: cardW,
+                    height: cardOffset + cardH,
+                    transformOrigin: `${cardW / 2}px 0px`,
                   }}
                 >
                   <span
@@ -1752,8 +1917,8 @@ export function TeamLanyardRail({
                     className="absolute left-0 block"
                     style={{
                       top: cardOffset,
-                      width: W,
-                      height: g.H,
+                      width: cardW,
+                      height: cardH,
                       filter: `blur(${Math.max(4, 8 * g.u).toFixed(1)}px)`,
                     }}
                   >
@@ -1780,9 +1945,9 @@ export function TeamLanyardRail({
                     className="pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     style={{
                       top: cardOffset,
-                      width: W,
-                      height: g.H,
-                      fontSize: base,
+                      width: cardW,
+                      height: cardH,
+                      fontSize: cardBase,
                     }}
                     onFocus={() => {
                       setFocusIndex(i);
@@ -1866,9 +2031,9 @@ export function TeamLanyardRail({
                       className="pointer-events-none absolute left-0 transition-opacity duration-150 motion-reduce:transition-none"
                       style={{
                         top: cardOffset,
-                        width: W,
-                        height: g.H,
-                        fontSize: base,
+                        width: cardW,
+                        height: cardH,
+                        fontSize: cardBase,
                         opacity: 0,
                         visibility: "hidden",
                       }}
