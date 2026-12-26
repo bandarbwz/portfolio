@@ -8,7 +8,7 @@ export function AboutSection() {
   const { lang } = useLanguage();
 
   return (
-    <section id="about" className="space-y-10">
+    <section id="about" className="-mt-16 space-y-10 md:-mt-28">
       <SectionHeading title={lang === "ar" ? "عنّي" : "About"} />
 
       <div className="space-y-5">
