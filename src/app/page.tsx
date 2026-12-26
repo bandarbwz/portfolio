@@ -8,7 +8,7 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 
 export default function HomePage() {
   return (
-    <div className="space-y-24 pb-8">
+    <div className="space-y-16 pb-8">
       <HeroSection />
       <AboutSection />
       <ExperienceSection />

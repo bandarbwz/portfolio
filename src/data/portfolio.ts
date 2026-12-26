@@ -51,12 +51,12 @@ export const navLinks = [
 export const aboutContent = {
   paragraphs: [
     {
-      ar: "أنا بندر خالد، طالب بكالوريوس هندسة برمجيات في جامعة سيتي بماليزيا. أهتم بتطوير تطبيقات الويب وبناء أدوات ذكاء اصطناعي عملية تخدم المستخدم بشكل مباشر، وأفضل دائماً التعلم بالتطبيق والعمل مع فرق متكاملة.",
-      en: "I’m Bandar Khaled, a Software Engineering undergraduate at City University Malaysia. I enjoy building web applications and practical AI tools that solve real problems, and I learn best by shipping projects and working with dedicated teams.",
+      ar: "أنا بندر خالد، طالب هندسة برمجيات في جامعة سيتي بماليزيا. أبني تطبيقات ويب متكاملة ومنتجات مدعومة بالذكاء الاصطناعي باستخدام React وTypeScript وPython، مع تركيز على التصميم النظيف والأثر الحقيقي.",
+      en: "I’m Bandar Khaled, a Software Engineering student at City University Malaysia. I build full-stack web apps and AI-powered products with React, TypeScript, and Python, focusing on clean design and real-world impact.",
     },
     {
-      ar: "بدأت تجربتي المهنية كمحلل بيانات في مؤسسة سند المواسم للدعاية والإعلان بالسعودية، وهناك تعاملت مع بيانات العمل اليومية ونظمتها وحولتها إلى تقارير ولوحات واضحة تساعد الفريق في اتخاذ قراراته. اليوم أجمع بين هذا الأساس في البيانات وبين تطوير الأنظمة باستخدام Python وTypeScript وReact.",
-      en: "I started my practical journey as a Business Data Analyst at Sanad Seasons in Saudi Arabia, where I cleaned, organized, and turned raw business data into clear reports and dashboards. Today, I combine that data foundation with full-stack development using Python, TypeScript, and React.",
+      ar: "عملت سابقاً كمحلل بيانات أعمال في مؤسسة سند المواسم، حيث حوّلت البيانات الخام إلى تقارير ورؤى واضحة. واليوم أنقل هذه العقلية التحليلية إلى تطوير البرمجيات والعمل ضمن فرق.",
+      en: "Previously, I worked as a Business Data Analyst at Sanad Seasons, where I turned raw business data into clear reports and insights. Today, I bring that analytical mindset into software development and team projects.",
     },
   ],
   education: [

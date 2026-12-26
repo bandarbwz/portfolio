@@ -1,7 +1,7 @@
 "use client";
 
 import { SectionHeading } from "@/components/SectionHeading";
-import { aboutContent, profile } from "@/data/portfolio";
+import { aboutContent } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
 export function AboutSection() {
@@ -9,14 +9,7 @@ export function AboutSection() {
 
   return (
     <section id="about" className="space-y-10">
-      <SectionHeading
-        title={lang === "ar" ? "عنّي" : "About"}
-        subtitle={
-          lang === "ar"
-            ? "نبذة عن رحلتي الدراسية والعملية في هندسة البرمجيات والبيانات."
-            : "A brief look at my academic and practical background in software and data."
-        }
-      />
+      <SectionHeading title={lang === "ar" ? "عنّي" : "About"} />
 
       <div className="space-y-5">
         {aboutContent.paragraphs.map((p, idx) => (
@@ -27,10 +20,6 @@ export function AboutSection() {
             {p[lang]}
           </p>
         ))}
-
-        <blockquote className="font-serif border-s-2 border-accent ps-4 pt-1 text-base italic text-muted">
-          {profile.quote[lang]}
-        </blockquote>
       </div>
 
       <div className="space-y-4">
