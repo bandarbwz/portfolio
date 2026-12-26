@@ -7,14 +7,14 @@ export function HeroSection() {
   const { lang } = useLanguage();
 
   return (
-    <section id="hero" className="overflow-hidden">
+    <section id="hero">
       <ContainerScroll
         titleComponent={
-          <div className="space-y-3 pb-10 md:pb-14">
-            <p className="font-sans text-xl font-medium tracking-wide text-muted md:text-2xl">
+          <div className="space-y-2 pb-6 md:pb-8">
+            <p className="font-sans text-lg font-medium tracking-wide text-muted md:text-2xl">
               {lang === "ar" ? "هندسة البرمجيات" : "Software Engineering"}
             </p>
-            <h1 className="font-display text-4xl leading-none font-bold tracking-tight text-foreground sm:text-6xl md:text-[5.25rem]">
+            <h1 className="font-display text-4xl leading-none font-bold tracking-tight text-foreground sm:text-6xl md:text-[5rem]">
               {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
             </h1>
           </div>
