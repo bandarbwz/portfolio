@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f2ec;
-  --surface: #ebe6dc;
+  --background: #e4e0d8;
+  --surface: #d8d3c9;
   --foreground: #171615;
   --muted: #5e5953;
   --accent: #171615;
-  --border: #d6cfc2;
+  --border: #c5bfb4;
 }
 
 @theme inline {
@@ -37,30 +37,29 @@ body {
   font-family: var(--font-sans);
 }
 
-@keyframes bk-shimmer {
-  0% {
-    background-position: 0% 50%;
+@keyframes bk-glint {
+  0%,
+  55% {
+    background-position: 180% 0;
   }
-  50% {
-    background-position: 100% 50%;
-  }
+  85%,
   100% {
-    background-position: 0% 50%;
+    background-position: -80% 0;
   }
 }
 
 .bk-logo-shimmer {
   background: linear-gradient(
-    110deg,
+    125deg,
     #171615 0%,
-    #5a1d24 22%,
-    #9e3b2e 40%,
-    #d6b08c 50%,
-    #9e3b2e 60%,
-    #5a1d24 78%,
+    #171615 44%,
+    #5e5953 48%,
+    #ebe6dc 50%,
+    #5e5953 52%,
+    #171615 56%,
     #171615 100%
   );
-  background-size: 280% 280%;
+  background-size: 300% 100%;
   -webkit-mask-image: url("/images/bk-logo.png");
   mask-image: url("/images/bk-logo.png");
   -webkit-mask-size: contain;
@@ -69,19 +68,22 @@ body {
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  animation: bk-shimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 1px 4px rgba(23, 22, 21, 0.14));
+  animation: bk-glint 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .bk-logo-shimmer-light {
   background: linear-gradient(
-    110deg,
-    #f5f2ec 0%,
-    #d6b08c 35%,
-    #ffffff 50%,
-    #d6b08c 65%,
-    #f5f2ec 100%
+    125deg,
+    #ebe6dc 0%,
+    #ebe6dc 44%,
+    #d6cfc2 48%,
+    #f5f2ec 50%,
+    #d6cfc2 52%,
+    #ebe6dc 56%,
+    #ebe6dc 100%
   );
-  background-size: 260% 260%;
+  background-size: 300% 100%;
   -webkit-mask-image: url("/images/bk-logo.png");
   mask-image: url("/images/bk-logo.png");
   -webkit-mask-size: contain;
@@ -90,5 +92,6 @@ body {
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  animation: bk-shimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 1px 6px rgba(245, 242, 236, 0.18));
+  animation: bk-glint 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }

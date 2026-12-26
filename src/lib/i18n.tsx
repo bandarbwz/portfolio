@@ -44,8 +44,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       setLangState(next);
       window.setTimeout(() => {
         setIsSwitching(false);
-      }, 60);
-    }, 220);
+      }, 40);
+    }, 180);
   };
 
   const toggleLang = () => setLang(lang === "ar" ? "en" : "ar");
@@ -53,8 +53,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggleLang, isSwitching }}>
       <div
-        className={`transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isSwitching ? "opacity-0" : "opacity-100"
+        className={`transition-all duration-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isSwitching
+            ? "opacity-75 blur-[2px]"
+            : "opacity-100 blur-0"
         }`}
       >
         {children}

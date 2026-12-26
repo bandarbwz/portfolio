@@ -50,7 +50,7 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          {/* Compact BK Logo only with continuous multi-tone shimmer */}
+          {/* Compact BK Logo only with monochrome specular glint */}
           <a
             href="#hero"
             onClick={() => setMenuOpen(false)}
@@ -81,7 +81,7 @@ export function Navbar() {
               <span
                 aria-hidden="true"
                 className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  menuOpen ? "bg-[#f5f2ec]" : "bg-foreground"
+                  menuOpen ? "bg-[#ebe6dc]" : "bg-foreground"
                 } ${lang === "ar" ? "translate-x-full" : "translate-x-0"}`}
               />
               <button
@@ -93,7 +93,7 @@ export function Navbar() {
                       ? "text-[#171615]"
                       : "text-background"
                     : menuOpen
-                      ? "text-[#a8a29a] hover:text-[#f5f2ec]"
+                      ? "text-[#a8a29a] hover:text-[#ebe6dc]"
                       : "text-muted hover:text-foreground"
                 }`}
               >
@@ -108,7 +108,7 @@ export function Navbar() {
                       ? "text-[#171615]"
                       : "text-background"
                     : menuOpen
-                      ? "text-[#a8a29a] hover:text-[#f5f2ec]"
+                      ? "text-[#a8a29a] hover:text-[#ebe6dc]"
                       : "text-muted hover:text-foreground"
                 }`}
               >
@@ -116,17 +116,17 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* Hodos-style MENU / CLOSE trigger with smooth crossfade */}
+            {/* Hodos-style MENU / القائمة trigger with smooth crossfade */}
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`group flex cursor-pointer items-center gap-3 py-1 text-[11px] font-medium tracking-[0.22em] uppercase transition-colors duration-500 ${
-                menuOpen ? "text-[#f5f2ec]" : "text-foreground"
-              }`}
+              className={`group flex cursor-pointer items-center gap-3 py-1 text-[11px] font-medium uppercase transition-colors duration-500 ${
+                lang === "ar" ? "tracking-normal text-xs" : "tracking-[0.22em]"
+              } ${menuOpen ? "text-[#ebe6dc]" : "text-foreground"}`}
               aria-expanded={menuOpen}
               aria-label="Toggle menu"
             >
-              <span className="relative inline-block h-4 w-13 overflow-hidden text-right">
+              <span className="relative inline-block h-4 w-14 overflow-hidden text-right">
                 <span
                   className={`absolute inset-0 flex items-center justify-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     menuOpen
@@ -134,7 +134,7 @@ export function Navbar() {
                       : "translate-y-0 opacity-100"
                   }`}
                 >
-                  MENU
+                  {lang === "ar" ? "القائمة" : "MENU"}
                 </span>
                 <span
                   className={`absolute inset-0 flex items-center justify-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -143,7 +143,7 @@ export function Navbar() {
                       : "translate-y-full opacity-0"
                   }`}
                 >
-                  CLOSE
+                  {lang === "ar" ? "إغلاق" : "CLOSE"}
                 </span>
               </span>
 
@@ -155,19 +155,19 @@ export function Navbar() {
                 <span
                   className={`block h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     menuOpen
-                      ? "w-5 translate-y-[6.5px] rotate-45 bg-[#f5f2ec]"
+                      ? "w-5 translate-y-[6.5px] rotate-45 bg-[#ebe6dc]"
                       : "w-5 bg-foreground"
                   }`}
                 />
                 <span
                   className={`block h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    menuOpen ? "w-0 opacity-0 bg-[#f5f2ec]" : "w-7 bg-foreground"
+                    menuOpen ? "w-0 opacity-0 bg-[#ebe6dc]" : "w-7 bg-foreground"
                   }`}
                 />
                 <span
                   className={`block h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     menuOpen
-                      ? "w-5 -translate-y-[6.5px] -rotate-45 bg-[#f5f2ec]"
+                      ? "w-5 -translate-y-[6.5px] -rotate-45 bg-[#ebe6dc]"
                       : "w-3.5 bg-foreground"
                   }`}
                 />
@@ -179,7 +179,7 @@ export function Navbar() {
 
       {/* Rich Dark Editorial Curtain Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#171615] px-6 pt-28 pb-10 text-[#f5f2ec] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#171615] px-6 pt-28 pb-10 text-[#ebe6dc] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-6 opacity-0"
@@ -212,10 +212,10 @@ export function Navbar() {
                       active ? "bg-[#22201e]/80" : ""
                     }`}
                   >
-                    <span className="font-display text-2xl font-bold tracking-tight text-[#f5f2ec] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
+                    <span className="font-display text-2xl font-bold tracking-tight text-[#ebe6dc] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
                       {item.label[lang]}
                     </span>
-                    <span className="text-sm text-[#9c958d] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-[#f5f2ec]">
+                    <span className="text-sm text-[#9c958d] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-[#ebe6dc]">
                       {lang === "ar" ? "←" : "→"}
                     </span>
                   </a>
@@ -232,7 +232,7 @@ export function Navbar() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-300 hover:text-[#f5f2ec]"
+              className="transition-colors duration-300 hover:text-[#ebe6dc]"
             >
               LinkedIn
             </a>
@@ -240,7 +240,7 @@ export function Navbar() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-300 hover:text-[#f5f2ec]"
+              className="transition-colors duration-300 hover:text-[#ebe6dc]"
             >
               GitHub
             </a>
