@@ -10,9 +10,9 @@ import {
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bandar K. Bawazir | بندر خالد باوزير",
+  title: "Bandar Khaled | بندر خالد",
   description:
-    "Software Engineering, Data Science & AI Portfolio — Bandar K. Bawazir",
+    "Software Engineering, Data Science & AI Portfolio — Bandar Khaled",
 };
 
 export default function RootLayout({

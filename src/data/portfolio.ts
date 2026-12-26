@@ -5,12 +5,12 @@ export type LocalizedText = {
 
 export const profile = {
   name: {
-    ar: "بندر خالد باوزير",
-    en: "Bandar K. Bawazir",
+    ar: "بندر خالد",
+    en: "Bandar Khaled",
   },
   shortName: {
-    ar: "بندر باوزير",
-    en: "Bandar Bawazir",
+    ar: "بندر خالد",
+    en: "Bandar Khaled",
   },
   role: {
     ar: "هندسة برمجيات • علم البيانات والذكاء الاصطناعي",
@@ -51,8 +51,8 @@ export const navLinks = [
 export const aboutContent = {
   paragraphs: [
     {
-      ar: "أنا بندر خالد باوزير، طالب بكالوريوس هندسة برمجيات في جامعة سيتي بماليزيا. أهتم بتطوير تطبيقات الويب وبناء أدوات ذكاء اصطناعي عملية تخدم المستخدم بشكل مباشر، وأفضل دائماً التعلم بالتطبيق والعمل مع فرق متكاملة.",
-      en: "I’m Bandar K. Bawazir, a Software Engineering undergraduate at City University Malaysia. I enjoy building web applications and practical AI tools that solve real problems, and I learn best by shipping projects and working with dedicated teams.",
+      ar: "أنا بندر خالد، طالب بكالوريوس هندسة برمجيات في جامعة سيتي بماليزيا. أهتم بتطوير تطبيقات الويب وبناء أدوات ذكاء اصطناعي عملية تخدم المستخدم بشكل مباشر، وأفضل دائماً التعلم بالتطبيق والعمل مع فرق متكاملة.",
+      en: "I’m Bandar Khaled, a Software Engineering undergraduate at City University Malaysia. I enjoy building web applications and practical AI tools that solve real problems, and I learn best by shipping projects and working with dedicated teams.",
     },
     {
       ar: "بدأت تجربتي المهنية كمحلل بيانات في مؤسسة سند المواسم للدعاية والإعلان بالسعودية، وهناك تعاملت مع بيانات العمل اليومية ونظمتها وحولتها إلى تقارير ولوحات واضحة تساعد الفريق في اتخاذ قراراته. اليوم أجمع بين هذا الأساس في البيانات وبين تطوير الأنظمة باستخدام Python وTypeScript وReact.",

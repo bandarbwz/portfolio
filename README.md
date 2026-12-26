@@ -1,13 +1,13 @@
 <div align="center">
 
-# Bandar K. Bawazir — Portfolio
+# Bandar Khaled — Portfolio
 
 **Software Engineering • Data Science & AI**  
 Cyberjaya, Malaysia
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bandarbawazir/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bandarbwz)
-[![Email](https://img.shields.io/badge/Email-0F766E?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dev.bandar.k@gmail.com)
+[![Email](https://img.shields.io/badge/Email-171615?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dev.bandar.k@gmail.com)
 
 </div>
 
@@ -15,7 +15,7 @@ Cyberjaya, Malaysia
 
 ## About Me
 
-I’m **Bandar K. Bawazir**, a Software Engineering student at City University Malaysia and a former Business Data Analyst at Sanad Seasons. I build web applications and practical AI tools, and won 1st Place at the **NMKKN AI Hackathon 2026** out of 10,000+ participants.
+I’m **Bandar Khaled**, a Software Engineering student at City University Malaysia and a former Business Data Analyst at Sanad Seasons. I build web applications and practical AI tools, and won 1st Place at the **NMKKN AI Hackathon 2026** out of 10,000+ participants.
 
 ## What’s Inside (Single-Page Landing Page)
 
