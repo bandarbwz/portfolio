@@ -113,6 +113,8 @@ const CSS = `
 .tss-stage {
   position: sticky;
   top: 0;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -126,22 +128,22 @@ const CSS = `
   position: relative;
   z-index: 5;
   width: 100%;
-  margin: 0 auto 22px;
-  padding-bottom: 16px;
+  margin: 0 0 22px;
 }
 .tss-h {
   font-family: var(--font-display);
   font-size: clamp(28px, 4.4vw, 44px);
   font-weight: 700;
   line-height: 1.05;
-  margin: 0;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
 }
 .tss-divider {
-  position: relative;
-  left: 50%;
-  width: 100vw;
+  width: 100%;
   height: 1px;
-  transform: translateX(-50%);
   background: var(--border);
   margin-top: 16px;
 }
@@ -149,7 +151,8 @@ const CSS = `
   position: relative;
   flex: 1;
   min-height: 0;
-  width: 100%;
+  width: calc(100% - 48px);
+  max-width: 976px;
   max-height: 560px;
   margin: 0 auto;
 }
@@ -205,7 +208,7 @@ const CSS = `
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  background: color-mix(in oklab, var(--background) 44%, transparent);
+  background: color-mix(in oklab, var(--background) 52%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
@@ -226,7 +229,8 @@ const CSS = `
   margin: 4px 0 0;
   font-size: 13px;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--foreground);
+  opacity: 0.8;
 }
 .tss-desc {
   margin: 8px 0 0;
