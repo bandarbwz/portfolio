@@ -95,34 +95,14 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Technical Skills & Languages */}
-      <div className="grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 md:grid-cols-3">
-        <div className="space-y-3 md:col-span-2">
-          <h3 className="font-display text-sm font-bold text-foreground">
-            {lang === "ar" ? "المهارات التقنية" : "Technical Skills"}
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {aboutContent.skills.technical.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <h3 className="font-display text-sm font-bold text-foreground">
-            {lang === "ar" ? "اللغات" : "Languages"}
-          </h3>
-          <ul className="space-y-1.5 text-xs font-medium text-muted">
-            {aboutContent.skills.languages[lang].map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
+      {/* Languages strip */}
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted">
+        <span className="font-display font-bold text-foreground">
+          {lang === "ar" ? "اللغات:" : "Languages:"}
+        </span>
+        {aboutContent.skills.languages[lang].map((item) => (
+          <span key={item}>{item}</span>
+        ))}
       </div>
     </section>
   );
