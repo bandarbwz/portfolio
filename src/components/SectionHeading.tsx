@@ -5,7 +5,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ title, subtitle }: SectionHeadingProps) {
   return (
-    <div className="mb-10 space-y-2 border-b border-border pb-6">
+    <div className="mb-6 space-y-2 border-b border-border pb-4">
       <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
         {title}
       </h2>

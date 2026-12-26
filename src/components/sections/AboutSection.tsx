@@ -1,42 +1,62 @@
 "use client";
 
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { SectionHeading } from "@/components/SectionHeading";
 import { TextEffect } from "@/components/ui/text-effect";
 import { aboutContent } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
 export function AboutSection() {
   const { lang } = useLanguage();
-  const bioRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(bioRef, { once: true, amount: 0.25 });
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(aboutRef, { once: true, amount: 0.2 });
 
   return (
-    <section id="about" className="-mt-16 space-y-10 md:-mt-28">
-      <SectionHeading title={lang === "ar" ? "عنّي" : "About"} />
+    <section id="about" className="-mt-16 space-y-8 md:-mt-28">
+      <div ref={aboutRef} className="space-y-5">
+        <div className="space-y-3">
+          <TextEffect
+            key={`about-title-${lang}`}
+            as="h2"
+            per="word"
+            preset="blur"
+            trigger={isInView}
+            className="font-display text-3xl font-bold text-foreground sm:text-4xl"
+          >
+            {lang === "ar" ? "عنّي" : "About"}
+          </TextEffect>
 
-      <div ref={bioRef} className="min-h-[11rem] space-y-5">
-        <TextEffect
-          key={`about-p1-${lang}`}
-          per="word"
-          preset="blur"
-          trigger={isInView}
-          className="max-w-3xl text-lg leading-relaxed text-foreground"
-        >
-          {aboutContent.paragraphs[0][lang]}
-        </TextEffect>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="h-px w-full origin-left bg-border rtl:origin-right"
+          />
+        </div>
 
-        <TextEffect
-          key={`about-p2-${lang}`}
-          per="word"
-          preset="blur"
-          delay={2.6}
-          trigger={isInView}
-          className="max-w-3xl text-lg leading-relaxed text-foreground"
-        >
-          {aboutContent.paragraphs[1][lang]}
-        </TextEffect>
+        <div className="min-h-[11rem] space-y-5">
+          <TextEffect
+            key={`about-p1-${lang}`}
+            per="word"
+            preset="blur"
+            delay={0.25}
+            trigger={isInView}
+            className="max-w-3xl text-lg leading-relaxed text-foreground"
+          >
+            {aboutContent.paragraphs[0][lang]}
+          </TextEffect>
+
+          <TextEffect
+            key={`about-p2-${lang}`}
+            per="word"
+            preset="blur"
+            delay={2.7}
+            trigger={isInView}
+            className="max-w-3xl text-lg leading-relaxed text-foreground"
+          >
+            {aboutContent.paragraphs[1][lang]}
+          </TextEffect>
+        </div>
       </div>
 
       <div className="space-y-4">
