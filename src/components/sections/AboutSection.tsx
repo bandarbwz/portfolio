@@ -25,7 +25,10 @@ export function AboutSection() {
         : "City University · Malaysia",
     tone: 1,
     drop: 10,
-    bio: aboutContent.paragraphs[0][lang],
+    bio:
+      lang === "ar"
+        ? "أبني تطبيقات ويب متكاملة ومنتجات ذكاء اصطناعي."
+        : "Building full-stack web apps & AI-powered products.",
     tags: ["Next.js", "TypeScript", "Python & AI"],
     links: [
       { label: "Email", href: `mailto:${profile.email}` },
