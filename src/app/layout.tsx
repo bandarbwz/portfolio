@@ -4,8 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { LanguageProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
 import {
-  plusJakarta,
-  spaceGrotesk,
+  inter,
   thmanyahSans,
   thmanyahSerifDisplay,
   thmanyahSerifText,
@@ -29,7 +28,7 @@ export default function RootLayout({
       dir="rtl"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${thmanyahSans.variable} ${thmanyahSerifDisplay.variable} ${thmanyahSerifText.variable} ${plusJakarta.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${thmanyahSans.variable} ${thmanyahSerifDisplay.variable} ${thmanyahSerifText.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/15 selection:text-accent">
         <ThemeProvider>

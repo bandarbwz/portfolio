@@ -2,20 +2,21 @@
 
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { IpadExperience } from "@/components/ui/ipad-experience";
-import { useLanguage } from "@/lib/i18n";
 
 export function HeroSection() {
-  const { lang } = useLanguage();
-
   return (
     <section id="hero">
       <ContainerScroll
         titleComponent={
-          <h1 className="font-sans text-3xl font-semibold text-foreground md:text-4xl">
-            {lang === "ar" ? "هندسة البرمجيات" : "Software Engineering"}
+          <h1
+            dir="ltr"
+            style={{ fontFamily: "var(--font-en-sans), system-ui, sans-serif" }}
+            className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+          >
+            Software Engineering
             <br />
-            <span className="font-display mt-1 block whitespace-nowrap text-3xl leading-none font-bold sm:text-5xl md:text-7xl lg:text-[5rem]">
-              {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
+            <span className="mt-1 block whitespace-nowrap text-3xl leading-none font-bold tracking-tight sm:text-5xl md:text-7xl lg:text-[5rem]">
+              Bandar K. Bawazir
             </span>
           </h1>
         }
