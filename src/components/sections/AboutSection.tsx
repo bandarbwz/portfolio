@@ -1,19 +1,19 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import {
   type LanyardMember,
   TeamLanyardRail,
 } from "@/components/ui/team-lanyard-rail";
-import { TextEffect } from "@/components/ui/text-effect";
-import { aboutContent } from "@/data/portfolio";
+import { aboutContent, profile } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
 export function AboutSection() {
   const { lang } = useLanguage();
-  const aboutRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(aboutRef, { once: true, amount: 0.15 });
+
+  const contactLinks = [
+    { label: "Gmail", href: `mailto:${profile.email}` },
+    { label: "LinkedIn", href: profile.linkedin },
+  ];
 
   const bandarBadge: LanyardMember = {
     id: "bandar-khaled",
@@ -25,6 +25,8 @@ export function AboutSection() {
         ? "جامعة سيتي الماليزية"
         : "City University of Malaysia",
     image: "/images/bandar-avatar.jpg",
+    links: contactLinks,
+    cvUrl: "/Bandar_Bawazir_CV.pdf",
     tone: 1,
     drop: 8,
   };
@@ -34,12 +36,14 @@ export function AboutSection() {
     variant: "bio",
     name: lang === "ar" ? "بندر خالد" : "Bandar Khaled",
     role: lang === "ar" ? "نبذة عني" : "About Me",
-    tone: 2,
-    drop: 18,
     bio:
       lang === "ar"
         ? "أنا بندر خالد، طالب هندسة برمجيات في جامعة سيتي ماليزيا ولدي خبرة في تحليل البيانات لدى مؤسسة سند المواسم. أركز على بناء تطبيقات ويب نظيفة ومرتكزة على المستخدم وأدوات ذكاء اصطناعي باستخدام React وTypeScript وPython وSupabase. أستمتع بتحويل الأفكار إلى منتجات عملية عبر الهاكاثونات والعمل الجماعي والتعلم المستمر."
         : "I’m Bandar Khaled, a Software Engineering student at City University Malaysia with a background in data analysis at Sanad Seasons. I focus on building clean, user-centered web applications and AI tools using React, TypeScript, Python, and Supabase. I enjoy turning ideas into working products through hackathons, teamwork, and continuous learning.",
+    links: contactLinks,
+    cvUrl: "/Bandar_Bawazir_CV.pdf",
+    tone: 2,
+    drop: 18,
   };
 
   const educationBadge: LanyardMember = {
@@ -64,26 +68,6 @@ export function AboutSection() {
       id="about"
       className="-mt-16 flex min-h-[85vh] flex-col justify-center space-y-6 md:-mt-28"
     >
-      <div ref={aboutRef} className="space-y-3">
-        <TextEffect
-          key={`about-title-${lang}`}
-          as="h2"
-          per="word"
-          preset="blur"
-          trigger={isInView}
-          className="font-display text-3xl font-bold text-foreground sm:text-4xl"
-        >
-          {lang === "ar" ? "عنّي" : "About"}
-        </TextEffect>
-
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="h-px w-full origin-left bg-border rtl:origin-right"
-        />
-      </div>
-
       {/* Full-bleed metallic rail spanning edge-to-edge with 3 hanging cards */}
       <div
         dir="ltr"
