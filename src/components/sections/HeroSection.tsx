@@ -10,14 +10,13 @@ export function HeroSection() {
     <section id="hero">
       <ContainerScroll
         titleComponent={
-          <div className="space-y-1.5">
-            <p className="font-sans text-lg font-medium tracking-wide text-muted md:text-2xl">
-              {lang === "ar" ? "هندسة البرمجيات" : "Software Engineering"}
-            </p>
-            <h1 className="font-display text-4xl leading-none font-bold tracking-tight text-foreground sm:text-6xl md:text-[5rem]">
+          <h1 className="font-sans text-3xl font-semibold text-foreground md:text-4xl">
+            {lang === "ar" ? "هندسة البرمجيات" : "Software Engineering"}
+            <br />
+            <span className="font-display mt-1 block text-4xl leading-none font-bold md:text-[6rem]">
               {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
-            </h1>
-          </div>
+            </span>
+          </h1>
         }
       >
         <div className="h-full w-full" />
