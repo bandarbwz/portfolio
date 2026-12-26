@@ -41,10 +41,10 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
   labels?: TeamLanyardRailLabels;
 }
 
-const RATIO = 96 / 62;
-const MAX_W = 148;
-const MIN_RAIL_W = 100;
-const EM = 11.2;
+const RATIO = 62 / 100;
+const MAX_W = 280;
+const MIN_RAIL_W = 180;
+const EM = 19;
 const RAIL_PITCH_MIN = 1.16;
 const RAIL_PITCH_MAX = 1.62;
 const CAROUSEL_PITCH = 1.2;
@@ -162,13 +162,13 @@ function geometry(W: number, items: LanyardMember[]) {
   const railY = 14 + railR;
   const ring = 9 * u;
   const pivotY = railY + ring * 0.8;
-  const strapW = Math.max(8, 11 * u);
+  const strapW = Math.max(10, 12 * u);
   const crimp = 6 * u;
   const reel = 21 * u;
-  const cordRest = 12 * u;
+  const cordRest = 10 * u;
   const clipH = 13 * u;
-  const clipW = 30 * u;
-  const base = 56 * u;
+  const clipW = 32 * u;
+  const base = 42 * u;
   const straps = items.map(
     (item, i) =>
       base + Math.max(0, item.drop ?? DROPS[i % DROPS.length] ?? 0) * u
@@ -452,19 +452,6 @@ function Finish() {
   );
 }
 
-function Silhouette() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 40 40"
-      className="size-full text-muted-foreground/60"
-    >
-      <circle cx="20" cy="15" r="7" fill="currentColor" />
-      <path d="M6 38c1.5-8 7-12 14-12s12.5 4 14 12z" fill="currentColor" />
-    </svg>
-  );
-}
-
 const BadgeFaces = React.memo(function BadgeFaces({
   item,
   tone,
@@ -479,61 +466,39 @@ const BadgeFaces = React.memo(function BadgeFaces({
   const qr = React.useMemo(() => qrPath(seed), [seed]);
   const bars = React.useMemo(() => barcode(seed), [seed]);
   const digits = String(seed % 1000000000).padStart(9, "0");
-  const [failed, setFailed] = React.useState(false);
-  const tags = (item.tags ?? []).slice(0, 3);
   const links = (item.links ?? []).slice(0, 3);
   return (
     <>
       <span
         data-face="front"
-        className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-border bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]"
+        className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1.2em] pt-[2.25em] pb-[0.75em] text-card-foreground [backface-visibility:hidden]"
         style={{ transform: "translateZ(1px)" }}
       >
-        <Band tone={tone} tall />
+        <Band tone={tone} />
         <Hole />
-        <span
-          className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
-          style={{
-            boxShadow:
-              "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)",
-          }}
-        >
-          <span className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-background/60">
-            <Silhouette />
-            {item.image && !failed && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={item.image}
-                alt=""
-                draggable={false}
-                decoding="async"
-                onError={() => setFailed(true)}
-                className="pointer-events-none absolute inset-0 block size-full select-none object-cover"
-              />
-            )}
+        <span className="flex flex-1 flex-col items-center justify-center text-center">
+          <span className="block w-full truncate text-[1.45em] leading-tight font-bold tracking-tight">
+            {item.name}
           </span>
-        </span>
-        <span className="mt-[0.55em] block w-full truncate text-center text-[1.08em] leading-tight font-semibold">
-          {item.name}
-        </span>
-        <span className="mt-[0.15em] block w-full truncate text-center text-[0.8em] leading-snug text-muted-foreground">
-          {item.role}
-        </span>
-        {item.team && (
-          <span className="mt-[0.5em] block w-full truncate text-center text-[0.6em] font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            {item.team}
+          <span className="mt-[0.2em] block w-full truncate text-[0.82em] leading-snug text-muted-foreground">
+            {item.role}
           </span>
-        )}
-        <span className="mt-auto block w-full border-t border-dashed border-border pt-[0.5em]">
+          {item.team && (
+            <span className="mt-[0.35em] block w-full truncate text-[0.58em] font-medium tracking-[0.22em] text-muted-foreground/80 uppercase">
+              {item.team}
+            </span>
+          )}
+        </span>
+        <span className="block w-full border-t border-dashed border-border pt-[0.45em]">
           <svg
             aria-hidden="true"
             viewBox={`0 0 ${bars.width} 20`}
             preserveAspectRatio="none"
-            className="block h-[1.6em] w-full text-foreground/80"
+            className="block h-[1.15em] w-full text-foreground/80"
           >
             <path d={bars.d} fill="currentColor" />
           </svg>
-          <span className="mt-[0.25em] block text-center font-mono text-[0.52em] tracking-[0.32em] text-muted-foreground">
+          <span className="mt-[0.2em] block text-center font-mono text-[0.48em] tracking-[0.34em] text-muted-foreground">
             {digits}
           </span>
         </span>
@@ -541,59 +506,60 @@ const BadgeFaces = React.memo(function BadgeFaces({
       </span>
       <span
         data-face="back"
-        className="absolute inset-0 overflow-hidden rounded-[0.85em] border border-border bg-card text-card-foreground [backface-visibility:hidden]"
+        className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1.1em] pt-[2.2em] pb-[0.75em] text-card-foreground [backface-visibility:hidden]"
         style={{ transform: "rotateY(180deg) translateZ(1px)" }}
       >
         <Band tone={tone} />
         <Hole />
-        <span className="absolute inset-x-[0.85em] top-[2.6em] block">
-          <span className="block truncate text-[0.95em] leading-tight font-semibold">
-            {item.name}
-          </span>
-          <span className="block truncate text-[0.72em] leading-snug text-muted-foreground">
-            {item.role}
-          </span>
-        </span>
-        {item.bio && (
-          <span className="absolute inset-x-[0.85em] top-[5.1em] block">
-            <span data-bio className="line-clamp-4 block text-[0.74em] leading-[1.4]">
+        <span className="flex flex-1 flex-col items-center justify-center gap-[0.35em]">
+          <span
+            aria-label="BK Logo"
+            className="block h-[3em] w-[4.8em] bg-foreground"
+            style={{
+              WebkitMaskImage: 'url("/images/bk-logo.png")',
+              maskImage: 'url("/images/bk-logo.png")',
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskPosition: "center",
+              maskPosition: "center",
+              WebkitMaskSize: "contain",
+              maskSize: "contain",
+            }}
+          />
+          {item.bio && (
+            <span
+              data-bio
+              className="line-clamp-1 block max-w-[92%] text-center text-[0.64em] leading-snug text-muted-foreground"
+            >
               {item.bio}
             </span>
-          </span>
-        )}
-        {tags.length > 0 && (
-          <span className="absolute inset-x-[0.85em] top-[9.8em] flex flex-wrap gap-[0.28em]">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="block rounded-full border border-border bg-background/50 px-[0.6em] py-[0.16em] text-[0.6em] leading-tight text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ))}
-          </span>
-        )}
-        {links.length > 0 && (
-          <span
+          )}
+        </span>
+        <span className="flex items-end justify-between gap-[0.5em]">
+          {links.length > 0 ? (
+            <span
+              aria-hidden="true"
+              className="flex flex-wrap items-center gap-x-[0.35em] gap-y-[0.1em] transition-opacity duration-150 motion-reduce:transition-none"
+              style={{ opacity: "var(--drawn, 1)" }}
+            >
+              {links.map((link) => (
+                <span key={link.label} className={LINK_ROW}>
+                  <LinkIcon label={link.label} />
+                  {link.label}
+                </span>
+              ))}
+            </span>
+          ) : (
+            <span />
+          )}
+          <svg
             aria-hidden="true"
-            className="absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em] transition-opacity duration-150 motion-reduce:transition-none"
-            style={{ opacity: "var(--drawn, 1)" }}
+            viewBox="-1 -1 23 23"
+            className="size-[2.8em] shrink-0 text-foreground"
           >
-            {links.map((link) => (
-              <span key={link.label} className={LINK_ROW}>
-                <LinkIcon label={link.label} />
-                {link.label}
-              </span>
-            ))}
-          </span>
-        )}
-        <svg
-          aria-hidden="true"
-          viewBox="-1 -1 23 23"
-          className="absolute right-[0.8em] bottom-[0.8em] size-[3.9em] text-foreground"
-        >
-          <path d={qr} fill="currentColor" />
-        </svg>
+            <path d={qr} fill="currentColor" />
+          </svg>
+        </span>
         <Finish />
       </span>
       {[0, 1].map((side) => (
@@ -1517,28 +1483,8 @@ export function TeamLanyardRail({
       data-mode={size.carousel ? "carousel" : "rail"}
       data-active={active ?? ""}
       data-flipped={flipped ?? ""}
-      className={`relative isolate w-full overflow-hidden rounded-3xl border border-border bg-surface/60 text-foreground ${className ?? ""}`}
+      className={`relative isolate w-full overflow-visible text-foreground ${className ?? ""}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(closest-side at 50% 46%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(color-mix(in oklab, var(--color-foreground) 10%, transparent) 1px, transparent 1.3px) 0 0 / 18px 18px",
-          maskImage:
-            "radial-gradient(closest-side at 50% 50%, black 55%, transparent)",
-          WebkitMaskImage:
-            "radial-gradient(closest-side at 50% 50%, black 55%, transparent)",
-        }}
-      />
       {(eyebrow || heading) && (
         <header className="relative z-10 flex flex-col items-center gap-2 px-6 pt-6 text-center">
           {eyebrow && (
@@ -1604,23 +1550,6 @@ export function TeamLanyardRail({
                 "repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, white 40%, transparent) 2px 3px, transparent 3px 7px)",
             }}
           />
-          {!size.carousel &&
-            [0, 1].map((side) => (
-              <div
-                key={side}
-                className="absolute top-1/2 h-7 w-4 -translate-y-1/2 rounded-[3px]"
-                style={{
-                  [side ? "right" : "left"]: 6,
-                  background:
-                    "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 60%, white), var(--color-muted-foreground) 55%, color-mix(in oklab, var(--color-muted-foreground) 60%, black))",
-                  boxShadow:
-                    "0 3px 6px color-mix(in oklab, var(--color-foreground) 18%, transparent)",
-                }}
-              >
-                <span className="absolute top-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
-                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
-              </div>
-            ))}
         </div>
 
         {items.map((item, i) => {
