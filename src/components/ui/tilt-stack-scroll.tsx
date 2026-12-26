@@ -167,7 +167,7 @@ const CSS = `
   background: var(--surface);
   color: var(--foreground);
   border: 1px solid var(--border);
-  box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
   transform-origin: 50% 42%;
   will-change: transform, opacity;
   backface-visibility: hidden;
@@ -208,10 +208,20 @@ const CSS = `
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  background: color-mix(in oklab, var(--background) 52%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  background: color-mix(in oklab, var(--background) 54%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+html[data-theme="light"] .tss-body {
+  background: rgba(255, 255, 255, 0.66);
+  border-top: 1px solid rgba(23, 22, 21, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+html[data-theme="light"] .tss-link-btn {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(23, 22, 21, 0.18);
 }
 .tss-info {
   min-width: 0;
