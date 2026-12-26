@@ -63,7 +63,11 @@ export function AboutSection() {
       </div>
 
       {/* Full-bleed metallic rail spanning edge-to-edge across the viewport */}
-      <div className="relative left-1/2 w-screen -translate-x-1/2">
+      <div
+        dir="ltr"
+        className="relative w-screen"
+        style={{ marginInline: "calc(50% - 50vw)" }}
+      >
         <TeamLanyardRail
           items={[bandarBadge]}
           caption={
