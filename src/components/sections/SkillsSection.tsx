@@ -29,27 +29,29 @@ function TechLogo({ id }: { id: string }) {
   switch (id) {
     case "Python":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" className={cls} aria-hidden="true">
-          <path d="M11.914 2C7.446 2 7.727 3.938 7.727 3.938l.005 2.008h4.262v.603H6.04S2 6.09 2 11.946c0 5.855 3.526 5.65 3.526 5.65h2.104v-2.718s-.113-3.526 3.47-3.526h4.242s3.356.054 3.356-3.245V4.41S19.208 2 11.914 2zm-2.32 1.387a.77.77 0 1 1 0 1.54.77.77 0 0 1 0-1.54z" />
-          <path d="M12.086 22c4.468 0 4.187-1.938 4.187-1.938l-.005-2.008h-4.262v-.603h5.954S22 17.91 22 12.054c0-5.855-3.526-5.65-3.526-5.65H16.37v2.718s.113 3.526-3.47 3.526H8.658s-3.356-.054-3.356 3.245v3.697S4.792 22 12.086 22zm2.32-1.387a.77.77 0 1 1 0-1.54.77.77 0 0 1 0 1.54z" />
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <path fill="#3776AB" d="M11.914 2C7.446 2 7.727 3.938 7.727 3.938l.005 2.008h4.262v.603H6.04S2 6.09 2 11.946c0 5.855 3.526 5.65 3.526 5.65h2.104v-2.718s-.113-3.526 3.47-3.526h4.242s3.356.054 3.356-3.245V4.41S19.208 2 11.914 2zm-2.32 1.387a.77.77 0 1 1 0 1.54.77.77 0 0 1 0-1.54z" />
+          <path fill="#FFD43B" d="M12.086 22c4.468 0 4.187-1.938 4.187-1.938l-.005-2.008h-4.262v-.603h5.954S22 17.91 22 12.054c0-5.855-3.526-5.65-3.526-5.65H16.37v2.718s.113 3.526-3.47 3.526H8.658s-3.356-.054-3.356 3.245v3.697S4.792 22 12.086 22zm2.32-1.387a.77.77 0 1 1 0-1.54.77.77 0 0 1 0 1.54z" />
         </svg>
       );
     case "TypeScript":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" className={cls} aria-hidden="true">
-          <path d="M3 3h18v18H3V3zm10.71 14.86c.5.98 1.51 1.73 3.09 1.73 1.6 0 2.8-.83 2.8-2.36 0-1.41-.81-2.04-2.25-2.66l-.42-.18c-.73-.31-1.04-.52-1.04-1.02 0-.41.31-.73.81-.73.48 0 .8.21 1.09.73l1.31-.87c-.55-.96-1.33-1.33-2.4-1.33-1.51 0-2.48.96-2.48 2.23 0 1.38.81 2.03 2.03 2.55l.42.18c.78.34 1.24.55 1.24 1.13 0 .48-.45.83-1.15.83-.83 0-1.31-.43-1.67-1.03l-1.38.8zm-3.27-5.61H12.5v-1.4H6.15v1.4h2.06v7.15h1.58v-7.15h.65z" />
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2.5" fill="#3178C6" />
+          <path fill="#FFFFFF" d="M13.71 17.86c.5.98 1.51 1.73 3.09 1.73 1.6 0 2.8-.83 2.8-2.36 0-1.41-.81-2.04-2.25-2.66l-.42-.18c-.73-.31-1.04-.52-1.04-1.02 0-.41.31-.73.81-.73.48 0 .8.21 1.09.73l1.31-.87c-.55-.96-1.33-1.33-2.4-1.33-1.51 0-2.48.96-2.48 2.23 0 1.38.81 2.03 2.03 2.55l.42.18c.78.34 1.24.55 1.24 1.13 0 .48-.45.83-1.15.83-.83 0-1.31-.43-1.67-1.03l-1.38.8zm-3.27-5.61H12.5v-1.4H6.15v1.4h2.06v7.15h1.58v-7.15h.65z" />
         </svg>
       );
     case "JavaScript":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" className={cls} aria-hidden="true">
-          <path d="M3 3h18v18H3V3zm10.74 14.48c.46.84 1.28 1.47 2.66 1.47 1.45 0 2.47-.73 2.47-2.06 0-1.26-.73-1.84-2-2.38l-.41-.17c-.66-.28-.95-.47-.95-.93 0-.37.28-.66.73-.66.44 0 .74.19.99.66l1.2-.77c-.5-.88-1.21-1.21-2.19-1.21-1.36 0-2.25.87-2.25 2.02 0 1.24.73 1.83 1.84 2.3l.41.18c.71.3 1.12.49 1.12 1.02 0 .44-.4.75-1.04.75-.75 0-1.2-.39-1.52-.93l-1.26.71zm-3.95-5.63v4.49c0 .75-.32 1.04-.88 1.04-.49 0-.82-.31-1.05-.75l-1.25.76c.42.84 1.19 1.38 2.36 1.38 1.49 0 2.42-.78 2.42-2.4v-4.52H9.79z" />
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2.5" fill="#F7DF1E" />
+          <path fill="#171615" d="M13.74 17.48c.46.84 1.28 1.47 2.66 1.47 1.45 0 2.47-.73 2.47-2.06 0-1.26-.73-1.84-2-2.38l-.41-.17c-.66-.28-.95-.47-.95-.93 0-.37.28-.66.73-.66.44 0 .74.19.99.66l1.2-.77c-.5-.88-1.21-1.21-2.19-1.21-1.36 0-2.25.87-2.25 2.02 0 1.24.73 1.83 1.84 2.3l.41.18c.71.3 1.12.49 1.12 1.02 0 .44-.4.75-1.04.75-.75 0-1.2-.39-1.52-.93l-1.26.71zm-3.95-5.63v4.49c0 .75-.32 1.04-.88 1.04-.49 0-.82-.31-1.05-.75l-1.25.76c.42.84 1.19 1.38 2.36 1.38 1.49 0 2.42-.78 2.42-2.4v-4.52H9.79z" />
         </svg>
       );
     case "React":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={cls} aria-hidden="true">
-          <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="#61DAFB" strokeWidth="1.5" className={cls} aria-hidden="true">
+          <circle cx="12" cy="12" r="2.1" fill="#61DAFB" stroke="none" />
           <ellipse cx="12" cy="12" rx="10" ry="3.8" />
           <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)" />
           <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" />
@@ -65,14 +67,24 @@ function TechLogo({ id }: { id: string }) {
       );
     case "Supabase":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" className={cls} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#3ECF8E" className={cls} aria-hidden="true">
           <path d="M13.5 21.3c-.5.6-1.5.2-1.5-.6v-7.2h7.6c.9 0 1.4 1.1.8 1.8l-6.9 6zM10.5 2.7c.5-.6 1.5-.2 1.5.6v7.2H4.4c-.9 0-1.4-1.1-.8-1.8l6.9-6z" />
         </svg>
       );
     case "Google Gemini API":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" className={cls} aria-hidden="true">
-          <path d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10z" />
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <defs>
+            <linearGradient id="gemini-brand" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#4285F4" />
+              <stop offset="50%" stopColor="#9B72CB" />
+              <stop offset="100%" stopColor="#D96570" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#gemini-brand)"
+            d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10z"
+          />
         </svg>
       );
     case "GitHub":
@@ -89,9 +101,12 @@ function TechLogo({ id }: { id: string }) {
       );
     case "Figma":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className={cls} aria-hidden="true">
-          <path d="M9 3h3v6H9a3 3 0 0 1 0-6zM12 3h3a3 3 0 0 1 0 6h-3V3zM9 9h3v6H9a3 3 0 0 1 0-6zM9 15h3v3a3 3 0 1 1-3-3z" />
-          <circle cx="15" cy="12" r="3" />
+        <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+          <path fill="#F24E1E" d="M9 3h3v6H9a3 3 0 0 1 0-6z" />
+          <path fill="#FF7262" d="M12 3h3a3 3 0 0 1 0 6h-3V3z" />
+          <path fill="#A259FF" d="M9 9h3v6H9a3 3 0 0 1 0-6z" />
+          <path fill="#0ACF83" d="M9 15h3v3a3 3 0 1 1-3-3z" />
+          <circle fill="#1ABCFE" cx="15" cy="12" r="3" />
         </svg>
       );
     case "SQL":
@@ -103,9 +118,9 @@ function TechLogo({ id }: { id: string }) {
     case "AI Prompting":
       return <Sparkles className={cls} aria-hidden="true" />;
     case "Excel":
-      return <FileSpreadsheet className={cls} aria-hidden="true" />;
+      return <FileSpreadsheet className="size-7 shrink-0 text-[#217346]" aria-hidden="true" />;
     case "Power BI":
-      return <BarChart3 className={cls} aria-hidden="true" />;
+      return <BarChart3 className="size-7 shrink-0 text-[#F2C811]" aria-hidden="true" />;
     default:
       return <Layers className={cls} aria-hidden="true" />;
   }
@@ -339,8 +354,8 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="relative -mt-6 space-y-6">
-      {/* Centered Heading + Full-Width (100vw) Divider */}
+    <section id="skills" className="relative -mt-6">
+      {/* Centered Heading + Top Full-Width (100vw) Divider */}
       <div ref={ref} className="space-y-3">
         <TextEffect
           key={`skills-title-${lang}`}
@@ -363,11 +378,11 @@ export function SkillsSection() {
         />
       </div>
 
-      {/* Full-Bleed Continuous Moving Bar (100vw edge-to-edge) with Glassmorphic Tiles & Edge Fade */}
+      {/* Full-Bleed Continuous Moving Bar (100vw edge-to-edge) with Equal Top/Bottom Spacing */}
       <div
         ref={wrapperRef}
         dir="ltr"
-        className="relative w-screen pt-2"
+        className="relative w-screen py-4"
         style={{ marginInline: "calc(50% - 50vw)" }}
       >
         {/* Compact Glassmorphic Info Overlay directly above the clicked skill */}
@@ -436,7 +451,7 @@ export function SkillsSection() {
         </AnimatePresence>
 
         <div
-          className="marquee-wrapper relative w-full overflow-hidden py-2"
+          className="marquee-wrapper relative w-full overflow-hidden"
           style={{
             WebkitMaskImage:
               "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
@@ -474,6 +489,16 @@ export function SkillsSection() {
           </div>
         </div>
       </div>
+
+      {/* Matching Bottom Full-Width (100vw) Divider */}
+      <motion.div
+        dir="ltr"
+        initial={{ scaleX: 0 }}
+        animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="relative h-px w-screen origin-center bg-border"
+        style={{ marginInline: "calc(50% - 50vw)" }}
+      />
     </section>
   );
 }
