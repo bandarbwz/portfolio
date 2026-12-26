@@ -23,7 +23,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -32,35 +32,34 @@ body {
   font-family: var(--font-thmanyah-sans), system-ui, sans-serif;
 }
 
-@keyframes logo-sheen {
+@keyframes bk-shimmer {
   0% {
-    transform: translateX(-140%) skewX(-20deg);
+    background-position: 200% 0;
   }
   100% {
-    transform: translateX(240%) skewX(-20deg);
+    background-position: -200% 0;
   }
 }
 
-.logo-sheen-wrap {
-  position: relative;
-  overflow: hidden;
-}
-
-.logo-sheen-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
+.bk-logo-shimmer {
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.55),
-    transparent
+    115deg,
+    #171615 0%,
+    #171615 38%,
+    #787168 48%,
+    #d6cfc2 50%,
+    #787168 52%,
+    #171615 62%,
+    #171615 100%
   );
-  transform: translateX(-140%) skewX(-20deg);
-  pointer-events: none;
-}
-
-.logo-sheen-wrap:hover::after {
-  animation: logo-sheen 0.85s ease-out;
+  background-size: 250% 100%;
+  -webkit-mask-image: url("/images/bk-logo.png");
+  mask-image: url("/images/bk-logo.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: bk-shimmer 4.5s linear infinite;
 }
