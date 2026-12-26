@@ -67,58 +67,23 @@ export function Navbar() {
 
           {/* Stationary right controls */}
           <div className="flex items-center gap-3.5 sm:gap-4">
-            {/* Dynamic Sun / Moon Theme Toggle */}
+            {/* Minimalist Sliding-Orb Dark / Light Pill Switch (no Sun/Moon icons) */}
             <button
               type="button"
               onClick={toggleTheme}
+              role="switch"
+              aria-checked={!isDark}
               aria-label={
                 isDark ? "Switch to light mode" : "Switch to dark mode"
               }
-              className="group relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#ebe6dc]/50 text-[#ebe6dc] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:border-[#ebe6dc]"
+              className="group relative flex h-7 w-12 cursor-pointer items-center rounded-full border border-[#ebe6dc]/50 p-1 transition-colors duration-500 hover:border-[#ebe6dc]"
             >
-              {/* Sun icon (visible in dark mode -> switch to light) */}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`absolute h-3.5 w-3.5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isDark
-                    ? "scale-100 rotate-0 opacity-100"
-                    : "scale-50 rotate-90 opacity-0"
-                }`}
+              <span
                 aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-
-              {/* Moon icon (visible in light mode -> switch to dark) */}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`absolute h-3.5 w-3.5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  !isDark
-                    ? "scale-100 rotate-0 opacity-100"
-                    : "scale-50 -rotate-90 opacity-0"
+                className={`block h-4.5 w-4.5 rounded-full bg-[#ebe6dc] transition-all duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-active:w-6 ${
+                  isDark ? "translate-x-0" : "translate-x-5"
                 }`}
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
+              />
             </button>
 
             {/* EN | AR pill toggle */}
