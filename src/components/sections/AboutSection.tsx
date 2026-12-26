@@ -66,7 +66,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="-mt-16 flex min-h-[85vh] flex-col justify-center space-y-6 md:-mt-28"
+      className="-mt-16 flex flex-col justify-center md:-mt-28"
     >
       {/* Full-bleed metallic rail spanning edge-to-edge with 3 hanging cards */}
       <div
@@ -93,16 +93,6 @@ export function AboutSection() {
             show: lang === "ar" ? "عرض" : "Show",
           }}
         />
-      </div>
-
-      {/* Languages strip */}
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted">
-        <span className="font-display font-bold text-foreground">
-          {lang === "ar" ? "اللغات:" : "Languages:"}
-        </span>
-        {aboutContent.skills.languages[lang].map((item) => (
-          <span key={item}>{item}</span>
-        ))}
       </div>
     </section>
   );

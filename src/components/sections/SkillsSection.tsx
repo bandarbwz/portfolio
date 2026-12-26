@@ -309,20 +309,14 @@ export function SkillsSection() {
   const { lang } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const [activeTab, setActiveTab] = useState<SkillCategory>("technical");
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
 
-  const visibleSkills = SKILLS_DATA.filter((s) => s.category === activeTab);
-
-  const handleTabChange = (tab: SkillCategory) => {
-    setActiveTab(tab);
-    setSelectedSkill(null);
-  };
+  const marqueeItems = [...SKILLS_DATA, ...SKILLS_DATA];
 
   return (
-    <section id="skills" className="space-y-6">
+    <section id="skills" className="-mt-6 space-y-5">
       {/* Centered Heading + Divider */}
-      <div ref={ref} className="space-y-4">
+      <div ref={ref} className="space-y-3">
         <TextEffect
           key={`skills-title-${lang}`}
           as="h2"
@@ -342,102 +336,50 @@ export function SkillsSection() {
         />
       </div>
 
-      {/* Unified Bar Switcher: Technical Skills - Soft Skills */}
-      <div className="flex items-center justify-center gap-4 text-sm sm:gap-6 sm:text-base">
-        <button
-          type="button"
-          onClick={() => handleTabChange("technical")}
-          className={`relative cursor-pointer pb-1.5 font-display font-semibold transition-colors ${
-            activeTab === "technical"
-              ? "text-foreground"
-              : "text-muted hover:text-foreground"
-          }`}
-        >
-          {lang === "ar" ? "المهارات التقنية" : "Technical Skills"}
-          <span
-            className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity ${
-              activeTab === "technical"
-                ? "bg-foreground opacity-100"
-                : "bg-border opacity-60"
-            }`}
-          />
-        </button>
-
-        <span aria-hidden="true" className="pb-1.5 text-muted">
-          —
-        </span>
-
-        <button
-          type="button"
-          onClick={() => handleTabChange("soft")}
-          className={`relative cursor-pointer pb-1.5 font-display font-semibold transition-colors ${
-            activeTab === "soft"
-              ? "text-foreground"
-              : "text-muted hover:text-foreground"
-          }`}
-        >
-          {lang === "ar" ? "المهارات الشخصية" : "Soft Skills"}
-          <span
-            className={`absolute inset-x-0 bottom-0 h-[2px] transition-opacity ${
-              activeTab === "soft"
-                ? "bg-foreground opacity-100"
-                : "bg-border opacity-60"
-            }`}
-          />
-        </button>
+      {/* Continuous Moving Bar: Technical Skills (icons + label) & Soft Skills (text) */}
+      <div
+        dir="ltr"
+        className="marquee-wrapper relative overflow-hidden py-2"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
+        }}
+      >
+        <div className="animate-marquee gap-4 pr-4">
+          {marqueeItems.map((skill, idx) => {
+            const isSelected = selectedSkill?.id === skill.id;
+            const isTech = skill.category === "technical";
+            return (
+              <button
+                key={`${skill.id}-${idx}`}
+                type="button"
+                onClick={() => setSelectedSkill(isSelected ? null : skill)}
+                className={`group flex shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border bg-surface px-5 py-3.5 text-center transition-colors ${
+                  isTech ? "min-w-[116px] gap-2" : "min-w-[140px] gap-1"
+                } ${
+                  isSelected
+                    ? "border-foreground"
+                    : "border-border hover:border-foreground/40"
+                }`}
+              >
+                {isTech && <TechLogo id={skill.id} />}
+                <span className="border-b border-border pb-0.5 text-xs font-medium text-foreground group-hover:border-foreground sm:text-sm">
+                  {skill.name[lang]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Skills Grid */}
-      {activeTab === "technical" ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-8">
-          {visibleSkills.map((skill) => {
-            const isSelected = selectedSkill?.id === skill.id;
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() =>
-                  setSelectedSkill(isSelected ? null : skill)
-                }
-                className={`group flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border bg-surface px-3 py-4 text-center transition-colors ${
-                  isSelected
-                    ? "border-foreground"
-                    : "border-border hover:border-foreground/40"
-                }`}
-              >
-                <TechLogo id={skill.id} />
-                <span className="border-b border-border pb-0.5 text-xs font-medium text-foreground group-hover:border-foreground">
-                  {skill.name[lang]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {visibleSkills.map((skill) => {
-            const isSelected = selectedSkill?.id === skill.id;
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() =>
-                  setSelectedSkill(isSelected ? null : skill)
-                }
-                className={`group cursor-pointer rounded-xl border bg-surface px-5 py-3 text-sm font-medium text-foreground transition-colors ${
-                  isSelected
-                    ? "border-foreground"
-                    : "border-border hover:border-foreground/40"
-                }`}
-              >
-                <span className="border-b border-border pb-0.5 group-hover:border-foreground">
-                  {skill.name[lang]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
+      {/* Label underneath the moving bar */}
+      <p className="text-center text-xs font-medium tracking-wide text-muted">
+        {lang === "ar"
+          ? "المهارات التقنية — المهارات الشخصية"
+          : "Technical Skills — Soft Skills"}
+      </p>
 
       {/* Selected Skill Info Panel with View CV */}
       <AnimatePresence mode="wait">
