@@ -39,7 +39,7 @@ export const profile = {
 };
 
 export const navLinks = [
-  { href: "#hero", label: { ar: "البداية", en: "Home" } },
+  { href: "#hero", label: { ar: "البداية", en: "Hero" } },
   { href: "#about", label: { ar: "عنّي", en: "About" } },
   { href: "#experience", label: { ar: "الخبرات", en: "Experience" } },
   { href: "#projects", label: { ar: "المشاريع", en: "Projects" } },
