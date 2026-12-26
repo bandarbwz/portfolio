@@ -47,15 +47,16 @@ export const ContainerScroll = ({
     [0, 1],
     isMobile ? [0.85, 0.95] : [1, 0.96]
   );
-  const translate = useTransform(smoothProgress, [0, 1], [0, -110]);
+  // Starts tucked behind the z-10 iPad (+90px), then rises cleanly above it (-16px)
+  const translate = useTransform(smoothProgress, [0, 1], [90, -16]);
 
   return (
     <div
-      className="relative flex h-[56rem] items-center justify-center px-2 md:h-[72rem] md:px-6"
+      className="relative h-[58rem] px-2 md:h-[72rem] md:px-6"
       ref={containerRef}
     >
       <div
-        className="relative w-full py-10 md:py-24"
+        className="sticky top-20 flex flex-col items-center justify-center py-4 md:top-24 md:py-8"
         style={{
           perspective: "1000px",
         }}
@@ -81,7 +82,7 @@ export const Header = ({
       style={{
         translateY: translate,
       }}
-      className="relative z-0 mx-auto max-w-4xl text-center"
+      className="relative z-0 mx-auto w-full max-w-4xl text-center"
     >
       {titleComponent}
     </motion.div>
@@ -104,7 +105,7 @@ export const Card = ({
         rotateX: rotate,
         scale,
       }}
-      className="relative z-10 mx-auto -mt-10 h-[26rem] w-full max-w-4xl rounded-[30px] border-4 border-[#6C6C6C] bg-[#222222] p-2 md:-mt-14 md:h-[36rem] md:p-5"
+      className="relative z-10 mx-auto -mt-4 h-[25rem] w-full max-w-4xl rounded-[30px] border-4 border-[#6C6C6C] bg-[#222222] p-2 md:-mt-6 md:h-[34rem] md:p-5"
     >
       <div className="h-full w-full overflow-hidden rounded-2xl bg-surface md:rounded-2xl md:p-4">
         {children}
