@@ -9,13 +9,6 @@ import {
 import { Lock, Wifi } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import {
-  AppleFilesIcon,
-  AppleMailIcon,
-  ApplePhotosAwardIcon,
-  AppleSettingsIcon,
-  AppleTerminalIcon,
-} from "@/components/ui/apple-dock-icons";
 import { Auth30 } from "@/components/ui/auth30";
 import { useLanguage } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -43,7 +36,6 @@ export function IpadExperience() {
     return () => window.clearInterval(interval);
   }, []);
 
-  // Once unlocked, stay unlocked even when scrolling back up (only Lock button re-locks)
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (hasUnlocked) return;
     if (latest < 160) {
@@ -105,31 +97,31 @@ export function IpadExperience() {
   const dockApps = [
     {
       href: "#about",
-      icon: AppleTerminalIcon,
+      iconSrc: "/images/dock/terminal.png",
       label: lang === "ar" ? "عنّي" : "About",
       active: true,
     },
     {
       href: "#experience",
-      icon: AppleSettingsIcon,
+      iconSrc: "/images/dock/calendar.png",
       label: lang === "ar" ? "الخبرات" : "Experience",
       active: false,
     },
     {
       href: "#projects",
-      icon: AppleFilesIcon,
+      iconSrc: "/images/dock/safari.png",
       label: lang === "ar" ? "المشاريع" : "Projects",
       active: true,
     },
     {
       href: "#achievements",
-      icon: ApplePhotosAwardIcon,
+      iconSrc: "/images/dock/photos.png",
       label: lang === "ar" ? "الإنجازات" : "Awards",
       active: false,
     },
     {
       href: "#contact",
-      icon: AppleMailIcon,
+      iconSrc: "/images/dock/mail.png",
       label: lang === "ar" ? "تواصل" : "Contact",
       active: false,
     },
@@ -172,7 +164,7 @@ export function IpadExperience() {
         />
       </motion.div>
 
-      {/* Top iPadOS Status Bar (always on top z-30) */}
+      {/* Top iPadOS Status Bar */}
       <div
         dir="ltr"
         className={`relative z-30 flex items-center justify-between px-6 pt-3.5 text-[11px] font-medium tracking-wide ${
@@ -208,7 +200,7 @@ export function IpadExperience() {
         </div>
       </div>
 
-      {/* Stage Transitions: Lock -> PIN (full inset-0) -> Unlocked Home */}
+      {/* Stage Transitions */}
       <AnimatePresence mode="wait">
         {stage === "lock" && (
           <motion.div
@@ -381,7 +373,7 @@ export function IpadExperience() {
               </button>
             </div>
 
-            {/* Tilted Apple Liquid Glass Dock with Authentic Apple Icons */}
+            {/* Tilted Apple Dock with Real Apple Icons */}
             <div
               className="mx-auto flex flex-col items-center gap-3"
               style={{ perspective: "700px" }}
@@ -394,39 +386,43 @@ export function IpadExperience() {
                 className={`flex items-center gap-3 rounded-[24px] border px-3.5 py-2.5 backdrop-blur-2xl sm:gap-4 sm:px-5 sm:py-3 ${
                   isLight
                     ? "border-black/15 bg-white/65 shadow-[0_14px_32px_rgba(0,0,0,0.16),inset_0_1px_1px_rgba(255,255,255,0.7)]"
-                    : "border-white/15 bg-[#222120]/75 shadow-[0_16px_34px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.22)]"
+                    : "border-white/15 bg-[#222120]/80 shadow-[0_16px_34px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.22)]"
                 }`}
               >
-                {dockApps.map((app) => {
-                  const Icon = app.icon;
-                  return (
-                    <motion.a
-                      key={app.href}
-                      href={app.href}
-                      whileHover={{ y: -7, scale: 1.14 }}
-                      whileTap={{ scale: 0.94 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 340,
-                        damping: 20,
-                      }}
-                      className="group flex flex-col items-center gap-1"
-                    >
-                      <span className="block size-11 overflow-hidden rounded-[12px] shadow-[0_6px_14px_rgba(0,0,0,0.3)] sm:size-12">
-                        <Icon />
-                      </span>
-                      <span
-                        className={`size-1 rounded-full transition-opacity ${
-                          app.active
-                            ? isLight
-                              ? "bg-[#171615]/75 opacity-100"
-                              : "bg-[#ebe6dc]/85 opacity-100"
-                            : "opacity-0"
-                        }`}
-                      />
-                    </motion.a>
-                  );
-                })}
+                {dockApps.map((app) => (
+                  <motion.a
+                    key={app.href}
+                    href={app.href}
+                    title={app.label}
+                    aria-label={app.label}
+                    whileHover={{ y: -8, scale: 1.15 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 340,
+                      damping: 20,
+                    }}
+                    className="group flex flex-col items-center gap-1"
+                  >
+                    <Image
+                      src={app.iconSrc}
+                      alt={app.label}
+                      width={48}
+                      height={48}
+                      className="size-11 rounded-[11px] object-contain shadow-[0_6px_14px_rgba(0,0,0,0.35)] sm:size-12"
+                      draggable={false}
+                    />
+                    <span
+                      className={`size-1 rounded-full transition-opacity ${
+                        app.active
+                          ? isLight
+                            ? "bg-[#171615]/75 opacity-100"
+                            : "bg-[#ebe6dc]/85 opacity-100"
+                          : "opacity-0"
+                      }`}
+                    />
+                  </motion.a>
+                ))}
               </motion.div>
               <div
                 className={`h-1 w-28 rounded-full ${

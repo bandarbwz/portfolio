@@ -89,11 +89,40 @@ export const Card = ({
       style={{
         rotateX: rotate,
         scale,
+        background:
+          "linear-gradient(145deg, #d4d6db 0%, #7c7e84 22%, #b5b7bd 48%, #63656b 76%, #c8cacf 100%)",
       }}
-      className="mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[30px] border-4 border-[#6C6C6C] bg-[#222222] p-2 md:h-[40rem] md:p-6"
+      className="relative mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[34px] p-[2.5px] md:h-[40rem] md:p-[3px]"
     >
-      <div className="h-full w-full overflow-hidden rounded-2xl bg-[#0e0e0e] md:rounded-2xl">
-        {children}
+      {/* Physical iPad Pro Hardware Buttons (Top Power + Left Volume) */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-[3px] left-12 h-[3px] w-10 rounded-t-sm bg-gradient-to-r from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-14 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-24 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
+      />
+
+      {/* Uniform Glossy Black Glass Bezel */}
+      <div className="relative h-full w-full rounded-[31px] bg-[#08080a] p-3 shadow-[inset_0_0_2px_rgba(255,255,255,0.22)] md:p-4">
+        {/* Top Centered Camera / Face ID Sensor Dot */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 md:top-2"
+        >
+          <span className="size-1.5 rounded-full bg-[#1a1f2e] ring-1 ring-[#2b3145]" />
+          <span className="size-1 rounded-full bg-[#151518]" />
+        </div>
+
+        {/* Display Screen */}
+        <div className="h-full w-full overflow-hidden rounded-[20px] bg-[#0e0e0e]">
+          {children}
+        </div>
       </div>
     </motion.div>
   );
