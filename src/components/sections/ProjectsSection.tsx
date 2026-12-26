@@ -1,92 +1,62 @@
 "use client";
 
-import { SectionHeading } from "@/components/SectionHeading";
-import { projects } from "@/data/portfolio";
+import {
+  TiltStackScroll,
+  type TiltStackCard,
+} from "@/components/ui/tilt-stack-scroll";
 import { useLanguage } from "@/lib/i18n";
 
 export function ProjectsSection() {
   const { lang } = useLanguage();
+  const isAr = lang === "ar";
+
+  const cards: TiltStackCard[] = [
+    {
+      title: "FinTwin",
+      kicker: isAr
+        ? "المركز الأول — هاكاثون نمكّن للذكاء الاصطناعي 2026"
+        : "1st Place — NMKKN AI Hackathon 2026",
+      description: isAr
+        ? "منصة ذكية لمحاكاة التدفقات النقدية للمنشآت الصغيرة والمتوسطة، تساعد على اختبار القرارات المالية والتنبؤ بالسيولة قبل الصرف."
+        : "An AI cash flow simulation platform for SMEs that models financial scenarios and forecasts liquidity before you spend.",
+      image: "/images/fintwin.png",
+      alt: "FinTwin landing page",
+      websiteHref: "https://fintwin-lab.vercel.app",
+      ctaLabel: isAr ? "زيارة الموقع" : "Visit Website",
+      githubHref: "https://github.com/zeko-1/FinTwin",
+      githubLabel: "GitHub",
+      linkedinHref:
+        "https://www.linkedin.com/feed/update/urn:li:activity:7541192922776600576/",
+      linkedinLabel: isAr ? "منشور LinkedIn" : "LinkedIn Post",
+    },
+    {
+      title: "UniFlyleaf",
+      kicker: isAr
+        ? "منصة معرفية جامعية بالذكاء الاصطناعي"
+        : "AI University Knowledge Platform",
+      description: isAr
+        ? "منصة تحوّل الأدلة واللوائح الجامعية إلى إجابات فورية للطلاب موثقة برقم الصفحة والمصدر، مع لوحة تحكم للموظفين."
+        : "An AI platform that turns official university handbooks and policies into source-cited student answers with an admin dashboard.",
+      image: "/images/uniflyleaf.png",
+      alt: "UniFlyleaf landing page",
+      websiteHref: "https://uniflyleaf.vercel.app",
+      ctaLabel: isAr ? "زيارة الموقع" : "Visit Website",
+      githubHref: "https://github.com/bandarbwz/uniflyleaf",
+      githubLabel: "GitHub",
+      linkedinHref: "https://www.linkedin.com/in/bandarbawazir/details/projects/",
+      linkedinLabel: "LinkedIn",
+    },
+  ];
 
   return (
     <section id="projects">
-      <SectionHeading
-        title={lang === "ar" ? "المشاريع" : "Projects"}
-        subtitle={
-          lang === "ar"
-            ? "مختارات من التطبيقات والأنظمة التي عملت على بنائها."
-            : "Selected web applications, AI tools, and software systems I’ve built."
-        }
+      <TiltStackScroll
+        cards={cards}
+        eyebrow={isAr ? "أبرز الأعمال" : "Selected Work"}
+        heading={isAr ? "المشاريع" : "Projects"}
+        dir={isAr ? "rtl" : "ltr"}
+        snap
       />
-
-      <div className="space-y-6">
-        {projects.map((project) => (
-          <article
-            key={project.title}
-            className="space-y-5 rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/50 sm:p-8"
-          >
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-display text-2xl font-bold text-foreground">
-                    {project.title}
-                  </h3>
-                  {project.highlight && (
-                    <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-                      {project.highlight[lang]}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1 text-sm font-medium text-accent">
-                  {project.subtitle[lang]}
-                </p>
-              </div>
-              <span className="text-xs font-medium text-muted">
-                {project.period[lang]}
-              </span>
-            </div>
-
-            <p className="max-w-3xl text-base leading-relaxed text-muted">
-              {project.description[lang]}
-            </p>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-              <div className="flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-border bg-background px-3 py-1 text-xs font-medium text-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-foreground px-4 py-2 text-xs font-medium text-background transition-colors hover:bg-accent"
-                  >
-                    {lang === "ar" ? "معاينة المشروع" : "Live Demo"}
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
-                  >
-                    GitHub
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
     </section>
   );
 }
