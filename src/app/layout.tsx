@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { LanguageProvider } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
 import {
   plusJakarta,
   spaceGrotesk,
@@ -26,17 +27,20 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${thmanyahSans.variable} ${thmanyahSerifDisplay.variable} ${thmanyahSerifText.variable} ${plusJakarta.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/15 selection:text-accent">
-        <LanguageProvider>
-          <Navbar />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-12 sm:pt-28 sm:pb-16">
-            {children}
-          </main>
-          <Footer />
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <Navbar />
+            <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-12 sm:pt-28 sm:pb-16">
+              {children}
+            </main>
+            <Footer />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
