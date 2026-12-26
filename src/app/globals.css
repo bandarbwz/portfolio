@@ -31,9 +31,13 @@ html[data-theme="light"] {
   --font-serif: var(--font-thmanyah-serif), Georgia, serif;
 }
 
-html[lang="en"] {
+html[lang="en"],
+html[lang="en"] body {
   --font-sans: var(--font-en-sans), system-ui, sans-serif;
   --font-display: var(--font-en-sans), system-ui, sans-serif;
+  --font-serif: var(--font-en-sans), system-ui, sans-serif;
+  font-family: var(--font-en-sans), system-ui, sans-serif;
+  letter-spacing: 0em;
 }
 
 html {

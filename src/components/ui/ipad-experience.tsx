@@ -409,8 +409,8 @@ export function IpadExperience() {
                     </button>
                   </div>
                   <div className="mt-3">
-                    <p className="text-base font-semibold tracking-tight sm:text-lg">
-                      {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
+                    <p className="text-base font-semibold sm:text-lg">
+                      {lang === "ar" ? "بندر خالد" : "Bandar Khaled"}
                     </p>
                     <p className="mt-0.5 text-[11px] opacity-75">
                       {lang === "ar"

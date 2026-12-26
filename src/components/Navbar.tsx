@@ -226,7 +226,7 @@ export function Navbar() {
                           : "hover:bg-[#22201e]"
                     }`}
                   >
-                    <span className="font-display text-2xl font-bold tracking-tight transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
+                    <span className="font-display text-2xl font-bold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
                       {item.label[lang]}
                     </span>
                     <span
