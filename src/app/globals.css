@@ -31,3 +31,36 @@ body {
   color: var(--foreground);
   font-family: var(--font-thmanyah-sans), system-ui, sans-serif;
 }
+
+@keyframes logo-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.logo-sheen-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-sheen-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.logo-sheen-wrap:hover::after {
+  animation: logo-sheen 0.85s ease-out;
+}
