@@ -336,36 +336,105 @@ export function SkillsSection() {
         />
       </div>
 
-      {/* Full-Bleed Continuous Moving Bar (100vw edge-to-edge) */}
-      <div
-        dir="ltr"
-        className="marquee-wrapper relative w-screen overflow-hidden py-2"
-        style={{ marginInline: "calc(50% - 50vw)" }}
-      >
-        <div className="animate-marquee gap-4 pr-4">
-          {marqueeItems.map((skill, idx) => {
-            const isSelected = selectedSkill?.id === skill.id;
-            const isTech = skill.category === "technical";
-            return (
-              <button
-                key={`${skill.id}-${idx}`}
-                type="button"
-                onClick={() => setSelectedSkill(isSelected ? null : skill)}
-                className={`group flex shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border bg-surface px-5 py-3.5 text-center transition-colors ${
-                  isTech ? "min-w-[116px] gap-2" : "min-w-[140px] gap-1"
-                } ${
-                  isSelected
-                    ? "border-foreground"
-                    : "border-border hover:border-foreground/40"
-                }`}
-              >
-                {isTech && <TechLogo id={skill.id} />}
-                <span className="text-xs font-medium text-foreground sm:text-sm">
-                  {skill.name[lang]}
-                </span>
-              </button>
-            );
-          })}
+      {/* Full-Bleed Continuous Moving Bar (100vw edge-to-edge) with Glassmorphic Tiles & Edge Fade */}
+      <div className="relative">
+        {/* Compact Glassmorphic Info Overlay popping UPWARD above the bar (zero shadow, light blur) */}
+        <AnimatePresence mode="wait">
+          {selectedSkill && (
+            <motion.div
+              key={selectedSkill.id}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute bottom-full left-1/2 z-30 mb-2 w-[calc(100vw-2rem)] max-w-sm -translate-x-1/2 rounded-xl border border-foreground/15 bg-surface/35 p-3.5 backdrop-blur-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  {selectedSkill.category === "technical" && (
+                    <TechLogo id={selectedSkill.id} />
+                  )}
+                  <div>
+                    <p className="text-[10px] font-medium tracking-wider text-muted uppercase">
+                      {selectedSkill.category === "technical"
+                        ? lang === "ar"
+                          ? "مهارة تقنية"
+                          : "Technical Skill"
+                        : lang === "ar"
+                          ? "مهارة شخصية"
+                          : "Soft Skill"}
+                    </p>
+                    <h3 className="font-display text-sm font-bold text-foreground">
+                      {selectedSkill.name[lang]}
+                    </h3>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label={lang === "ar" ? "إغلاق" : "Close"}
+                  onClick={() => setSelectedSkill(null)}
+                  className="cursor-pointer rounded-md p-1 text-muted transition-colors hover:bg-background/40 hover:text-foreground"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+
+              <p className="mt-2 text-xs leading-relaxed text-foreground/90">
+                {selectedSkill.info[lang]}
+              </p>
+
+              <div className="mt-2.5 flex justify-end">
+                <a
+                  href="/Bandar_Bawazir_CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border border-foreground/20 bg-background/40 px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors hover:border-foreground/50"
+                >
+                  {lang === "ar" ? "عرض السيرة الذاتية" : "View CV"}
+                  <ArrowUpRight className="size-3" />
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div
+          dir="ltr"
+          className="marquee-wrapper relative w-screen overflow-hidden py-2"
+          style={{
+            marginInline: "calc(50% - 50vw)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+          }}
+        >
+          <div className="animate-marquee gap-4 pr-4">
+            {marqueeItems.map((skill, idx) => {
+              const isSelected = selectedSkill?.id === skill.id;
+              const isTech = skill.category === "technical";
+              return (
+                <button
+                  key={`${skill.id}-${idx}`}
+                  type="button"
+                  onClick={() => setSelectedSkill(isSelected ? null : skill)}
+                  className={`group flex shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border bg-surface/40 px-5 py-3.5 text-center backdrop-blur-sm transition-colors ${
+                    isTech ? "min-w-[116px] gap-2" : "min-w-[140px] gap-1"
+                  } ${
+                    isSelected
+                      ? "border-foreground/70"
+                      : "border-border/60 hover:border-foreground/40"
+                  }`}
+                >
+                  {isTech && <TechLogo id={skill.id} />}
+                  <span className="text-xs font-medium text-foreground sm:text-sm">
+                    {skill.name[lang]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -375,67 +444,6 @@ export function SkillsSection() {
           ? "المهارات التقنية — المهارات الشخصية"
           : "Technical Skills — Soft Skills"}
       </p>
-
-      {/* Floating Glassmorphic Info Overlay (does NOT push layout down) */}
-      <AnimatePresence mode="wait">
-        {selectedSkill && (
-          <motion.div
-            key={selectedSkill.id}
-            initial={{ opacity: 0, scale: 0.96, y: 6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 4 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-14 left-1/2 z-30 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 rounded-2xl border border-foreground/15 bg-surface/75 p-5 shadow-2xl backdrop-blur-xl sm:p-6"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                {selectedSkill.category === "technical" && (
-                  <TechLogo id={selectedSkill.id} />
-                )}
-                <div>
-                  <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                    {selectedSkill.category === "technical"
-                      ? lang === "ar"
-                        ? "مهارة تقنية"
-                        : "Technical Skill"
-                      : lang === "ar"
-                        ? "مهارة شخصية"
-                        : "Soft Skill"}
-                  </p>
-                  <h3 className="font-display text-lg font-bold text-foreground">
-                    {selectedSkill.name[lang]}
-                  </h3>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                aria-label={lang === "ar" ? "إغلاق" : "Close"}
-                onClick={() => setSelectedSkill(null)}
-                className="cursor-pointer rounded-lg p-1.5 text-muted transition-colors hover:bg-background/60 hover:text-foreground"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            <p className="mt-3 text-sm leading-relaxed text-foreground/85">
-              {selectedSkill.info[lang]}
-            </p>
-
-            <div className="mt-4 flex justify-end">
-              <a
-                href="/Bandar_Bawazir_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-foreground/20 bg-background/50 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/50"
-              >
-                {lang === "ar" ? "عرض السيرة الذاتية" : "View CV"}
-                <ArrowUpRight className="size-3.5" />
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
