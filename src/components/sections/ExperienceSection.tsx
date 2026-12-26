@@ -77,7 +77,7 @@ export function ExperienceSection() {
           trigger={isInView}
           className="text-center font-display text-3xl font-bold text-foreground sm:text-4xl"
         >
-          {lang === "ar" ? "الخبرات والقيادة" : "Experience & Leadership"}
+          {lang === "ar" ? "الخبرات" : "Experience"}
         </TextEffect>
 
         <motion.div
