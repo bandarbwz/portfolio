@@ -130,24 +130,30 @@ export function Navbar() {
                 </span>
               </span>
 
-              {/* Crisp integer-pixel 3-line asymmetric icon (all lines equal 2px thickness) */}
+              {/* Crisp integer-pixel 3-line asymmetric icon with smooth hover choreography */}
               <span
-                className="flex w-7 flex-col items-start gap-[5px]"
+                className={`flex w-7 flex-col items-start gap-[5px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  menuOpen ? "group-hover:rotate-90" : ""
+                }`}
                 aria-hidden="true"
               >
                 <span
-                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    menuOpen ? "w-5 translate-y-[7px] rotate-45" : "w-5"
+                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    menuOpen
+                      ? "w-5 translate-y-[7px] rotate-45"
+                      : "w-5 group-hover:w-7"
                   }`}
                 />
                 <span
-                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    menuOpen ? "w-0 opacity-0" : "w-7"
+                  className={`block h-[2px] bg-[#ebe6dc] transition-all delay-[60ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    menuOpen ? "w-0 opacity-0" : "w-7 group-hover:w-4"
                   }`}
                 />
                 <span
-                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    menuOpen ? "w-5 -translate-y-[7px] -rotate-45" : "w-3.5"
+                  className={`block h-[2px] bg-[#ebe6dc] transition-all delay-[120ms] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    menuOpen
+                      ? "w-5 -translate-y-[7px] -rotate-45"
+                      : "w-3.5 group-hover:w-6"
                   }`}
                 />
               </span>
