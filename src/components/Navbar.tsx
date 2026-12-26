@@ -164,9 +164,9 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Smooth Dark Editorial Curtain Menu Overlay */}
+      {/* Smooth Light Editorial Curtain Menu Overlay (contrasts with Dark Mode page) */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#171615] px-6 pt-28 pb-10 text-[#e4e0d8] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#e4e0d8] px-6 pt-28 pb-10 text-[#171615] transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-4 opacity-0"
@@ -177,7 +177,7 @@ export function Navbar() {
           className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center"
           aria-label="Main menu"
         >
-          <ul className="divide-y divide-[#2e2b28] border-y border-[#2e2b28]">
+          <ul className="divide-y divide-[#c5bfb4] border-y border-[#c5bfb4]">
             {navLinks.map((item, idx) => {
               const active = activeId === item.href;
               return (
@@ -198,14 +198,14 @@ export function Navbar() {
                   <a
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`group flex items-center justify-between px-4 py-4 transition-colors duration-300 hover:bg-[#22201e] sm:py-5 ${
-                      active ? "bg-[#22201e]/80" : ""
+                    className={`group flex items-center justify-between px-4 py-4 transition-colors duration-300 hover:bg-[#d8d3c9] sm:py-5 ${
+                      active ? "bg-[#d8d3c9]/80" : ""
                     }`}
                   >
-                    <span className="font-display text-2xl font-bold tracking-tight text-[#e4e0d8] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
+                    <span className="font-display text-2xl font-bold tracking-tight text-[#171615] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
                       {item.label[lang]}
                     </span>
-                    <span className="text-sm text-[#9c958d] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-[#e4e0d8]">
+                    <span className="text-sm text-[#5e5953] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-[#171615]">
                       {lang === "ar" ? "←" : "→"}
                     </span>
                   </a>
@@ -215,14 +215,14 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 pt-6 text-xs font-medium text-[#9c958d]">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 pt-6 text-xs font-medium text-[#5e5953]">
           <span>{profile.email}</span>
           <div className="flex items-center gap-5">
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-300 hover:text-[#e4e0d8]"
+              className="transition-colors duration-300 hover:text-[#171615]"
             >
               LinkedIn
             </a>
@@ -230,7 +230,7 @@ export function Navbar() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-300 hover:text-[#e4e0d8]"
+              className="transition-colors duration-300 hover:text-[#171615]"
             >
               GitHub
             </a>
