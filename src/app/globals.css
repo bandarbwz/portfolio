@@ -33,6 +33,16 @@ html[data-theme="light"] {
 
 html[lang="en"],
 html[lang="en"] body,
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] p,
+html[lang="en"] span,
+html[lang="en"] a,
+html[lang="en"] button,
+html[lang="en"] li,
+html[lang="en"] blockquote,
 html[lang="en"] .font-display,
 html[lang="en"] .font-serif,
 html[lang="en"] .font-sans {
