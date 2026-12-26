@@ -31,7 +31,7 @@ export function AboutSection() {
           key={`about-p2-${lang}`}
           per="word"
           preset="blur"
-          delay={0.75}
+          delay={1.5}
           trigger={isInView}
           className="max-w-3xl text-lg leading-relaxed text-foreground"
         >
