@@ -33,7 +33,7 @@ function LinkedInIcon({ className }: { className?: string }) {
 
 export type TiltStackCard = {
   title: string;
-  kicker?: string;
+  subtitle?: string;
   description: string;
   image: string;
   alt?: string;
@@ -47,12 +47,9 @@ export type TiltStackCard = {
 
 export type TiltStackScrollProps = {
   cards: TiltStackCard[];
-  eyebrow?: string;
   heading?: string;
-  /** Height of the sticky stage; the section scrolls one stage per card. */
+  /** Height of the sticky stage. */
   height?: string;
-  /** Settle on the nearest card when scrolling stops. */
-  snap?: boolean;
   dir?: "ltr" | "rtl";
   className?: string;
 };
@@ -70,10 +67,6 @@ export type Pose = {
   opacity: number;
 };
 
-/**
- * Computes card i's 3D pose at scroll progress p (0 = first card, n-1 = last).
- * Incoming cards tilt up and turn into place, while earlier cards recede smoothly.
- */
 export function pose(p: number, i: number, reduced: boolean): Pose {
   const enter = i === 0 ? 1 : clamp(p - (i - 1), 0, 1);
   const depth = clamp(p - i, 0, 3);
@@ -103,7 +96,14 @@ export const toTransform = (q: Pose) =>
     3
   )}deg) rotateZ(${q.rz.toFixed(3)}deg) scale(${q.scale.toFixed(4)})`;
 
-export const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
+/** Maps raw scroll progress (0..1) into card index with dwell plateaus on first and last cards. */
+function mapScrollToCardProgress(raw: number, n: number): number {
+  if (n <= 1) return 0;
+  const startHold = 0.34;
+  const endHold = 0.78;
+  const normalized = clamp((raw - startHold) / (endHold - startHold), 0, 1);
+  return normalized * (n - 1);
+}
 
 const CSS = `
 .tss-track {
@@ -126,21 +126,8 @@ const CSS = `
   position: relative;
   z-index: 5;
   width: 100%;
-  margin: 0 auto 20px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid var(--border);
+  margin: 0 auto 22px;
   padding-bottom: 16px;
-}
-.tss-eyebrow {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 8px;
 }
 .tss-h {
   font-family: var(--font-display);
@@ -149,24 +136,21 @@ const CSS = `
   line-height: 1.05;
   margin: 0;
 }
-.tss-count {
-  flex: none;
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-}
-.tss-count strong {
-  color: var(--foreground);
-  font-weight: 700;
+.tss-divider {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--border);
+  margin-top: 16px;
 }
 .tss-stack {
   position: relative;
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-height: 540px;
+  max-height: 560px;
   margin: 0 auto;
 }
 .tss-card {
@@ -174,6 +158,7 @@ const CSS = `
   inset: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   border-radius: 22px;
   overflow: hidden;
   background: var(--surface);
@@ -195,12 +180,11 @@ const CSS = `
   z-index: 4;
 }
 .tss-media {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   background: var(--background);
-  border-bottom: 1px solid var(--border);
+  z-index: 1;
 }
 .tss-media img {
   position: absolute;
@@ -212,25 +196,23 @@ const CSS = `
   display: block;
 }
 .tss-body {
-  flex: none;
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
   padding: 20px 24px 22px;
   display: flex;
   flex-direction: row;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
+  background: color-mix(in oklab, var(--background) 44%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
 }
 .tss-info {
   min-width: 0;
   flex: 1;
-}
-.tss-kicker {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
 }
 .tss-title {
   font-family: var(--font-display);
@@ -240,11 +222,18 @@ const CSS = `
   margin: 0;
   color: var(--foreground);
 }
+.tss-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
 .tss-desc {
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--foreground);
+  opacity: 0.88;
   max-width: 56ch;
 }
 .tss-links {
@@ -260,8 +249,10 @@ const CSS = `
   gap: 7px;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--background);
+  border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  background: color-mix(in oklab, var(--background) 56%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: var(--foreground);
   font-size: 12px;
   font-weight: 500;
@@ -295,27 +286,6 @@ const CSS = `
   transform: translateY(-2px);
   opacity: 0.92;
 }
-.tss-progress {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  height: 2px;
-  margin: 16px auto 0;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.tss-progress > i {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--foreground);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-[dir="rtl"] .tss-progress > i {
-  transform-origin: 100% 50%;
-}
 @media (max-width: 720px) {
   .tss-stage {
     padding: 76px 0 24px;
@@ -341,17 +311,13 @@ const CSS = `
 
 export function TiltStackScroll({
   cards,
-  eyebrow,
   heading,
   height = "94vh",
-  snap = false,
   dir = "ltr",
   className,
 }: TiltStackScrollProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
-  const barRef = useRef<HTMLElement>(null);
-  const numRef = useRef<HTMLElement>(null);
   const n = cards.length;
 
   useEffect(() => {
@@ -363,7 +329,6 @@ export function TiltStackScroll({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let current = -1;
     const render = (p: number) => {
       for (let i = 0; i < n; i++) {
         const el = cardRefs.current[i];
@@ -374,15 +339,6 @@ export function TiltStackScroll({
         el.style.zIndex = String(i + 1);
         el.style.pointerEvents = Math.round(p) === i ? "auto" : "none";
         el.style.setProperty("--tss-shade", q.shade.toFixed(3));
-      }
-      if (barRef.current) {
-        const frac = n > 1 ? p / (n - 1) : 1;
-        barRef.current.style.transform = `scaleX(${frac.toFixed(4)})`;
-      }
-      const nearest = Math.round(clamp(p, 0, n - 1));
-      if (nearest !== current && numRef.current) {
-        current = nearest;
-        numRef.current.textContent = pad2(nearest + 1);
       }
     };
 
@@ -395,21 +351,13 @@ export function TiltStackScroll({
         end: "bottom bottom",
         scrub: 0.35,
         invalidateOnRefresh: true,
-        snap:
-          snap && n > 1
-            ? {
-                snapTo: 1 / (n - 1),
-                duration: { min: 0.2, max: 0.45 },
-                delay: 0.05,
-                ease: "power2.out",
-              }
-            : undefined,
-        onUpdate: (self) => render(self.progress * (n - 1)),
+        onUpdate: (self) =>
+          render(mapScrollToCardProgress(self.progress, n)),
       });
     }, trackRef);
 
     return () => ctx.revert();
-  }, [n, snap, cards]);
+  }, [n, cards]);
 
   if (n === 0) return null;
 
@@ -418,19 +366,14 @@ export function TiltStackScroll({
       ref={trackRef}
       dir={dir}
       className={className ? `tss-track ${className}` : "tss-track"}
-      style={{ height: `calc(${n} * ${height})` }}
+      style={{ height: `calc(${n + 1.2} * ${height})` }}
     >
       <style>{CSS}</style>
       <div className="tss-stage" style={{ height }}>
-        {(heading || eyebrow) && (
+        {heading && (
           <header className="tss-head">
-            <div>
-              {eyebrow && <p className="tss-eyebrow">{eyebrow}</p>}
-              {heading && <h2 className="tss-h">{heading}</h2>}
-            </div>
-            <div className="tss-count" aria-live="polite">
-              <strong ref={numRef}>01</strong> / {pad2(n)}
-            </div>
+            <h2 className="tss-h">{heading}</h2>
+            <div className="tss-divider" aria-hidden="true" />
           </header>
         )}
 
@@ -453,8 +396,10 @@ export function TiltStackScroll({
 
               <div className="tss-body">
                 <div className="tss-info">
-                  {c.kicker && <div className="tss-kicker">{c.kicker}</div>}
                   <h3 className="tss-title">{c.title}</h3>
+                  {c.subtitle && (
+                    <p className="tss-subtitle">{c.subtitle}</p>
+                  )}
                   <p className="tss-desc">{c.description}</p>
 
                   {(c.githubHref || c.linkedinHref) && (
@@ -499,10 +444,6 @@ export function TiltStackScroll({
               </div>
             </article>
           ))}
-        </div>
-
-        <div className="tss-progress" aria-hidden="true">
-          <i ref={barRef} />
         </div>
       </div>
     </div>
