@@ -314,7 +314,7 @@ export function SkillsSection() {
   const marqueeItems = [...SKILLS_DATA, ...SKILLS_DATA];
 
   return (
-    <section id="skills" className="-mt-6 space-y-5">
+    <section id="skills" className="relative -mt-6 space-y-5">
       {/* Centered Heading + Divider */}
       <div ref={ref} className="space-y-3">
         <TextEffect
@@ -336,16 +336,11 @@ export function SkillsSection() {
         />
       </div>
 
-      {/* Continuous Moving Bar: Technical Skills (icons + label) & Soft Skills (text) */}
+      {/* Full-Bleed Continuous Moving Bar (100vw edge-to-edge) */}
       <div
         dir="ltr"
-        className="marquee-wrapper relative overflow-hidden py-2"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-        }}
+        className="marquee-wrapper relative w-screen overflow-hidden py-2"
+        style={{ marginInline: "calc(50% - 50vw)" }}
       >
         <div className="animate-marquee gap-4 pr-4">
           {marqueeItems.map((skill, idx) => {
@@ -365,7 +360,7 @@ export function SkillsSection() {
                 }`}
               >
                 {isTech && <TechLogo id={skill.id} />}
-                <span className="border-b border-border pb-0.5 text-xs font-medium text-foreground group-hover:border-foreground sm:text-sm">
+                <span className="text-xs font-medium text-foreground sm:text-sm">
                   {skill.name[lang]}
                 </span>
               </button>
@@ -381,16 +376,16 @@ export function SkillsSection() {
           : "Technical Skills — Soft Skills"}
       </p>
 
-      {/* Selected Skill Info Panel with View CV */}
+      {/* Floating Glassmorphic Info Overlay (does NOT push layout down) */}
       <AnimatePresence mode="wait">
         {selectedSkill && (
           <motion.div
             key={selectedSkill.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-5 sm:p-6"
+            initial={{ opacity: 0, scale: 0.96, y: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 4 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-14 left-1/2 z-30 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 rounded-2xl border border-foreground/15 bg-surface/75 p-5 shadow-2xl backdrop-blur-xl sm:p-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
@@ -417,13 +412,13 @@ export function SkillsSection() {
                 type="button"
                 aria-label={lang === "ar" ? "إغلاق" : "Close"}
                 onClick={() => setSelectedSkill(null)}
-                className="cursor-pointer rounded-lg p-1.5 text-muted transition-colors hover:bg-background hover:text-foreground"
+                className="cursor-pointer rounded-lg p-1.5 text-muted transition-colors hover:bg-background/60 hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <p className="mt-3 text-sm leading-relaxed text-foreground/85">
               {selectedSkill.info[lang]}
             </p>
 
@@ -432,7 +427,7 @@ export function SkillsSection() {
                 href="/Bandar_Bawazir_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border-b border-foreground pb-0.5 text-xs font-semibold text-foreground transition-opacity hover:opacity-75"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-foreground/20 bg-background/50 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/50"
               >
                 {lang === "ar" ? "عرض السيرة الذاتية" : "View CV"}
                 <ArrowUpRight className="size-3.5" />
