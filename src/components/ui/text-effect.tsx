@@ -28,9 +28,9 @@ type TextEffectProps = {
 };
 
 const defaultStaggerTimes: Record<"char" | "word" | "line", number> = {
-  char: 0.03,
-  word: 0.055,
-  line: 0.12,
+  char: 0.04,
+  word: 0.095,
+  line: 0.15,
 };
 
 const defaultContainerVariants: Variants = {
@@ -38,7 +38,7 @@ const defaultContainerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.055,
+      staggerChildren: 0.095,
     },
   },
   exit: {
@@ -61,14 +61,14 @@ const presetVariants: Record<
   blur: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, filter: "blur(3px)", y: 4 },
+      hidden: { opacity: 0, filter: "blur(1.5px)", y: 2 },
       visible: {
         opacity: 1,
         filter: "blur(0px)",
         y: 0,
-        transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+        transition: { duration: 1.05, ease: [0.25, 0.1, 0.25, 1] },
       },
-      exit: { opacity: 0, filter: "blur(3px)" },
+      exit: { opacity: 0, filter: "blur(1.5px)" },
     },
   },
   shake: {
