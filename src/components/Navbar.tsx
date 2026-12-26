@@ -43,10 +43,14 @@ export function Navbar() {
     <>
       <header
         dir="ltr"
-        className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md"
+        className={`sticky top-0 z-50 border-b transition-colors duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          menuOpen
+            ? "border-[#2e2b28] bg-[#171615]/95 backdrop-blur-md"
+            : "border-border/80 bg-background/90 backdrop-blur-md"
+        }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          {/* Logo only — compact Hodos Lab proportions with continuous shimmer */}
+          {/* Compact BK Logo only with continuous multi-tone shimmer */}
           <a
             href="#hero"
             onClick={() => setMenuOpen(false)}
@@ -54,32 +58,43 @@ export function Navbar() {
             className="block py-0.5"
           >
             <span
-              className="bk-logo-shimmer block h-7 w-11"
+              className={`block h-7 w-11 transition-all duration-700 ${
+                menuOpen ? "bk-logo-shimmer-light" : "bk-logo-shimmer"
+              }`}
               role="img"
               aria-label="BK Logo"
             />
           </a>
 
-          {/* Fixed-position right controls (never flip on AR/EN or shift on MENU toggle) */}
+          {/* Stationary right controls */}
           <div className="flex items-center gap-5">
+            {/* Silky EN | AR pill toggle */}
             <div
               role="group"
               aria-label="Language switcher"
-              className="relative grid grid-cols-2 items-center rounded-full border border-border bg-surface p-0.5"
+              className={`relative grid grid-cols-2 items-center rounded-full border p-0.5 transition-colors duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                menuOpen
+                  ? "border-[#3a3632] bg-[#242220]"
+                  : "border-border bg-surface"
+              }`}
             >
               <span
                 aria-hidden="true"
-                className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  lang === "ar" ? "translate-x-full" : "translate-x-0"
-                }`}
+                className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  menuOpen ? "bg-[#f5f2ec]" : "bg-foreground"
+                } ${lang === "ar" ? "translate-x-full" : "translate-x-0"}`}
               />
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={`relative z-10 cursor-pointer px-3 py-1 text-[11px] font-semibold tracking-wider transition-colors duration-200 ${
+                className={`relative z-10 cursor-pointer px-3 py-1 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
                   lang === "en"
-                    ? "text-background"
-                    : "text-muted hover:text-foreground"
+                    ? menuOpen
+                      ? "text-[#171615]"
+                      : "text-background"
+                    : menuOpen
+                      ? "text-[#a8a29a] hover:text-[#f5f2ec]"
+                      : "text-muted hover:text-foreground"
                 }`}
               >
                 EN
@@ -87,44 +102,73 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("ar")}
-                className={`relative z-10 cursor-pointer px-3 py-1 text-[11px] font-semibold tracking-wider transition-colors duration-200 ${
+                className={`relative z-10 cursor-pointer px-3 py-1 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
                   lang === "ar"
-                    ? "text-background"
-                    : "text-muted hover:text-foreground"
+                    ? menuOpen
+                      ? "text-[#171615]"
+                      : "text-background"
+                    : menuOpen
+                      ? "text-[#a8a29a] hover:text-[#f5f2ec]"
+                      : "text-muted hover:text-foreground"
                 }`}
               >
                 AR
               </button>
             </div>
 
-            {/* Hodos-style MENU trigger with fixed width so EN|AR stays stationary */}
+            {/* Hodos-style MENU / CLOSE trigger with smooth crossfade */}
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="group flex cursor-pointer items-center gap-3 py-1 text-[11px] font-medium tracking-[0.22em] text-foreground uppercase transition-opacity hover:opacity-75"
+              className={`group flex cursor-pointer items-center gap-3 py-1 text-[11px] font-medium tracking-[0.22em] uppercase transition-colors duration-500 ${
+                menuOpen ? "text-[#f5f2ec]" : "text-foreground"
+              }`}
               aria-expanded={menuOpen}
               aria-label="Toggle menu"
             >
-              <span className="inline-block w-12 text-right">
-                {menuOpen ? "CLOSE" : "MENU"}
+              <span className="relative inline-block h-4 w-13 overflow-hidden text-right">
+                <span
+                  className={`absolute inset-0 flex items-center justify-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen
+                      ? "-translate-y-full opacity-0"
+                      : "translate-y-0 opacity-100"
+                  }`}
+                >
+                  MENU
+                </span>
+                <span
+                  className={`absolute inset-0 flex items-center justify-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-full opacity-0"
+                  }`}
+                >
+                  CLOSE
+                </span>
               </span>
+
+              {/* Hodos Lab 3-line asymmetric icon */}
               <span
-                className="flex w-6 flex-col items-end gap-[4px]"
+                className="flex w-7 flex-col items-start gap-[5px]"
                 aria-hidden="true"
               >
                 <span
-                  className={`block h-[1.5px] rounded-full bg-foreground transition-all duration-300 ease-out ${
-                    menuOpen ? "w-5 translate-y-[5.5px] rotate-45" : "w-6"
+                  className={`block h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen
+                      ? "w-5 translate-y-[6.5px] rotate-45 bg-[#f5f2ec]"
+                      : "w-5 bg-foreground"
                   }`}
                 />
                 <span
-                  className={`block h-[1.5px] rounded-full bg-foreground transition-all duration-300 ease-out ${
-                    menuOpen ? "w-0 opacity-0" : "w-4"
+                  className={`block h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen ? "w-0 opacity-0 bg-[#f5f2ec]" : "w-7 bg-foreground"
                   }`}
                 />
                 <span
-                  className={`block h-[1.5px] rounded-full bg-foreground transition-all duration-300 ease-out ${
-                    menuOpen ? "w-5 -translate-y-[5.5px] -rotate-45" : "w-2.5"
+                  className={`block h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen
+                      ? "w-5 -translate-y-[6.5px] -rotate-45 bg-[#f5f2ec]"
+                      : "w-3.5 bg-foreground"
                   }`}
                 />
               </span>
@@ -133,12 +177,12 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Simple, gentle editorial menu overlay (no numbers) */}
+      {/* Rich Dark Editorial Curtain Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-background/97 px-6 pt-28 pb-10 backdrop-blur-md transition-all duration-300 ease-out ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#171615] px-6 pt-28 pb-10 text-[#f5f2ec] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0"
+            : "pointer-events-none -translate-y-6 opacity-0"
         }`}
         aria-hidden={!menuOpen}
       >
@@ -146,22 +190,32 @@ export function Navbar() {
           className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center"
           aria-label="Main menu"
         >
-          <ul className="divide-y divide-border border-y border-border">
-            {navLinks.map((item) => {
+          <ul className="divide-y divide-[#2e2b28] border-y border-[#2e2b28]">
+            {navLinks.map((item, idx) => {
               const active = activeId === item.href;
               return (
-                <li key={item.href}>
+                <li
+                  key={item.href}
+                  style={{
+                    transitionDelay: menuOpen ? `${idx * 55}ms` : "0ms",
+                  }}
+                  className={`transition-all duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-4 opacity-0"
+                  }`}
+                >
                   <a
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`group flex items-center justify-between px-4 py-4 transition-colors duration-200 hover:bg-surface sm:py-5 ${
-                      active ? "bg-surface/70" : ""
+                    className={`group flex items-center justify-between px-4 py-4 transition-colors duration-300 hover:bg-[#22201e] sm:py-5 ${
+                      active ? "bg-[#22201e]/80" : ""
                     }`}
                   >
-                    <span className="font-display text-2xl font-bold tracking-tight text-foreground transition-opacity duration-200 group-hover:opacity-75 sm:text-3xl">
+                    <span className="font-display text-2xl font-bold tracking-tight text-[#f5f2ec] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 sm:text-3xl">
                       {item.label[lang]}
                     </span>
-                    <span className="text-sm text-muted transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-foreground">
+                    <span className="text-sm text-[#9c958d] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-[#f5f2ec]">
                       {lang === "ar" ? "←" : "→"}
                     </span>
                   </a>
@@ -171,14 +225,14 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 pt-6 text-xs font-medium text-muted">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 pt-6 text-xs font-medium text-[#9c958d]">
           <span>{profile.email}</span>
           <div className="flex items-center gap-5">
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground"
+              className="transition-colors duration-300 hover:text-[#f5f2ec]"
             >
               LinkedIn
             </a>
@@ -186,7 +240,7 @@ export function Navbar() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground"
+              className="transition-colors duration-300 hover:text-[#f5f2ec]"
             >
               GitHub
             </a>

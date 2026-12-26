@@ -1,4 +1,19 @@
+import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
+
+export const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-en-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+export const spaceGrotesk = Space_Grotesk({
+  variable: "--font-en-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const thmanyahSans = localFont({
   variable: "--font-thmanyah-sans",

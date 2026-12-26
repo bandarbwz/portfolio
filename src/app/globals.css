@@ -21,6 +21,11 @@
   --font-serif: var(--font-thmanyah-serif), Georgia, serif;
 }
 
+html[lang="en"] {
+  --font-sans: var(--font-en-sans), system-ui, sans-serif;
+  --font-display: var(--font-en-display), system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -29,30 +34,33 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-thmanyah-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 @keyframes bk-shimmer {
   0% {
-    background-position: 200% 0;
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
   100% {
-    background-position: -200% 0;
+    background-position: 0% 50%;
   }
 }
 
 .bk-logo-shimmer {
   background: linear-gradient(
-    115deg,
+    110deg,
     #171615 0%,
-    #171615 38%,
-    #787168 48%,
-    #d6cfc2 50%,
-    #787168 52%,
-    #171615 62%,
+    #5a1d24 22%,
+    #9e3b2e 40%,
+    #d6b08c 50%,
+    #9e3b2e 60%,
+    #5a1d24 78%,
     #171615 100%
   );
-  background-size: 250% 100%;
+  background-size: 280% 280%;
   -webkit-mask-image: url("/images/bk-logo.png");
   mask-image: url("/images/bk-logo.png");
   -webkit-mask-size: contain;
@@ -61,5 +69,26 @@ body {
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  animation: bk-shimmer 4.5s linear infinite;
+  animation: bk-shimmer 7s ease-in-out infinite;
+}
+
+.bk-logo-shimmer-light {
+  background: linear-gradient(
+    110deg,
+    #f5f2ec 0%,
+    #d6b08c 35%,
+    #ffffff 50%,
+    #d6b08c 65%,
+    #f5f2ec 100%
+  );
+  background-size: 260% 260%;
+  -webkit-mask-image: url("/images/bk-logo.png");
+  mask-image: url("/images/bk-logo.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: bk-shimmer 7s ease-in-out infinite;
 }
