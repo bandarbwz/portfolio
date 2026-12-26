@@ -308,14 +308,39 @@ const SKILLS_DATA: SkillItem[] = [
 export function SkillsSection() {
   const { lang } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
+  const [selected, setSelected] = useState<{
+    skill: SkillItem;
+    anchorX: number;
+  } | null>(null);
 
   const marqueeItems = [...SKILLS_DATA, ...SKILLS_DATA];
 
+  const handleSelect = (
+    skill: SkillItem,
+    el: HTMLButtonElement
+  ) => {
+    if (selected?.skill.id === skill.id) {
+      setSelected(null);
+      return;
+    }
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    const wRect = wrapper.getBoundingClientRect();
+    const bRect = el.getBoundingClientRect();
+    const rawCenter = bRect.left - wRect.left + bRect.width / 2;
+    const halfCard = Math.min(160, (wRect.width - 32) / 2);
+    const clampedX = Math.max(
+      halfCard + 16,
+      Math.min(wRect.width - halfCard - 16, rawCenter)
+    );
+    setSelected({ skill, anchorX: clampedX });
+  };
+
   return (
-    <section id="skills" className="relative -mt-6 space-y-5">
-      {/* Centered Heading + Divider */}
+    <section id="skills" className="relative -mt-6 space-y-6">
+      {/* Centered Heading + Full-Width (100vw) Divider */}
       <div ref={ref} className="space-y-3">
         <TextEffect
           key={`skills-title-${lang}`}
@@ -329,34 +354,42 @@ export function SkillsSection() {
         </TextEffect>
 
         <motion.div
+          dir="ltr"
           initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="h-px w-full origin-center bg-border"
+          className="relative h-px w-screen origin-center bg-border"
+          style={{ marginInline: "calc(50% - 50vw)" }}
         />
       </div>
 
       {/* Full-Bleed Continuous Moving Bar (100vw edge-to-edge) with Glassmorphic Tiles & Edge Fade */}
-      <div className="relative">
-        {/* Compact Glassmorphic Info Overlay popping UPWARD above the bar (zero shadow, light blur) */}
+      <div
+        ref={wrapperRef}
+        dir="ltr"
+        className="relative w-screen pt-2"
+        style={{ marginInline: "calc(50% - 50vw)" }}
+      >
+        {/* Compact Glassmorphic Info Overlay directly above the clicked skill */}
         <AnimatePresence mode="wait">
-          {selectedSkill && (
+          {selected && (
             <motion.div
-              key={selectedSkill.id}
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              key={selected.skill.id}
+              initial={{ opacity: 0, scale: 0.96, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              exit={{ opacity: 0, scale: 0.96, y: 4 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute bottom-full left-1/2 z-30 mb-2 w-[calc(100vw-2rem)] max-w-sm -translate-x-1/2 rounded-xl border border-foreground/15 bg-surface/35 p-3.5 backdrop-blur-sm"
+              style={{ left: selected.anchorX }}
+              className="absolute bottom-full z-30 mb-1.5 w-[calc(100vw-2rem)] max-w-xs -translate-x-1/2 rounded-xl border border-foreground/15 bg-surface/40 p-3 backdrop-blur-sm"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  {selectedSkill.category === "technical" && (
-                    <TechLogo id={selectedSkill.id} />
+              <div className="flex items-start justify-between gap-2.5">
+                <div className="flex items-center gap-2">
+                  {selected.skill.category === "technical" && (
+                    <TechLogo id={selected.skill.id} />
                   )}
                   <div>
                     <p className="text-[10px] font-medium tracking-wider text-muted uppercase">
-                      {selectedSkill.category === "technical"
+                      {selected.skill.category === "technical"
                         ? lang === "ar"
                           ? "مهارة تقنية"
                           : "Technical Skill"
@@ -365,7 +398,7 @@ export function SkillsSection() {
                           : "Soft Skill"}
                     </p>
                     <h3 className="font-display text-sm font-bold text-foreground">
-                      {selectedSkill.name[lang]}
+                      {selected.skill.name[lang]}
                     </h3>
                   </div>
                 </div>
@@ -373,18 +406,21 @@ export function SkillsSection() {
                 <button
                   type="button"
                   aria-label={lang === "ar" ? "إغلاق" : "Close"}
-                  onClick={() => setSelectedSkill(null)}
+                  onClick={() => setSelected(null)}
                   className="cursor-pointer rounded-md p-1 text-muted transition-colors hover:bg-background/40 hover:text-foreground"
                 >
                   <X className="size-3.5" />
                 </button>
               </div>
 
-              <p className="mt-2 text-xs leading-relaxed text-foreground/90">
-                {selectedSkill.info[lang]}
+              <p
+                dir="auto"
+                className="mt-1.5 text-xs leading-relaxed text-foreground/90"
+              >
+                {selected.skill.info[lang]}
               </p>
 
-              <div className="mt-2.5 flex justify-end">
+              <div className="mt-2 flex justify-end">
                 <a
                   href="/Bandar_Bawazir_CV.pdf"
                   target="_blank"
@@ -400,25 +436,26 @@ export function SkillsSection() {
         </AnimatePresence>
 
         <div
-          dir="ltr"
-          className="marquee-wrapper relative w-screen overflow-hidden py-2"
+          className="marquee-wrapper relative w-full overflow-hidden py-2"
           style={{
-            marginInline: "calc(50% - 50vw)",
             WebkitMaskImage:
               "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
             maskImage:
               "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
           }}
         >
-          <div className="animate-marquee gap-4 pr-4">
+          <div
+            className="animate-marquee gap-4 pr-4"
+            style={selected ? { animationPlayState: "paused" } : undefined}
+          >
             {marqueeItems.map((skill, idx) => {
-              const isSelected = selectedSkill?.id === skill.id;
+              const isSelected = selected?.skill.id === skill.id;
               const isTech = skill.category === "technical";
               return (
                 <button
                   key={`${skill.id}-${idx}`}
                   type="button"
-                  onClick={() => setSelectedSkill(isSelected ? null : skill)}
+                  onClick={(e) => handleSelect(skill, e.currentTarget)}
                   className={`group flex shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border bg-surface/40 px-5 py-3.5 text-center backdrop-blur-sm transition-colors ${
                     isTech ? "min-w-[116px] gap-2" : "min-w-[140px] gap-1"
                   } ${
@@ -437,13 +474,6 @@ export function SkillsSection() {
           </div>
         </div>
       </div>
-
-      {/* Label underneath the moving bar */}
-      <p className="text-center text-xs font-medium tracking-wide text-muted">
-        {lang === "ar"
-          ? "المهارات التقنية — المهارات الشخصية"
-          : "Technical Skills — Soft Skills"}
-      </p>
     </section>
   );
 }
