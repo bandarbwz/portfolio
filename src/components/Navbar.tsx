@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ThemeToggleButton1 } from "@/components/ui/theme-toggle-button";
 import { navLinks, profile } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -67,24 +68,12 @@ export function Navbar() {
 
           {/* Stationary right controls */}
           <div className="flex items-center gap-3.5 sm:gap-4">
-            {/* Minimalist Sliding-Orb Dark / Light Pill Switch (no Sun/Moon icons) */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              role="switch"
-              aria-checked={!isDark}
-              aria-label={
-                isDark ? "Switch to light mode" : "Switch to dark mode"
-              }
-              className="group relative flex h-7 w-12 cursor-pointer items-center rounded-full border border-[#ebe6dc]/50 p-1 transition-colors duration-500 hover:border-[#ebe6dc]"
-            >
-              <span
-                aria-hidden="true"
-                className={`block h-4.5 w-4.5 rounded-full bg-[#ebe6dc] transition-all duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-active:w-6 ${
-                  isDark ? "translate-x-0" : "translate-x-5"
-                }`}
-              />
-            </button>
+            {/* Geometric Split-Circle Theme Toggle (ThemeToggleButton1 with spring physics) */}
+            <ThemeToggleButton1
+              isDark={isDark}
+              onToggle={toggleTheme}
+              className="size-7"
+            />
 
             {/* EN | AR pill toggle */}
             <div
