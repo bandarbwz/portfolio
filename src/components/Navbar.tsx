@@ -1,5 +1,6 @@
 "use client";
 
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ThemeToggleButton1 } from "@/components/ui/theme-toggle-button";
 import { navLinks, profile } from "@/data/portfolio";
@@ -9,8 +10,23 @@ import { useTheme } from "@/lib/theme";
 export function Navbar() {
   const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { scrollY } = useScroll();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("#hero");
+  const [hidden, setHidden] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    if (menuOpen) {
+      setHidden(false);
+      return;
+    }
+    const previous = scrollY.getPrevious() ?? 0;
+    if (latest > previous && latest > 80) {
+      setHidden(true);
+    } else if (latest < previous || latest <= 80) {
+      setHidden(false);
+    }
+  });
 
   useEffect(() => {
     const ids = navLinks.map((item) => item.href.replace("#", ""));
@@ -46,10 +62,14 @@ export function Navbar() {
 
   return (
     <>
-      {/* Floating borderless header with automatic mix-blend-difference inversion */}
+      {/* Floating borderless header with auto-hide on scroll down & reveal on scroll up */}
       <header
         dir="ltr"
-        className="fixed inset-x-0 top-0 z-50 mix-blend-difference"
+        className={`fixed inset-x-0 top-0 z-50 mix-blend-difference transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hidden && !menuOpen
+            ? "pointer-events-none -translate-y-full opacity-0"
+            : "pointer-events-auto translate-y-0 opacity-100"
+        }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           {/* Compact BK Logo only */}
