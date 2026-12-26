@@ -17,51 +17,53 @@ export function ThemeToggleButton1({
     <motion.button
       type="button"
       onClick={onToggle}
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.92 }}
-      transition={{ type: "spring", stiffness: 320, damping: 20 }}
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.94 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`cursor-pointer rounded-full bg-[#171615] p-0.5 text-[#ebe6dc] ${className}`}
+      className={`relative flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent text-[#ebe6dc] ${className}`}
     >
-      <svg
+      {/* Outer ring + right half-ring (transparent cutouts, zero background halo) */}
+      <motion.svg
         viewBox="0 0 240 240"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-full w-full"
+        className="absolute inset-0 h-full w-full"
+        animate={{ rotate: isDark ? 180 : 0 }}
+        transition={{
+          type: "spring",
+          stiffness: 110,
+          damping: 16,
+          mass: 0.9,
+        }}
         aria-hidden="true"
       >
-        <motion.g
-          style={{ originX: "120px", originY: "120px" }}
-          animate={{ rotate: isDark ? -180 : 0 }}
-          transition={{
-            type: "spring",
-            stiffness: 110,
-            damping: 16,
-            mass: 0.9,
-          }}
-        >
-          <path
-            d="M120 67.5C149.25 67.5 172.5 90.75 172.5 120C172.5 149.25 149.25 172.5 120 172.5"
-            fill="#ebe6dc"
-          />
-          <path
-            d="M120 67.5C90.75 67.5 67.5 90.75 67.5 120C67.5 149.25 90.75 172.5 120 172.5"
-            fill="#171615"
-          />
-        </motion.g>
-        <motion.path
-          style={{ originX: "120px", originY: "120px" }}
-          animate={{ rotate: isDark ? 180 : 0 }}
-          transition={{
-            type: "spring",
-            stiffness: 95,
-            damping: 15,
-            mass: 1.05,
-          }}
-          d="M120 3.75C55.5 3.75 3.75 55.5 3.75 120C3.75 184.5 55.5 236.25 120 236.25C184.5 236.25 236.25 184.5 236.25 120C236.25 55.5 184.5 3.75 120 3.75ZM120 214.5V172.5C90.75 172.5 67.5 149.25 67.5 120C67.5 90.75 90.75 67.5 120 67.5V25.5C172.5 25.5 214.5 67.5 214.5 120C214.5 172.5 172.5 214.5 120 214.5Z"
-          fill="#ebe6dc"
+        <path
+          d="M120 8C58.144 8 8 58.144 8 120C8 181.856 58.144 232 120 232C181.856 232 232 181.856 232 120C232 58.144 181.856 8 120 8ZM120 208V170C92.386 170 70 147.614 70 120C70 92.386 92.386 70 120 70V32C168.601 32 208 71.399 208 120C208 168.601 168.601 208 120 208Z"
+          fill="currentColor"
         />
-      </svg>
+      </motion.svg>
+
+      {/* Inner half-disc rotating in counter-motion */}
+      <motion.svg
+        viewBox="0 0 240 240"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute inset-0 h-full w-full"
+        animate={{ rotate: isDark ? -180 : 0 }}
+        transition={{
+          type: "spring",
+          stiffness: 130,
+          damping: 15,
+          mass: 0.8,
+        }}
+        aria-hidden="true"
+      >
+        <path
+          d="M120 70C147.614 70 170 92.386 170 120C170 147.614 147.614 170 120 170V70Z"
+          fill="currentColor"
+        />
+      </motion.svg>
     </motion.button>
   );
 }

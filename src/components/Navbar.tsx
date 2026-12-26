@@ -66,20 +66,20 @@ export function Navbar() {
             />
           </a>
 
-          {/* Stationary right controls */}
-          <div className="flex items-center gap-3.5 sm:gap-4">
-            {/* Geometric Split-Circle Theme Toggle (ThemeToggleButton1 with spring physics) */}
+          {/* Stationary right controls — unified 32px (h-8) height & alignment */}
+          <div className="flex items-center gap-4">
+            {/* Geometric Split-Circle Theme Toggle (32px height, unified #ebe6dc ink) */}
             <ThemeToggleButton1
               isDark={isDark}
               onToggle={toggleTheme}
-              className="size-7"
+              className="size-8"
             />
 
-            {/* EN | AR pill toggle */}
+            {/* EN | AR pill toggle (32px height) */}
             <div
               role="group"
               aria-label="Language switcher"
-              className="relative grid grid-cols-2 items-center rounded-full border border-[#ebe6dc]/50 p-0.5"
+              className="relative grid h-8 grid-cols-2 items-center rounded-full border border-[#ebe6dc]/60 p-0.5"
             >
               <span
                 aria-hidden="true"
@@ -90,10 +90,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={`relative z-10 cursor-pointer px-3 py-1 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
+                className={`relative z-10 flex h-full cursor-pointer items-center justify-center px-3 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
                   lang === "en"
                     ? "text-[#171615]"
-                    : "text-[#ebe6dc]/75 hover:text-[#ebe6dc]"
+                    : "text-[#ebe6dc]/80 hover:text-[#ebe6dc]"
                 }`}
               >
                 EN
@@ -101,21 +101,21 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("ar")}
-                className={`relative z-10 cursor-pointer px-3 py-1 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
+                className={`relative z-10 flex h-full cursor-pointer items-center justify-center px-3 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
                   lang === "ar"
                     ? "text-[#171615]"
-                    : "text-[#ebe6dc]/75 hover:text-[#ebe6dc]"
+                    : "text-[#ebe6dc]/80 hover:text-[#ebe6dc]"
                 }`}
               >
                 AR
               </button>
             </div>
 
-            {/* Hodos-style MENU / القائمة trigger */}
+            {/* Hodos-style MENU / القائمة trigger (32px height) */}
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`group flex cursor-pointer items-center gap-3 py-1 leading-none font-medium text-[#ebe6dc] uppercase ${
+              className={`group flex h-8 cursor-pointer items-center gap-3 leading-none font-medium text-[#ebe6dc] uppercase ${
                 lang === "ar"
                   ? "text-[11px] tracking-normal"
                   : "text-[10px] tracking-[0.24em]"
