@@ -89,82 +89,64 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Single Unified About Card */}
-      <div className="space-y-6 rounded-2xl border border-border bg-surface p-6 sm:p-8">
-        {/* Bio */}
+      {/* Card 1: Full-width Horizontal Bio Card */}
+      <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <TextEffect
+          key={`about-bio-${lang}`}
+          per="word"
+          preset="blur"
+          delay={0.2}
+          trigger={isInView}
+          className="text-base leading-relaxed text-foreground sm:text-lg"
+        >
+          {lang === "ar"
+            ? "أنا بندر خالد، طالب هندسة برمجيات في جامعة سيتي ماليزيا. أبني تطبيقات ويب متكاملة وأدوات ذكاء اصطناعي."
+            : "I am Bandar Khaled, Software Engineering student at City University Malaysia. I build full stack web apps and AI tools."}
+        </TextEffect>
+      </div>
+
+      {/* Card 2: Single Combined Education Card (no Dean's List Award, no GPA) */}
+      <div className="grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-2 sm:p-8">
+        {aboutContent.education.map((edu, idx) => (
+          <div key={idx} className="space-y-1.5">
+            <p className="text-xs font-medium text-muted">
+              {edu.period[lang]}
+            </p>
+            <h3 className="font-display text-base font-bold text-foreground">
+              {edu.degree[lang]}
+            </h3>
+            <p className="text-xs text-muted">{edu.school[lang]}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Card 3: Technical Skills & Languages */}
+      <div className="grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 md:grid-cols-3">
+        <div className="space-y-3 md:col-span-2">
+          <h3 className="font-display text-sm font-bold text-foreground">
+            {lang === "ar" ? "المهارات التقنية" : "Technical Skills"}
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {aboutContent.skills.technical.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <div className="space-y-3">
-          <TextEffect
-            key={`about-p1-${lang}`}
-            per="word"
-            preset="blur"
-            delay={0.2}
-            trigger={isInView}
-            className="text-base leading-relaxed text-foreground sm:text-lg"
-          >
-            {aboutContent.paragraphs[0][lang]}
-          </TextEffect>
-          <TextEffect
-            key={`about-p2-${lang}`}
-            per="word"
-            preset="blur"
-            delay={2.4}
-            trigger={isInView}
-            className="text-sm leading-relaxed text-muted sm:text-base"
-          >
-            {aboutContent.paragraphs[1][lang]}
-          </TextEffect>
-        </div>
-
-        <div className="h-px w-full bg-border" />
-
-        {/* Education */}
-        <div className="grid gap-6 sm:grid-cols-2">
-          {aboutContent.education.map((edu, idx) => (
-            <div key={idx} className="space-y-1.5">
-              <p className="text-xs font-medium text-muted">
-                {edu.period[lang]}
-              </p>
-              <h3 className="font-display text-base font-bold text-foreground">
-                {edu.degree[lang]}
-              </h3>
-              <p className="text-xs text-muted">{edu.school[lang]}</p>
-              <p className="pt-1 text-xs font-medium text-foreground">
-                {edu.note[lang]}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="h-px w-full bg-border" />
-
-        {/* Technical Skills & Languages */}
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="space-y-3 md:col-span-2">
-            <h3 className="font-display text-sm font-bold text-foreground">
-              {lang === "ar" ? "المهارات التقنية" : "Technical Skills"}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {aboutContent.skills.technical.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="font-display text-sm font-bold text-foreground">
-              {lang === "ar" ? "اللغات" : "Languages"}
-            </h3>
-            <ul className="space-y-1.5 text-xs font-medium text-muted">
-              {aboutContent.skills.languages[lang].map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
+          <h3 className="font-display text-sm font-bold text-foreground">
+            {lang === "ar" ? "اللغات" : "Languages"}
+          </h3>
+          <ul className="space-y-1.5 text-xs font-medium text-muted">
+            {aboutContent.skills.languages[lang].map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
