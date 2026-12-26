@@ -1,6 +1,7 @@
 "use client";
 
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
+import { IpadExperience } from "@/components/ui/ipad-experience";
 import { useLanguage } from "@/lib/i18n";
 
 export function HeroSection() {
@@ -19,7 +20,7 @@ export function HeroSection() {
           </h1>
         }
       >
-        <div className="h-full w-full" />
+        <IpadExperience />
       </ContainerScroll>
     </section>
   );
