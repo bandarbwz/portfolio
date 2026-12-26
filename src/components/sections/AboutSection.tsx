@@ -1,25 +1,42 @@
 "use client";
 
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { TextEffect } from "@/components/ui/text-effect";
 import { aboutContent } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
 export function AboutSection() {
   const { lang } = useLanguage();
+  const bioRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(bioRef, { once: true, amount: 0.25 });
 
   return (
     <section id="about" className="-mt-16 space-y-10 md:-mt-28">
       <SectionHeading title={lang === "ar" ? "عنّي" : "About"} />
 
-      <div className="space-y-5">
-        {aboutContent.paragraphs.map((p, idx) => (
-          <p
-            key={idx}
-            className="max-w-3xl text-lg leading-relaxed text-foreground"
-          >
-            {p[lang]}
-          </p>
-        ))}
+      <div ref={bioRef} className="min-h-[11rem] space-y-5">
+        <TextEffect
+          key={`about-p1-${lang}`}
+          per="word"
+          preset="blur"
+          trigger={isInView}
+          className="max-w-3xl text-lg leading-relaxed text-foreground"
+        >
+          {aboutContent.paragraphs[0][lang]}
+        </TextEffect>
+
+        <TextEffect
+          key={`about-p2-${lang}`}
+          per="word"
+          preset="blur"
+          delay={0.75}
+          trigger={isInView}
+          className="max-w-3xl text-lg leading-relaxed text-foreground"
+        >
+          {aboutContent.paragraphs[1][lang]}
+        </TextEffect>
       </div>
 
       <div className="space-y-4">
