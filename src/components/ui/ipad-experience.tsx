@@ -9,6 +9,13 @@ import {
 import { Lock, Wifi } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import {
+  AppleCalendarIcon,
+  AppleMailIcon,
+  ApplePhotosIcon,
+  AppleSafariIcon,
+  AppleTerminalIcon,
+} from "@/components/ui/apple-dock-icons";
 import { Auth30 } from "@/components/ui/auth30";
 import { useLanguage } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -70,13 +77,11 @@ export function IpadExperience() {
 
   const weekdayShort = now
     ? now
-        .toLocaleDateString(lang === "ar" ? "ar-SA" : "en-US", {
-          weekday: "short",
-        })
+        .toLocaleDateString("en-US", { weekday: "short" })
         .toUpperCase()
-    : "";
+    : "SAT";
 
-  const dayNumber = now ? now.getDate() : "";
+  const dayNumber = now ? now.getDate() : "26";
 
   const handleOpenPin = () => {
     setAutoFillCount(0);
@@ -97,33 +102,35 @@ export function IpadExperience() {
   const dockApps = [
     {
       href: "#about",
-      iconSrc: "/images/dock/terminal.png",
       label: lang === "ar" ? "عنّي" : "About",
       active: true,
+      renderIcon: () => <AppleTerminalIcon />,
     },
     {
       href: "#experience",
-      iconSrc: "/images/dock/calendar.png",
       label: lang === "ar" ? "الخبرات" : "Experience",
       active: false,
+      renderIcon: () => (
+        <AppleCalendarIcon weekday={weekdayShort} day={dayNumber} />
+      ),
     },
     {
       href: "#projects",
-      iconSrc: "/images/dock/safari.png",
       label: lang === "ar" ? "المشاريع" : "Projects",
       active: true,
+      renderIcon: () => <AppleSafariIcon />,
     },
     {
       href: "#achievements",
-      iconSrc: "/images/dock/photos.png",
       label: lang === "ar" ? "الإنجازات" : "Awards",
       active: false,
+      renderIcon: () => <ApplePhotosIcon />,
     },
     {
       href: "#contact",
-      iconSrc: "/images/dock/mail.png",
       label: lang === "ar" ? "تواصل" : "Contact",
       active: false,
+      renderIcon: () => <AppleMailIcon />,
     },
   ];
 
@@ -142,7 +149,7 @@ export function IpadExperience() {
           scale: stage === "pin" ? 1.08 : stage === "unlocked" ? 1.02 : 1,
         }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0"
+        className="absolute inset-0 will-change-transform"
       >
         <Image
           src="/images/ipad-wallpaper.jpg"
@@ -168,14 +175,14 @@ export function IpadExperience() {
       <div
         dir="ltr"
         className={`relative z-30 flex items-center justify-between px-6 pt-3.5 text-[11px] font-medium tracking-wide ${
-          isLight ? "text-[#171615]/90" : "text-[#ebe6dc]/90"
+          isLight ? "text-[#171615]/90" : "text-white/90"
         }`}
       >
         <div className="flex items-center gap-2">
           <span>{timeString}</span>
           <span
             className={`hidden sm:inline ${
-              isLight ? "text-[#171615]/60" : "text-[#ebe6dc]/60"
+              isLight ? "text-[#171615]/60" : "text-white/60"
             }`}
           >
             {dateString}
@@ -187,12 +194,12 @@ export function IpadExperience() {
             <span className="text-[10px]">100%</span>
             <div
               className={`flex h-2.5 w-5 items-center rounded-[3px] border p-[1px] ${
-                isLight ? "border-[#171615]/75" : "border-[#ebe6dc]/75"
+                isLight ? "border-[#171615]/75" : "border-white/75"
               }`}
             >
               <div
                 className={`h-full w-full rounded-[1px] ${
-                  isLight ? "bg-[#171615]" : "bg-[#ebe6dc]"
+                  isLight ? "bg-[#171615]" : "bg-white"
                 }`}
               />
             </div>
@@ -210,18 +217,30 @@ export function IpadExperience() {
             exit={{ opacity: 0, y: -24, scale: 0.98 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             onClick={handleOpenPin}
-            className="relative z-10 flex h-[calc(100%-2.5rem)] cursor-pointer flex-col items-center justify-between pt-8 pb-5 text-center"
+            className="relative z-10 flex h-[calc(100%-2.5rem)] cursor-pointer flex-col items-center justify-between pt-7 pb-5 text-center"
           >
-            <div className="space-y-1">
+            {/* Apple iPadOS 26 Liquid Glass Lock Clock */}
+            <div className="flex flex-col items-center">
               <div className="mb-2 flex justify-center">
                 <Lock className="size-4 opacity-80" strokeWidth={2} />
               </div>
-              <p className="text-sm font-medium tracking-wide opacity-85 sm:text-base">
+              <p
+                className={`text-sm font-medium tracking-wide sm:text-base ${
+                  isLight ? "text-[#171615]/85" : "text-white/85"
+                }`}
+              >
                 {dateString}
               </p>
               <p
                 dir="ltr"
-                className="text-6xl font-semibold tracking-tight sm:text-7xl md:text-8xl"
+                style={{
+                  textShadow: isLight
+                    ? "0 2px 18px rgba(255,255,255,0.45)"
+                    : "0 2px 22px rgba(0,0,0,0.25), 0 0 2px rgba(255,255,255,0.55)",
+                }}
+                className={`mt-1 text-7xl leading-none font-bold tracking-[-0.04em] sm:text-8xl md:text-[6.25rem] ${
+                  isLight ? "text-[#171615]/90" : "text-white/90"
+                }`}
               >
                 {timeString}
               </p>
@@ -229,10 +248,10 @@ export function IpadExperience() {
 
             <div className="space-y-3">
               <span
-                className={`inline-block rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-2xl ${
+                className={`inline-block rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-2xl backdrop-saturate-150 ${
                   isLight
-                    ? "border-black/15 bg-white/55 text-[#171615]"
-                    : "border-white/20 bg-white/[0.08] text-[#ebe6dc]/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22)]"
+                    ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]"
+                    : "border-white/25 bg-white/[0.12] text-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_12px_28px_rgba(0,0,0,0.25)]"
                 }`}
               >
                 {lang === "ar"
@@ -241,7 +260,7 @@ export function IpadExperience() {
               </span>
               <div
                 className={`mx-auto h-1 w-28 rounded-full ${
-                  isLight ? "bg-[#171615]/50" : "bg-[#ebe6dc]/60"
+                  isLight ? "bg-[#171615]/45" : "bg-white/60"
                 }`}
               />
             </div>
@@ -255,8 +274,8 @@ export function IpadExperience() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute inset-0 z-20 flex flex-col items-center justify-between pt-10 pb-4 backdrop-blur-2xl ${
-              isLight ? "bg-[#e4e0d8]/75" : "bg-black/60"
+            className={`absolute inset-0 z-20 flex flex-col items-center justify-between pt-10 pb-4 backdrop-blur-2xl backdrop-saturate-150 ${
+              isLight ? "bg-[#e4e0d8]/75" : "bg-black/55"
             }`}
           >
             <div className="flex w-full flex-1 items-center justify-center">
@@ -282,7 +301,7 @@ export function IpadExperience() {
               type="button"
               onClick={handleRelock}
               className={`cursor-pointer text-[11px] font-medium transition-opacity hover:opacity-100 ${
-                isLight ? "text-[#171615]/65" : "text-[#ebe6dc]/65"
+                isLight ? "text-[#171615]/65" : "text-white/65"
               }`}
             >
               {lang === "ar" ? "رجوع لشاشة القفل" : "Back to Lock Screen"}
@@ -299,73 +318,54 @@ export function IpadExperience() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex h-[calc(100%-2.5rem)] flex-col justify-between px-5 pt-5 pb-4 sm:px-8"
           >
-            {/* Authentic Apple iPadOS Widgets Row */}
+            {/* Apple iPadOS 26 Liquid Glass Widgets Row */}
             <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-wrap items-stretch gap-3">
-                {/* Apple Calendar-Style Profile Widget */}
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Rectangular Liquid Glass Widget */}
                 <div
-                  className={`flex w-36 flex-col justify-between rounded-[22px] border p-3.5 shadow-lg backdrop-blur-2xl sm:w-40 ${
+                  className={`flex h-24 w-52 flex-col justify-between rounded-[24px] border p-4 backdrop-blur-2xl backdrop-saturate-150 ${
                     isLight
-                      ? "border-black/10 bg-white/70 text-[#171615]"
-                      : "border-white/15 bg-[#1f1e1c]/75 text-[#ebe6dc] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                      ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_14px_32px_rgba(0,0,0,0.12)]"
+                      : "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_16px_40px_rgba(0,0,0,0.28)]"
                   }`}
                 >
-                  <div>
-                    <p className="text-[10px] font-bold tracking-wider text-[#ff3b30] uppercase">
-                      {weekdayShort}
-                    </p>
-                    <p className="text-3xl leading-none font-semibold tracking-tight">
-                      {dayNumber}
-                    </p>
+                  <div className="flex items-center justify-between text-[11px] font-medium opacity-75">
+                    <span>
+                      {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
+                    </span>
+                    <span>1st NMKKN</span>
                   </div>
-                  <div className="mt-2.5 border-t border-current/10 pt-2">
-                    <p className="text-xs font-semibold">
-                      {lang === "ar" ? "بندر خالد" : "Bandar K."}
-                    </p>
-                    <p className="text-[10px] opacity-70">
-                      {lang === "ar" ? "المركز الأول NMKKN" : "1st Place NMKKN"}
-                    </p>
-                  </div>
+                  <p className="text-sm font-semibold tracking-tight">
+                    {lang === "ar"
+                      ? "هندسة البرمجيات والذكاء الاصطناعي"
+                      : "Software Eng. • Data & AI"}
+                  </p>
                 </div>
 
-                {/* Apple Notes-Style Bio Widget */}
+                {/* Circular Liquid Glass Widget */}
                 <div
-                  className={`hidden w-48 overflow-hidden rounded-[22px] border shadow-lg backdrop-blur-2xl sm:block ${
+                  className={`hidden size-24 flex-col items-center justify-center rounded-full border text-center backdrop-blur-2xl backdrop-saturate-150 sm:flex ${
                     isLight
-                      ? "border-black/10 bg-white/75 text-[#171615]"
-                      : "border-white/15 bg-[#1f1e1c]/75 text-[#ebe6dc] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                      ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_14px_32px_rgba(0,0,0,0.12)]"
+                      : "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_16px_40px_rgba(0,0,0,0.28)]"
                   }`}
                 >
-                  <div className="bg-gradient-to-r from-[#ffcc00] to-[#f5b800] px-3.5 py-2 text-[11px] font-semibold text-[#171615]">
-                    {lang === "ar" ? "ملاحظات" : "Notes"}
-                  </div>
-                  <div className="space-y-1.5 px-3.5 py-2.5 text-[11px] opacity-85">
-                    <p className="border-b border-current/10 pb-1">
-                      {lang === "ar"
-                        ? "هندسة البرمجيات"
-                        : "Software Engineering"}
-                    </p>
-                    <p className="border-b border-current/10 pb-1">
-                      {lang === "ar"
-                        ? "الذكاء الاصطناعي والبيانات"
-                        : "AI & Data Science"}
-                    </p>
-                    <p>
-                      {lang === "ar"
-                        ? "جامعة سيتي — ماليزيا"
-                        : "City Univ. Malaysia"}
-                    </p>
-                  </div>
+                  <span className="text-xl font-bold tracking-tight">
+                    {dayNumber}
+                  </span>
+                  <span className="text-[10px] font-medium tracking-wider opacity-80">
+                    {weekdayShort}
+                  </span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleRelock}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-medium backdrop-blur-2xl transition-colors ${
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-medium backdrop-blur-2xl backdrop-saturate-150 transition-colors ${
                   isLight
-                    ? "border-black/15 bg-white/60 text-[#171615] hover:bg-white/85"
-                    : "border-white/20 bg-white/[0.09] text-[#ebe6dc] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] hover:bg-white/[0.18]"
+                    ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] hover:bg-white/75"
+                    : "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] hover:bg-white/[0.2]"
                 }`}
               >
                 <Lock className="size-3" strokeWidth={2} />
@@ -373,7 +373,7 @@ export function IpadExperience() {
               </button>
             </div>
 
-            {/* Tilted Apple Dock with Real Apple Icons */}
+            {/* Tilted Apple iPadOS 26 Liquid Glass Dock with Retina-Sharp Vector Icons */}
             <div
               className="mx-auto flex flex-col items-center gap-3"
               style={{ perspective: "700px" }}
@@ -383,10 +383,10 @@ export function IpadExperience() {
                 animate={{ rotateX: 10, y: 0 }}
                 whileHover={{ rotateX: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={`flex items-center gap-3 rounded-[24px] border px-3.5 py-2.5 backdrop-blur-2xl sm:gap-4 sm:px-5 sm:py-3 ${
+                className={`flex items-center gap-3 rounded-[28px] border px-4 py-2.5 backdrop-blur-2xl backdrop-saturate-150 sm:gap-4 sm:px-5 sm:py-3 ${
                   isLight
-                    ? "border-black/15 bg-white/65 shadow-[0_14px_32px_rgba(0,0,0,0.16),inset_0_1px_1px_rgba(255,255,255,0.7)]"
-                    : "border-white/15 bg-[#222120]/80 shadow-[0_16px_34px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.22)]"
+                    ? "border-black/15 bg-white/55 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.85),0_18px_36px_rgba(0,0,0,0.16)]"
+                    : "border-white/30 bg-white/[0.14] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.48),0_20px_40px_rgba(0,0,0,0.35)]"
                 }`}
               >
                 {dockApps.map((app) => (
@@ -395,7 +395,7 @@ export function IpadExperience() {
                     href={app.href}
                     title={app.label}
                     aria-label={app.label}
-                    whileHover={{ y: -8, scale: 1.15 }}
+                    whileHover={{ y: -9, scale: 1.15 }}
                     whileTap={{ scale: 0.94 }}
                     transition={{
                       type: "spring",
@@ -404,20 +404,15 @@ export function IpadExperience() {
                     }}
                     className="group flex flex-col items-center gap-1"
                   >
-                    <Image
-                      src={app.iconSrc}
-                      alt={app.label}
-                      width={48}
-                      height={48}
-                      className="size-11 rounded-[11px] object-contain shadow-[0_6px_14px_rgba(0,0,0,0.35)] sm:size-12"
-                      draggable={false}
-                    />
+                    <span className="block size-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_rgba(0,0,0,0.32)] sm:size-12">
+                      {app.renderIcon()}
+                    </span>
                     <span
                       className={`size-1 rounded-full transition-opacity ${
                         app.active
                           ? isLight
                             ? "bg-[#171615]/75 opacity-100"
-                            : "bg-[#ebe6dc]/85 opacity-100"
+                            : "bg-white/85 opacity-100"
                           : "opacity-0"
                       }`}
                     />
@@ -426,7 +421,7 @@ export function IpadExperience() {
               </motion.div>
               <div
                 className={`h-1 w-28 rounded-full ${
-                  isLight ? "bg-[#171615]/50" : "bg-[#ebe6dc]/60"
+                  isLight ? "bg-[#171615]/45" : "bg-white/60"
                 }`}
               />
             </div>

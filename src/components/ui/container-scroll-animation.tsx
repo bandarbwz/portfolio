@@ -67,7 +67,7 @@ export const Header = ({
       style={{
         translateY: translate,
       }}
-      className="mx-auto max-w-5xl text-center"
+      className="mx-auto max-w-5xl text-center will-change-transform"
     >
       {titleComponent}
     </motion.div>
@@ -89,12 +89,13 @@ export const Card = ({
       style={{
         rotateX: rotate,
         scale,
+        outline: "1px solid transparent",
         background:
           "linear-gradient(145deg, #d4d6db 0%, #7c7e84 22%, #b5b7bd 48%, #63656b 76%, #c8cacf 100%)",
       }}
-      className="relative mx-auto -mt-12 h-[30rem] w-full max-w-5xl rounded-[34px] p-[2.5px] md:h-[40rem] md:p-[3px]"
+      className="relative mx-auto -mt-12 h-[30rem] w-full max-w-5xl transform-gpu rounded-[34px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:h-[40rem] md:p-[3px]"
     >
-      {/* Physical iPad Pro Hardware Buttons (Top Power + Left Volume) */}
+      {/* Physical iPad Pro Hardware Buttons */}
       <span
         aria-hidden="true"
         className="absolute -top-[3px] left-12 h-[3px] w-10 rounded-t-sm bg-gradient-to-r from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
@@ -110,7 +111,6 @@ export const Card = ({
 
       {/* Uniform Glossy Black Glass Bezel */}
       <div className="relative h-full w-full rounded-[31px] bg-[#08080a] p-3 shadow-[inset_0_0_2px_rgba(255,255,255,0.22)] md:p-4">
-        {/* Top Centered Camera / Face ID Sensor Dot */}
         <div
           aria-hidden="true"
           className="absolute top-1.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 md:top-2"
@@ -120,7 +120,7 @@ export const Card = ({
         </div>
 
         {/* Display Screen */}
-        <div className="h-full w-full overflow-hidden rounded-[20px] bg-[#0e0e0e]">
+        <div className="h-full w-full overflow-hidden rounded-[20px] bg-[#0e0e0e] [transform:translateZ(0)]">
           {children}
         </div>
       </div>
