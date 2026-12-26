@@ -130,24 +130,24 @@ export function Navbar() {
                 </span>
               </span>
 
-              {/* Hodos Lab 3-line asymmetric icon */}
+              {/* Crisp integer-pixel 3-line asymmetric icon (all lines equal 2px thickness) */}
               <span
                 className="flex w-7 flex-col items-start gap-[5px]"
                 aria-hidden="true"
               >
                 <span
-                  className={`block h-[1.5px] rounded-full bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    menuOpen ? "w-5 translate-y-[6.5px] rotate-45" : "w-5"
+                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    menuOpen ? "w-5 translate-y-[7px] rotate-45" : "w-5"
                   }`}
                 />
                 <span
-                  className={`block h-[1.5px] rounded-full bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     menuOpen ? "w-0 opacity-0" : "w-7"
                   }`}
                 />
                 <span
-                  className={`block h-[1.5px] rounded-full bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    menuOpen ? "w-5 -translate-y-[6.5px] -rotate-45" : "w-3.5"
+                  className={`block h-[2px] bg-[#ebe6dc] transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    menuOpen ? "w-5 -translate-y-[7px] -rotate-45" : "w-3.5"
                   }`}
                 />
               </span>
