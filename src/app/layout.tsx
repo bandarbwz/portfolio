@@ -30,7 +30,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${thmanyahSans.variable} ${thmanyahSerifDisplay.variable} ${thmanyahSerifText.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/15 selection:text-accent">
+      <body className="min-h-full flex flex-col overflow-x-clip bg-background text-foreground font-sans selection:bg-accent/15 selection:text-accent">
         <ThemeProvider>
           <LanguageProvider>
             <Navbar />

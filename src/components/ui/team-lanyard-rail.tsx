@@ -50,7 +50,7 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
 }
 
 const RATIO = 1.42;
-const MAX_W = 230;
+const MAX_W = 340;
 const MIN_RAIL_W = 140;
 const EM = 14.5;
 const RAIL_PITCH_MIN = 1.16;
@@ -1715,25 +1715,31 @@ export function TeamLanyardRail({
           style={{ top: g.railY - g.railR, height: g.railR * 2 }}
         >
           <div
-            className="absolute inset-x-0 h-3 rounded-full bg-foreground/10 blur-[5px]"
-            style={{ top: g.railR * 2 + 2 }}
-          />
-          <div
-            className="absolute inset-0 rounded-full"
+            className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to bottom, color-mix(in oklab, var(--color-muted-foreground) 35%, white) 0%, white 20%, color-mix(in oklab, var(--color-muted-foreground) 70%, white) 40%, var(--color-muted-foreground) 64%, color-mix(in oklab, var(--color-muted-foreground) 55%, black) 100%)",
+                "linear-gradient(to bottom, color-mix(in oklab, var(--color-muted-foreground) 45%, white) 0%, color-mix(in oklab, var(--color-muted-foreground) 25%, white) 25%, var(--color-muted-foreground) 65%, color-mix(in oklab, var(--color-muted-foreground) 55%, black) 100%)",
               boxShadow:
-                "0 1px 0 color-mix(in oklab, var(--color-foreground) 18%, transparent)",
+                "0 1px 0 color-mix(in oklab, var(--color-foreground) 10%, transparent)",
             }}
           />
-          <div
-            className="absolute inset-0 rounded-full opacity-40 mix-blend-overlay"
-            style={{
-              background:
-                "repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, white 40%, transparent) 2px 3px, transparent 3px 7px)",
-            }}
-          />
+          {!size.carousel &&
+            [0, 1].map((side) => (
+              <div
+                key={side}
+                className="absolute top-1/2 h-7 w-4 -translate-y-1/2 rounded-[3px]"
+                style={{
+                  [side ? "right" : "left"]: 6,
+                  background:
+                    "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 60%, white), var(--color-muted-foreground) 55%, color-mix(in oklab, var(--color-muted-foreground) 60%, black))",
+                  boxShadow:
+                    "0 2px 4px color-mix(in oklab, var(--color-foreground) 12%, transparent)",
+                }}
+              >
+                <span className="absolute top-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
+                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
+              </div>
+            ))}
         </div>
 
         {items.map((item, i) => {
@@ -1919,7 +1925,7 @@ export function TeamLanyardRail({
                       top: cardOffset,
                       width: cardW,
                       height: cardH,
-                      filter: `blur(${Math.max(4, 8 * g.u).toFixed(1)}px)`,
+                      filter: `blur(${Math.max(2, 4 * g.u).toFixed(1)}px)`,
                     }}
                   >
                     <span
@@ -1927,7 +1933,7 @@ export function TeamLanyardRail({
                         shadows.current[i] = node;
                       }}
                       data-shadow
-                      className="absolute inset-0 block rounded-[10px] bg-black/45"
+                      className="absolute inset-0 block rounded-[10px] bg-black/15"
                     />
                   </span>
                   <button
