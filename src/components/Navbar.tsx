@@ -66,20 +66,20 @@ export function Navbar() {
             />
           </a>
 
-          {/* Stationary right controls — unified 32px (h-8) height & alignment */}
-          <div className="flex items-center gap-4">
-            {/* Geometric Split-Circle Theme Toggle (32px height, unified #ebe6dc ink) */}
+          {/* Stationary right controls — unified 32px (h-8) height & unified #ebe6dc color */}
+          <div className="flex items-center gap-3.5 sm:gap-4">
+            {/* Geometric Split-Circle Theme Toggle (32px, thin 1px border + 1.5px SVG) */}
             <ThemeToggleButton1
               isDark={isDark}
               onToggle={toggleTheme}
               className="size-8"
             />
 
-            {/* EN | AR pill toggle (32px height) */}
+            {/* EN | AR pill toggle (32px, unified #ebe6dc border & ink) */}
             <div
               role="group"
               aria-label="Language switcher"
-              className="relative grid h-8 grid-cols-2 items-center rounded-full border border-[#ebe6dc]/60 p-0.5"
+              className="relative grid h-8 grid-cols-2 items-center rounded-full border border-[#ebe6dc] p-0.5"
             >
               <span
                 aria-hidden="true"
@@ -91,9 +91,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setLang("en")}
                 className={`relative z-10 flex h-full cursor-pointer items-center justify-center px-3 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
-                  lang === "en"
-                    ? "text-[#171615]"
-                    : "text-[#ebe6dc]/80 hover:text-[#ebe6dc]"
+                  lang === "en" ? "text-[#171615]" : "text-[#ebe6dc]"
                 }`}
               >
                 EN
@@ -102,23 +100,21 @@ export function Navbar() {
                 type="button"
                 onClick={() => setLang("ar")}
                 className={`relative z-10 flex h-full cursor-pointer items-center justify-center px-3 text-[11px] font-semibold tracking-wider transition-colors duration-500 ${
-                  lang === "ar"
-                    ? "text-[#171615]"
-                    : "text-[#ebe6dc]/80 hover:text-[#ebe6dc]"
+                  lang === "ar" ? "text-[#171615]" : "text-[#ebe6dc]"
                 }`}
               >
                 AR
               </button>
             </div>
 
-            {/* Hodos-style MENU / القائمة trigger (32px height) */}
+            {/* Hodos-style MENU / القائمة trigger (32px, unified #ebe6dc ink) */}
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`group flex h-8 cursor-pointer items-center gap-3 leading-none font-medium text-[#ebe6dc] uppercase ${
+              className={`group flex h-8 cursor-pointer items-center gap-3 leading-none font-semibold text-[#ebe6dc] uppercase ${
                 lang === "ar"
-                  ? "text-[11px] tracking-normal"
-                  : "text-[10px] tracking-[0.24em]"
+                  ? "text-xs tracking-normal"
+                  : "text-[11px] tracking-[0.2em]"
               }`}
               aria-expanded={menuOpen}
               aria-label="Toggle menu"
