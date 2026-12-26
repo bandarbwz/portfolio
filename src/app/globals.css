@@ -8,6 +8,15 @@ html[data-theme="dark"] {
   --muted: #9c958d;
   --accent: #ebe6dc;
   --border: #2e2b28;
+  --card: #22201e;
+  --card-foreground: #ebe6dc;
+  --muted-foreground: #9c958d;
+  --ring: #ebe6dc;
+  --chart-1: #9c958d;
+  --chart-2: #78726a;
+  --chart-3: #ebe6dc;
+  --chart-4: #5e5953;
+  --chart-5: #c5bfb4;
 }
 
 html[data-theme="light"] {
@@ -17,6 +26,15 @@ html[data-theme="light"] {
   --muted: #5e5953;
   --accent: #171615;
   --border: #c5bfb4;
+  --card: #d8d3c9;
+  --card-foreground: #171615;
+  --muted-foreground: #5e5953;
+  --ring: #171615;
+  --chart-1: #5e5953;
+  --chart-2: #78726a;
+  --chart-3: #171615;
+  --chart-4: #9c958d;
+  --chart-5: #3a3733;
 }
 
 @theme inline {
@@ -26,6 +44,15 @@ html[data-theme="light"] {
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --font-sans: var(--font-thmanyah-sans), system-ui, sans-serif;
   --font-display: var(--font-thmanyah-display), Georgia, serif;
   --font-serif: var(--font-thmanyah-serif), Georgia, serif;
