@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import { CloudDrizzle, Lock, Tablet, Wifi } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MonochromeMailIcon,
   MonochromePhotosIcon,
@@ -30,6 +30,7 @@ export function IpadExperience() {
   const { theme } = useTheme();
   const isLight = theme === "light";
   const { scrollY } = useScroll();
+  const screenRef = useRef<HTMLDivElement>(null);
 
   const [stage, setStage] = useState<IpadStage>("lock");
   const [hasUnlocked, setHasUnlocked] = useState(false);
@@ -131,14 +132,15 @@ export function IpadExperience() {
 
   return (
     <div
+      ref={screenRef}
       style={{ fontFamily: APPLE_FONT }}
       className={`relative h-full w-full select-none overflow-hidden transition-colors duration-700 ${
         isLight
           ? "bg-[#e4e0d8] text-[#171615]"
-          : "bg-[#121110] text-[#ebe6dc]"
+          : "bg-[#08080a] text-[#ebe6dc]"
       }`}
     >
-      {/* Wallpaper (auto-inverts in Light Mode) */}
+      {/* Wallpaper with solid edge fade into #08080a bezel (zero bright edge bleed) */}
       <motion.div
         animate={{
           scale: stage === "pin" ? 1.08 : stage === "unlocked" ? 1.02 : 1,
@@ -160,8 +162,8 @@ export function IpadExperience() {
           className="absolute inset-0 transition-all duration-700"
           style={{
             background: isLight
-              ? "radial-gradient(ellipse at center, transparent 42%, rgba(228,224,216,0.72) 82%, rgba(228,224,216,0.95) 100%)"
-              : "radial-gradient(ellipse at center, transparent 42%, rgba(16,15,14,0.72) 82%, rgba(16,15,14,0.96) 100%)",
+              ? "linear-gradient(to bottom, #e4e0d8 0%, transparent 10%, transparent 90%, #e4e0d8 100%), radial-gradient(ellipse at center, transparent 42%, rgba(228,224,216,0.75) 82%, #e4e0d8 100%)"
+              : "linear-gradient(to bottom, #08080a 0%, transparent 10%, transparent 90%, #08080a 100%), radial-gradient(ellipse at center, transparent 42%, rgba(8,8,10,0.78) 82%, #08080a 100%)",
           }}
         />
       </motion.div>
@@ -214,19 +216,24 @@ export function IpadExperience() {
             onClick={handleOpenPin}
             className="relative z-10 flex h-[calc(100%-2.25rem)] cursor-pointer flex-col justify-between px-6 pt-4 pb-5"
           >
-            {/* Top Row: Left Lock Screen Circular Widgets + Center Lock & Giant Liquid Glass Clock */}
             <div className="relative flex w-full items-start justify-center">
-              {/* Left Apple Lock Screen Circular + Battery Widgets */}
-              <div
+              {/* Left Draggable Lock Screen Circular + Battery Widgets */}
+              <motion.div
                 dir="ltr"
-                className="absolute top-1 left-0 hidden flex-col gap-3 sm:flex"
+                drag
+                dragConstraints={screenRef}
+                dragElastic={0.15}
+                whileHover={{ scale: 1.04 }}
+                whileDrag={{ scale: 1.08 }}
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-1 left-0 hidden cursor-grab flex-col gap-3 active:cursor-grabbing sm:flex"
               >
                 <div className="flex items-center gap-2.5">
                   <div
                     className={`flex size-12 items-center justify-center rounded-full border backdrop-blur-xl ${
                       isLight
                         ? "border-black/20 bg-white/40"
-                        : "border-white/30 bg-white/[0.08]"
+                        : "border-white/25 bg-white/[0.08]"
                     }`}
                   >
                     <Tablet className="size-5 opacity-90" strokeWidth={1.75} />
@@ -235,7 +242,7 @@ export function IpadExperience() {
                     className={`flex size-12 flex-col items-center justify-center rounded-full border backdrop-blur-xl ${
                       isLight
                         ? "border-black/20 bg-white/40"
-                        : "border-white/30 bg-white/[0.08]"
+                        : "border-white/25 bg-white/[0.08]"
                     }`}
                   >
                     <span className="text-sm leading-none font-semibold">
@@ -260,9 +267,9 @@ export function IpadExperience() {
                     />
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Center iPadOS 26 Translucent Liquid Glass Lock Clock */}
+              {/* Center iPadOS 26 Translucent Liquid Glass Lock Clock (NO outline stroke) */}
               <div className="flex flex-col items-center text-center">
                 <Lock className="mb-1.5 size-4 opacity-80" strokeWidth={2} />
                 <p
@@ -275,15 +282,14 @@ export function IpadExperience() {
                 <p
                   dir="ltr"
                   style={{
-                    color: isLight
-                      ? "rgba(23, 22, 21, 0.25)"
-                      : "rgba(255, 255, 255, 0.22)",
-                    WebkitTextStroke: isLight
-                      ? "1.75px rgba(23, 22, 21, 0.72)"
-                      : "1.75px rgba(255, 255, 255, 0.72)",
-                    textShadow: isLight
-                      ? "0 8px 28px rgba(0, 0, 0, 0.08)"
-                      : "0 8px 32px rgba(255, 255, 255, 0.14)",
+                    backgroundImage: isLight
+                      ? "linear-gradient(180deg, rgba(23,22,21,0.85) 0%, rgba(23,22,21,0.35) 100%)"
+                      : "linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.28) 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    filter: isLight
+                      ? "drop-shadow(0 6px 20px rgba(255,255,255,0.35))"
+                      : "drop-shadow(0 6px 24px rgba(0,0,0,0.4))",
                   }}
                   className="mt-1 text-[5.5rem] leading-[0.9] font-extralight tracking-[-0.04em] sm:text-[7.5rem] md:text-[9.5rem]"
                 >
@@ -292,7 +298,6 @@ export function IpadExperience() {
               </div>
             </div>
 
-            {/* Bottom Prompt + Apple Home Indicator */}
             <div className="mx-auto flex flex-col items-center gap-3">
               <span
                 className={`inline-block rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-2xl backdrop-saturate-150 ${
@@ -365,10 +370,17 @@ export function IpadExperience() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex h-[calc(100%-2.25rem)] flex-col justify-between px-5 pt-4 pb-3 sm:px-7"
           >
-            {/* Authentic iPadOS Home Grid Matching User's Screenshot */}
+            {/* Interactive Draggable Apple iPadOS Widgets */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-12">
-              {/* Left Profile / Calendar Mini Card */}
-              <div className="flex items-stretch gap-3 sm:col-span-5">
+              {/* Left Draggable Profile / Calendar Mini Card */}
+              <motion.div
+                drag
+                dragConstraints={screenRef}
+                dragElastic={0.18}
+                whileHover={{ scale: 1.02 }}
+                whileDrag={{ scale: 1.05, zIndex: 40 }}
+                className="flex cursor-grab items-stretch gap-3 active:cursor-grabbing sm:col-span-5"
+              >
                 <div
                   className={`flex flex-1 flex-col justify-between rounded-[22px] border p-4 backdrop-blur-2xl backdrop-saturate-150 ${
                     isLight
@@ -383,6 +395,7 @@ export function IpadExperience() {
                     <button
                       type="button"
                       onClick={handleRelock}
+                      onPointerDown={(e) => e.stopPropagation()}
                       className={`flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
                         isLight
                           ? "border-black/15 bg-white/50 hover:bg-white/80"
@@ -404,12 +417,17 @@ export function IpadExperience() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Center Cyberjaya Weather Widget */}
-              <div
+              {/* Center Draggable Cyberjaya Weather Widget */}
+              <motion.div
                 dir="ltr"
-                className={`hidden flex-col justify-between rounded-[22px] border p-3.5 backdrop-blur-2xl backdrop-saturate-150 sm:col-span-4 sm:flex ${
+                drag
+                dragConstraints={screenRef}
+                dragElastic={0.18}
+                whileHover={{ scale: 1.02 }}
+                whileDrag={{ scale: 1.05, zIndex: 40 }}
+                className={`hidden cursor-grab flex-col justify-between rounded-[22px] border p-3.5 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing sm:col-span-4 sm:flex ${
                   isLight
                     ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
                     : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
@@ -433,12 +451,17 @@ export function IpadExperience() {
                   <span>10PM 25°</span>
                   <span>11PM 25°</span>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Top-Right Apple Flip-Clock Liquid Glass Widget */}
-              <div
+              {/* Top-Right Draggable Apple Flip-Clock Liquid Glass Widget */}
+              <motion.div
                 dir="ltr"
-                className={`hidden flex-col items-center justify-center rounded-[22px] border p-3 backdrop-blur-2xl backdrop-saturate-150 md:col-span-3 md:flex ${
+                drag
+                dragConstraints={screenRef}
+                dragElastic={0.18}
+                whileHover={{ scale: 1.02 }}
+                whileDrag={{ scale: 1.05, zIndex: 40 }}
+                className={`hidden cursor-grab flex-col items-center justify-center rounded-[22px] border p-3 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing md:col-span-3 md:flex ${
                   isLight
                     ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
                     : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
@@ -461,7 +484,7 @@ export function IpadExperience() {
                 <p className="mt-2 text-[10px] font-medium opacity-80">
                   {dateShort}
                 </p>
-              </div>
+              </motion.div>
             </div>
 
             {/* Tilted Monochrome Liquid Glass Dock */}
