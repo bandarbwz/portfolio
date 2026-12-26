@@ -23,10 +23,12 @@ export function IpadExperience() {
   const [stage, setStage] = useState<IpadStage>("lock");
   const [manualOverride, setManualOverride] = useState(false);
   const [autoFillCount, setAutoFillCount] = useState(0);
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    const interval = window.setInterval(() => setNow(new Date()), 10000);
+    const update = () => setNow(new Date());
+    queueMicrotask(update);
+    const interval = window.setInterval(update, 10000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -49,20 +51,21 @@ export function IpadExperience() {
     }
   });
 
-  const timeString = now.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
+  const timeString = now
+    ? now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      })
+    : "--:--";
 
-  const dateString = now.toLocaleDateString(
-    lang === "ar" ? "ar-SA" : "en-US",
-    {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const dateString = now
+    ? now.toLocaleDateString(lang === "ar" ? "ar-SA" : "en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
 
   const handleOpenPin = () => {
     setManualOverride(true);
