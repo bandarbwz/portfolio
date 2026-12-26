@@ -96,3 +96,38 @@ body {
   mask-position: center;
   animation: bk-flow 8s ease-in-out infinite;
 }
+
+.bandar-text-shimmer {
+  background: linear-gradient(
+    115deg,
+    #ebe6dc 0%,
+    #ebe6dc 35%,
+    #9c958d 46%,
+    #ffffff 50%,
+    #9c958d 54%,
+    #ebe6dc 65%,
+    #ebe6dc 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: bk-flow 8s ease-in-out infinite;
+}
+
+html[data-theme="light"] .bandar-text-shimmer {
+  background: linear-gradient(
+    115deg,
+    #171615 0%,
+    #171615 35%,
+    #5e5953 46%,
+    #c5bfb4 50%,
+    #5e5953 54%,
+    #171615 65%,
+    #171615 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

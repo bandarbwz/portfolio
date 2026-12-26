@@ -15,7 +15,7 @@ export function HeroSection() {
           >
             Software Engineering
             <br />
-            <span className="mt-2 block whitespace-nowrap text-3xl leading-none font-bold tracking-normal uppercase sm:text-5xl md:text-7xl lg:text-[5rem]">
+            <span className="bandar-text-shimmer mt-2 block whitespace-nowrap text-3xl leading-none font-bold tracking-normal uppercase sm:text-5xl md:text-7xl lg:text-[5rem]">
               BANDAR KHALED
             </span>
           </h1>
