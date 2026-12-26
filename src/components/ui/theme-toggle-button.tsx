@@ -23,20 +23,13 @@ export function ThemeToggleButton1({
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={`relative flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#ebe6dc] bg-transparent text-[#ebe6dc] ${className}`}
     >
-      {/* Crisp 24x24 geometric split-circle with thin 1.5px stroke (zero pixelation) */}
-      <motion.svg
+      {/* Static crisp outer ring */}
+      <svg
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         shapeRendering="geometricPrecision"
-        className="size-[18px]"
-        animate={{ rotate: isDark ? 180 : 0 }}
-        transition={{
-          type: "spring",
-          stiffness: 120,
-          damping: 16,
-          mass: 0.85,
-        }}
+        className="pointer-events-none absolute size-[18px]"
         aria-hidden="true"
       >
         <circle
@@ -46,18 +39,25 @@ export function ThemeToggleButton1({
           stroke="currentColor"
           strokeWidth="1.5"
         />
-        <motion.path
-          style={{ transformOrigin: "12px 12px" }}
-          animate={{ rotate: isDark ? -360 : 0 }}
-          transition={{
-            type: "spring",
-            stiffness: 110,
-            damping: 16,
-            mass: 0.9,
-          }}
-          d="M12 3a9 9 0 0 0 0 18V3Z"
-          fill="currentColor"
-        />
+      </svg>
+
+      {/* Inner half-disc in its own centered <motion.svg> so it rotates strictly around (12, 12) */}
+      <motion.svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        shapeRendering="geometricPrecision"
+        className="pointer-events-none absolute size-[18px]"
+        animate={{ rotate: isDark ? 180 : 0 }}
+        transition={{
+          type: "spring",
+          stiffness: 120,
+          damping: 16,
+          mass: 0.85,
+        }}
+        aria-hidden="true"
+      >
+        <path d="M12 3a9 9 0 0 0 0 18V3Z" fill="currentColor" />
       </motion.svg>
     </motion.button>
   );
