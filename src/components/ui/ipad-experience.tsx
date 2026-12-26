@@ -6,15 +6,15 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { Lock, Wifi } from "lucide-react";
+import { CloudDrizzle, Lock, Tablet, Wifi } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
-  AppleCalendarIcon,
-  AppleMailIcon,
-  ApplePhotosIcon,
-  AppleSafariIcon,
-  AppleTerminalIcon,
+  MonochromeMailIcon,
+  MonochromePhotosIcon,
+  MonochromeSafariIcon,
+  MonochromeSettingsIcon,
+  MonochromeTerminalIcon,
 } from "@/components/ui/apple-dock-icons";
 import { Auth30 } from "@/components/ui/auth30";
 import { useLanguage } from "@/lib/i18n";
@@ -39,7 +39,7 @@ export function IpadExperience() {
   useEffect(() => {
     const update = () => setNow(new Date());
     queueMicrotask(update);
-    const interval = window.setInterval(update, 10000);
+    const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -59,27 +59,24 @@ export function IpadExperience() {
     }
   });
 
-  const timeString = now
-    ? now.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      })
-    : "--:--";
+  const hours = now ? String(now.getHours()).padStart(2, "0") : "--";
+  const minutes = now ? String(now.getMinutes()).padStart(2, "0") : "--";
+  const seconds = now ? String(now.getSeconds()).padStart(2, "0") : "--";
+  const timeString = `${hours}:${minutes}`;
 
-  const dateString = now
+  const dateShort = now
     ? now.toLocaleDateString(lang === "ar" ? "ar-SA" : "en-US", {
-        weekday: "long",
-        month: "long",
+        weekday: "short",
         day: "numeric",
+        month: "short",
       })
     : "";
 
   const weekdayShort = now
-    ? now
-        .toLocaleDateString("en-US", { weekday: "short" })
-        .toUpperCase()
-    : "SAT";
+    ? now.toLocaleDateString(lang === "ar" ? "ar-SA" : "en-US", {
+        weekday: "short",
+      })
+    : "Sat";
 
   const dayNumber = now ? now.getDate() : "26";
 
@@ -104,33 +101,31 @@ export function IpadExperience() {
       href: "#about",
       label: lang === "ar" ? "عنّي" : "About",
       active: true,
-      renderIcon: () => <AppleTerminalIcon />,
+      renderIcon: () => <MonochromeTerminalIcon isLight={isLight} />,
     },
     {
       href: "#experience",
       label: lang === "ar" ? "الخبرات" : "Experience",
       active: false,
-      renderIcon: () => (
-        <AppleCalendarIcon weekday={weekdayShort} day={dayNumber} />
-      ),
+      renderIcon: () => <MonochromeSettingsIcon isLight={isLight} />,
     },
     {
       href: "#projects",
       label: lang === "ar" ? "المشاريع" : "Projects",
       active: true,
-      renderIcon: () => <AppleSafariIcon />,
+      renderIcon: () => <MonochromeSafariIcon isLight={isLight} />,
     },
     {
       href: "#achievements",
       label: lang === "ar" ? "الإنجازات" : "Awards",
       active: false,
-      renderIcon: () => <ApplePhotosIcon />,
+      renderIcon: () => <MonochromePhotosIcon isLight={isLight} />,
     },
     {
       href: "#contact",
       label: lang === "ar" ? "تواصل" : "Contact",
       active: false,
-      renderIcon: () => <AppleMailIcon />,
+      renderIcon: () => <MonochromeMailIcon isLight={isLight} />,
     },
   ];
 
@@ -174,7 +169,7 @@ export function IpadExperience() {
       {/* Top iPadOS Status Bar */}
       <div
         dir="ltr"
-        className={`relative z-30 flex items-center justify-between px-6 pt-3.5 text-[11px] font-medium tracking-wide ${
+        className={`relative z-30 flex items-center justify-between px-6 pt-3 text-[11px] font-medium tracking-wide ${
           isLight ? "text-[#171615]/90" : "text-white/90"
         }`}
       >
@@ -182,10 +177,10 @@ export function IpadExperience() {
           <span>{timeString}</span>
           <span
             className={`hidden sm:inline ${
-              isLight ? "text-[#171615]/60" : "text-white/60"
+              isLight ? "text-[#171615]/65" : "text-white/70"
             }`}
           >
-            {dateString}
+            {dateShort}
           </span>
         </div>
         <div className="flex items-center gap-2.5">
@@ -217,41 +212,93 @@ export function IpadExperience() {
             exit={{ opacity: 0, y: -24, scale: 0.98 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             onClick={handleOpenPin}
-            className="relative z-10 flex h-[calc(100%-2.5rem)] cursor-pointer flex-col items-center justify-between pt-7 pb-5 text-center"
+            className="relative z-10 flex h-[calc(100%-2.25rem)] cursor-pointer flex-col justify-between px-6 pt-4 pb-5"
           >
-            {/* Apple iPadOS 26 Liquid Glass Lock Clock */}
-            <div className="flex flex-col items-center">
-              <div className="mb-2 flex justify-center">
-                <Lock className="size-4 opacity-80" strokeWidth={2} />
-              </div>
-              <p
-                className={`text-sm font-medium tracking-wide sm:text-base ${
-                  isLight ? "text-[#171615]/85" : "text-white/85"
-                }`}
-              >
-                {dateString}
-              </p>
-              <p
+            {/* Top Row: Left Lock Screen Circular Widgets + Center Lock & Giant Liquid Glass Clock */}
+            <div className="relative flex w-full items-start justify-center">
+              {/* Left Apple Lock Screen Circular + Battery Widgets */}
+              <div
                 dir="ltr"
-                style={{
-                  textShadow: isLight
-                    ? "0 2px 18px rgba(255,255,255,0.45)"
-                    : "0 2px 22px rgba(0,0,0,0.25), 0 0 2px rgba(255,255,255,0.55)",
-                }}
-                className={`mt-1 text-7xl leading-none font-bold tracking-[-0.04em] sm:text-8xl md:text-[6.25rem] ${
-                  isLight ? "text-[#171615]/90" : "text-white/90"
-                }`}
+                className="absolute top-1 left-0 hidden flex-col gap-3 sm:flex"
               >
-                {timeString}
-              </p>
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className={`flex size-12 items-center justify-center rounded-full border backdrop-blur-xl ${
+                      isLight
+                        ? "border-black/20 bg-white/40"
+                        : "border-white/30 bg-white/[0.08]"
+                    }`}
+                  >
+                    <Tablet className="size-5 opacity-90" strokeWidth={1.75} />
+                  </div>
+                  <div
+                    className={`flex size-12 flex-col items-center justify-center rounded-full border backdrop-blur-xl ${
+                      isLight
+                        ? "border-black/20 bg-white/40"
+                        : "border-white/30 bg-white/[0.08]"
+                    }`}
+                  >
+                    <span className="text-sm leading-none font-semibold">
+                      27
+                    </span>
+                    <span className="mt-0.5 text-[8px] opacity-65">25 30</span>
+                  </div>
+                </div>
+                <div className="space-y-1 text-left">
+                  <p className="text-[11px] font-medium opacity-90">
+                    100% BANDAR&apos;s iPad
+                  </p>
+                  <div
+                    className={`h-1 w-24 overflow-hidden rounded-full ${
+                      isLight ? "bg-black/15" : "bg-white/20"
+                    }`}
+                  >
+                    <div
+                      className={`h-full w-full rounded-full ${
+                        isLight ? "bg-[#171615]" : "bg-white"
+                      }`}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Center iPadOS 26 Translucent Liquid Glass Lock Clock */}
+              <div className="flex flex-col items-center text-center">
+                <Lock className="mb-1.5 size-4 opacity-80" strokeWidth={2} />
+                <p
+                  className={`text-sm font-medium tracking-wide sm:text-base ${
+                    isLight ? "text-[#171615]/80" : "text-white/80"
+                  }`}
+                >
+                  {dateShort}
+                </p>
+                <p
+                  dir="ltr"
+                  style={{
+                    color: isLight
+                      ? "rgba(23, 22, 21, 0.25)"
+                      : "rgba(255, 255, 255, 0.22)",
+                    WebkitTextStroke: isLight
+                      ? "1.75px rgba(23, 22, 21, 0.72)"
+                      : "1.75px rgba(255, 255, 255, 0.72)",
+                    textShadow: isLight
+                      ? "0 8px 28px rgba(0, 0, 0, 0.08)"
+                      : "0 8px 32px rgba(255, 255, 255, 0.14)",
+                  }}
+                  className="mt-1 text-[5.5rem] leading-[0.9] font-extralight tracking-[-0.04em] sm:text-[7.5rem] md:text-[9.5rem]"
+                >
+                  {timeString}
+                </p>
+              </div>
             </div>
 
-            <div className="space-y-3">
+            {/* Bottom Prompt + Apple Home Indicator */}
+            <div className="mx-auto flex flex-col items-center gap-3">
               <span
                 className={`inline-block rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-2xl backdrop-saturate-150 ${
                   isLight
                     ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]"
-                    : "border-white/25 bg-white/[0.12] text-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_12px_28px_rgba(0,0,0,0.25)]"
+                    : "border-white/25 bg-white/[0.1] text-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]"
                 }`}
               >
                 {lang === "ar"
@@ -259,8 +306,8 @@ export function IpadExperience() {
                   : "Scroll or tap to enter PIN"}
               </span>
               <div
-                className={`mx-auto h-1 w-28 rounded-full ${
-                  isLight ? "bg-[#171615]/45" : "bg-white/60"
+                className={`h-1 w-32 rounded-full ${
+                  isLight ? "bg-[#171615]/50" : "bg-white/75"
                 }`}
               />
             </div>
@@ -316,77 +363,121 @@ export function IpadExperience() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-[calc(100%-2.5rem)] flex-col justify-between px-5 pt-5 pb-4 sm:px-8"
+            className="relative z-10 flex h-[calc(100%-2.25rem)] flex-col justify-between px-5 pt-4 pb-3 sm:px-7"
           >
-            {/* Apple iPadOS 26 Liquid Glass Widgets Row */}
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                {/* Rectangular Liquid Glass Widget */}
+            {/* Authentic iPadOS Home Grid Matching User's Screenshot */}
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-12">
+              {/* Left Profile / Calendar Mini Card */}
+              <div className="flex items-stretch gap-3 sm:col-span-5">
                 <div
-                  className={`flex h-24 w-52 flex-col justify-between rounded-[24px] border p-4 backdrop-blur-2xl backdrop-saturate-150 ${
+                  className={`flex flex-1 flex-col justify-between rounded-[22px] border p-4 backdrop-blur-2xl backdrop-saturate-150 ${
                     isLight
-                      ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_14px_32px_rgba(0,0,0,0.12)]"
-                      : "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_16px_40px_rgba(0,0,0,0.28)]"
+                      ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
+                      : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[11px] font-medium opacity-75">
-                    <span>
-                      {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold tracking-wider uppercase opacity-70">
+                      {weekdayShort} {dayNumber}
                     </span>
-                    <span>1st NMKKN</span>
+                    <button
+                      type="button"
+                      onClick={handleRelock}
+                      className={`flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
+                        isLight
+                          ? "border-black/15 bg-white/50 hover:bg-white/80"
+                          : "border-white/20 bg-white/10 hover:bg-white/20"
+                      }`}
+                    >
+                      <Lock className="size-2.5" strokeWidth={2} />
+                      <span>{lang === "ar" ? "قفل" : "Lock"}</span>
+                    </button>
                   </div>
-                  <p className="text-sm font-semibold tracking-tight">
-                    {lang === "ar"
-                      ? "هندسة البرمجيات والذكاء الاصطناعي"
-                      : "Software Eng. • Data & AI"}
-                  </p>
-                </div>
-
-                {/* Circular Liquid Glass Widget */}
-                <div
-                  className={`hidden size-24 flex-col items-center justify-center rounded-full border text-center backdrop-blur-2xl backdrop-saturate-150 sm:flex ${
-                    isLight
-                      ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_14px_32px_rgba(0,0,0,0.12)]"
-                      : "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_16px_40px_rgba(0,0,0,0.28)]"
-                  }`}
-                >
-                  <span className="text-xl font-bold tracking-tight">
-                    {dayNumber}
-                  </span>
-                  <span className="text-[10px] font-medium tracking-wider opacity-80">
-                    {weekdayShort}
-                  </span>
+                  <div className="mt-3">
+                    <p className="text-base font-semibold tracking-tight sm:text-lg">
+                      {lang === "ar" ? "بندر خالد" : "Bandar K. Bawazir"}
+                    </p>
+                    <p className="mt-0.5 text-[11px] opacity-75">
+                      {lang === "ar"
+                        ? "هندسة البرمجيات • المركز الأول NMKKN"
+                        : "Software Eng. • 1st Place NMKKN"}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleRelock}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-medium backdrop-blur-2xl backdrop-saturate-150 transition-colors ${
+              {/* Center Cyberjaya Weather Widget */}
+              <div
+                dir="ltr"
+                className={`hidden flex-col justify-between rounded-[22px] border p-3.5 backdrop-blur-2xl backdrop-saturate-150 sm:col-span-4 sm:flex ${
                   isLight
-                    ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] hover:bg-white/75"
-                    : "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] hover:bg-white/[0.2]"
+                    ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
+                    : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
                 }`}
               >
-                <Lock className="size-3" strokeWidth={2} />
-                <span>{lang === "ar" ? "قفل" : "Lock"}</span>
-              </button>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-[11px] font-semibold">Cyberjaya</p>
+                    <p className="text-2xl leading-none font-light tracking-tight">
+                      27°
+                    </p>
+                  </div>
+                  <div className="text-right text-[10px] opacity-75">
+                    <CloudDrizzle className="ml-auto size-4" strokeWidth={1.75} />
+                    <p className="mt-0.5">Drizzle</p>
+                  </div>
+                </div>
+                <div className="mt-2 flex justify-between border-t border-current/10 pt-2 text-[10px] opacity-75">
+                  <span>8PM 26°</span>
+                  <span>9PM 26°</span>
+                  <span>10PM 25°</span>
+                  <span>11PM 25°</span>
+                </div>
+              </div>
+
+              {/* Top-Right Apple Flip-Clock Liquid Glass Widget */}
+              <div
+                dir="ltr"
+                className={`hidden flex-col items-center justify-center rounded-[22px] border p-3 backdrop-blur-2xl backdrop-saturate-150 md:col-span-3 md:flex ${
+                  isLight
+                    ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
+                    : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
+                }`}
+              >
+                <div className="flex items-center gap-1.5">
+                  {[hours, minutes, seconds].map((unit, i) => (
+                    <span
+                      key={i}
+                      className={`flex h-11 w-9 items-center justify-center rounded-lg border text-xl font-semibold tracking-tight ${
+                        isLight
+                          ? "border-black/10 bg-black/[0.06]"
+                          : "border-white/15 bg-black/35"
+                      }`}
+                    >
+                      {unit}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-2 text-[10px] font-medium opacity-80">
+                  {dateShort}
+                </p>
+              </div>
             </div>
 
-            {/* Tilted Apple iPadOS 26 Liquid Glass Dock with Retina-Sharp Vector Icons */}
+            {/* Tilted Monochrome Liquid Glass Dock */}
             <div
-              className="mx-auto flex flex-col items-center gap-3"
+              className="mx-auto flex flex-col items-center gap-2.5"
               style={{ perspective: "700px" }}
             >
               <motion.div
-                initial={{ rotateX: 14, y: 10 }}
-                animate={{ rotateX: 10, y: 0 }}
+                initial={{ rotateX: 12, y: 10 }}
+                animate={{ rotateX: 8, y: 0 }}
                 whileHover={{ rotateX: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={`flex items-center gap-3 rounded-[28px] border px-4 py-2.5 backdrop-blur-2xl backdrop-saturate-150 sm:gap-4 sm:px-5 sm:py-3 ${
+                className={`flex items-center gap-2.5 rounded-[26px] border px-3.5 py-2 backdrop-blur-2xl backdrop-saturate-150 sm:gap-3.5 sm:px-5 sm:py-2.5 ${
                   isLight
-                    ? "border-black/15 bg-white/55 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.85),0_18px_36px_rgba(0,0,0,0.16)]"
-                    : "border-white/30 bg-white/[0.14] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.48),0_20px_40px_rgba(0,0,0,0.35)]"
+                    ? "border-black/15 bg-white/55 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.85),0_18px_36px_rgba(0,0,0,0.14)]"
+                    : "border-white/25 bg-white/[0.11] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.35),0_20px_40px_rgba(0,0,0,0.4)]"
                 }`}
               >
                 {dockApps.map((app) => (
@@ -395,7 +486,7 @@ export function IpadExperience() {
                     href={app.href}
                     title={app.label}
                     aria-label={app.label}
-                    whileHover={{ y: -9, scale: 1.15 }}
+                    whileHover={{ y: -8, scale: 1.14 }}
                     whileTap={{ scale: 0.94 }}
                     transition={{
                       type: "spring",
@@ -404,7 +495,13 @@ export function IpadExperience() {
                     }}
                     className="group flex flex-col items-center gap-1"
                   >
-                    <span className="block size-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_rgba(0,0,0,0.32)] sm:size-12">
+                    <span
+                      className={`flex size-11 items-center justify-center rounded-[14px] border backdrop-blur-xl sm:size-12 ${
+                        isLight
+                          ? "border-black/15 bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_14px_rgba(0,0,0,0.1)]"
+                          : "border-white/25 bg-white/[0.1] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_6px_14px_rgba(0,0,0,0.35)]"
+                      }`}
+                    >
                       {app.renderIcon()}
                     </span>
                     <span
@@ -421,7 +518,7 @@ export function IpadExperience() {
               </motion.div>
               <div
                 className={`h-1 w-28 rounded-full ${
-                  isLight ? "bg-[#171615]/45" : "bg-white/60"
+                  isLight ? "bg-[#171615]/45" : "bg-white/75"
                 }`}
               />
             </div>
