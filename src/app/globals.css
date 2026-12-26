@@ -49,41 +49,16 @@ body {
   }
 }
 
-.bk-logo-shimmer {
+.bk-logo-difference {
   background: linear-gradient(
     115deg,
-    #171615 0%,
-    #171615 32%,
-    #5e5953 46%,
+    #ebe6dc 0%,
+    #ebe6dc 35%,
     #c5bfb4 50%,
-    #5e5953 54%,
-    #171615 68%,
-    #171615 100%
+    #ebe6dc 65%,
+    #ebe6dc 100%
   );
-  background-size: 260% 100%;
-  -webkit-mask-image: url("/images/bk-logo.png");
-  mask-image: url("/images/bk-logo.png");
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  animation: bk-flow 8s ease-in-out infinite;
-}
-
-.bk-logo-shimmer-light {
-  background: linear-gradient(
-    115deg,
-    #d8d3c9 0%,
-    #d8d3c9 32%,
-    #ebe6dc 48%,
-    #e4e0d8 50%,
-    #ebe6dc 52%,
-    #d8d3c9 68%,
-    #d8d3c9 100%
-  );
-  background-size: 260% 100%;
+  background-size: 240% 100%;
   -webkit-mask-image: url("/images/bk-logo.png");
   mask-image: url("/images/bk-logo.png");
   -webkit-mask-size: contain;

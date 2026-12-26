@@ -32,7 +32,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent/15 selection:text-accent">
         <LanguageProvider>
           <Navbar />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-16">
+          <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-12 sm:pt-28 sm:pb-16">
             {children}
           </main>
           <Footer />
