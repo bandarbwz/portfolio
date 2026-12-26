@@ -82,9 +82,9 @@ const DEFAULT_LABELS: TeamLanyardRailLabels = {
   show: "Show",
 };
 const METAL =
-  "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 70%, black), color-mix(in oklab, var(--color-muted-foreground) 22%, white) 38%, var(--color-muted-foreground) 70%, color-mix(in oklab, var(--color-muted-foreground) 65%, black))";
+  "linear-gradient(to right, #63656b, #d4d6db 38%, #8e9096 70%, #63656b)";
 const PLASTIC =
-  "linear-gradient(180deg, color-mix(in oklab, var(--color-muted-foreground) 30%, var(--color-background)), color-mix(in oklab, var(--color-muted-foreground) 72%, var(--color-background)))";
+  "linear-gradient(180deg, #d4d6db 0%, #8e9096 52%, #63656b 100%)";
 
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
@@ -363,24 +363,26 @@ function spring(
   value[i] = x + next * h;
 }
 
-function badgeWidth(s: Sim, W: number, i: number) {
-  return W * (1 + 0.08 * (s.pop[i] ?? 0));
+function badgeWidth(s: Sim, g: EdgeGeometry, i: number) {
+  return (g.Ws[i] ?? g.W) * (1 + 0.08 * (s.pop[i] ?? 0));
 }
 
-function minGap(s: Sim, W: number, a: number, b: number) {
-  return (badgeWidth(s, W, a) + badgeWidth(s, W, b)) / 2 + W * GAP;
+function minGap(s: Sim, g: EdgeGeometry, a: number, b: number) {
+  return (badgeWidth(s, g, a) + badgeWidth(s, g, b)) / 2 + g.W * GAP;
 }
 
-function stops(s: Sim, W: number, width: number, count: number) {
+function stops(s: Sim, g: EdgeGeometry, width: number, count: number) {
   return [
-    W * 0.32 + badgeWidth(s, W, 0) / 2,
-    width - W * 0.32 - badgeWidth(s, W, count - 1) / 2,
+    g.W * 0.25 + badgeWidth(s, g, 0) / 2,
+    width - g.W * 0.25 - badgeWidth(s, g, count - 1) / 2,
   ] as const;
 }
 
 type EdgeGeometry = {
   W: number;
   H: number;
+  Ws: number[];
+  Hs: number[];
   pivotY: number;
   clipTops: number[];
   cardTops: number[];
@@ -394,12 +396,14 @@ function cardEdge(s: Sim, g: EdgeGeometry, i: number, side: 1 | -1) {
     (g.clipTops[i] ?? 0) + (s.st[i] ?? 0) - 4 * (s.lift[i] ?? 0) - g.pivotY;
   const offset = (g.cardTops[i] ?? 0) - (g.clipTops[i] ?? 0);
   const cx = (s.x[i] ?? 0) - clipDepth * Math.sin(theta);
-  const half = (g.W / 2) * scale * Math.cos(psi) * side;
+  const cardW = g.Ws[i] ?? g.W;
+  const cardH = g.Hs[i] ?? g.H;
+  const half = (cardW / 2) * scale * Math.cos(psi) * side;
   return [
     cx + half - offset * scale * Math.sin(psi),
-    cx + half - (offset + g.H) * scale * Math.sin(psi),
+    cx + half - (offset + cardH) * scale * Math.sin(psi),
     clipDepth + offset * scale,
-    clipDepth + (offset + g.H) * scale,
+    clipDepth + (offset + cardH) * scale,
   ] as const;
 }
 
@@ -446,10 +450,10 @@ function Band({ tone, tall }: { tone: string; tall?: boolean }) {
       className={`absolute inset-x-0 top-0 block ${tone} ${tall ? "h-[4.3em]" : "h-[2.15em]"}`}
       style={{
         background:
-          "repeating-linear-gradient(135deg, transparent 0 0.45em, color-mix(in oklab, white 10%, transparent) 0.45em 0.56em), linear-gradient(180deg, color-mix(in oklab, currentColor 80%, white), currentColor 72%, color-mix(in oklab, currentColor 86%, black))",
+          "repeating-linear-gradient(135deg, transparent 0 0.45em, rgba(255,255,255,0.08) 0.45em 0.56em), linear-gradient(145deg, #d4d6db 0%, #7c7e84 28%, #b5b7bd 55%, #63656b 84%, #c8cacf 100%)",
       }}
     >
-      <span className="absolute inset-x-0 bottom-0 h-px bg-black/15" />
+      <span className="absolute inset-x-0 bottom-0 h-px bg-black/20" />
     </span>
   );
 }
@@ -512,80 +516,32 @@ const BadgeFaces = React.memo(function BadgeFaces({
     () => hash(`${item.id}:${item.name}`),
     [item.id, item.name]
   );
-  const qr = React.useMemo(() => qrPath(seed), [seed]);
   const bars = React.useMemo(() => barcode(seed), [seed]);
   const digits = String(seed % 1000000000).padStart(9, "0");
-  const tags = (item.tags ?? []).slice(0, 4);
-  const links = (item.links ?? []).slice(0, 3);
   const variant = item.variant ?? "id";
 
-  const backFace = (
+  const logoOnlyBackFace = (
     <span
       data-face="back"
-      className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1em] pt-[2.5em] pb-[0.8em] text-card-foreground [backface-visibility:hidden]"
+      className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[1em] pt-[2.2em] pb-[0.8em] text-card-foreground [backface-visibility:hidden]"
       style={{ transform: "rotateY(180deg) translateZ(1px)" }}
     >
       <Band tone={tone} />
       <Hole />
-      <span className="flex flex-1 flex-col items-center justify-center gap-[0.55em]">
-        <span
-          aria-label="BK Logo"
-          className="block h-[2.8em] w-[4.4em] bg-foreground"
-          style={{
-            WebkitMaskImage: 'url("/images/bk-logo.png")',
-            maskImage: 'url("/images/bk-logo.png")',
-            WebkitMaskRepeat: "no-repeat",
-            maskRepeat: "no-repeat",
-            WebkitMaskPosition: "center",
-            maskPosition: "center",
-            WebkitMaskSize: "contain",
-            maskSize: "contain",
-          }}
-        />
-        {tags.length > 0 ? (
-          <span className="flex flex-wrap justify-center gap-[0.3em]">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="block rounded-full border border-border bg-background/60 px-[0.65em] py-[0.18em] text-[0.62em] leading-tight text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ))}
-          </span>
-        ) : (
-          item.team && (
-            <span className="block text-center text-[0.64em] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-              {item.team}
-            </span>
-          )
-        )}
-      </span>
-      <span className="flex items-end justify-between gap-[0.4em]">
-        {links.length > 0 ? (
-          <span
-            aria-hidden="true"
-            className="flex flex-col items-start gap-[0.08em] transition-opacity duration-150 motion-reduce:transition-none"
-            style={{ opacity: "var(--drawn, 1)" }}
-          >
-            {links.map((link) => (
-              <span key={link.label} className={LINK_ROW}>
-                <LinkIcon label={link.label} />
-                {link.label}
-              </span>
-            ))}
-          </span>
-        ) : (
-          <span />
-        )}
-        <svg
-          aria-hidden="true"
-          viewBox="-1 -1 23 23"
-          className="size-[3.1em] shrink-0 text-foreground"
-        >
-          <path d={qr} fill="currentColor" />
-        </svg>
-      </span>
+      <span
+        aria-label="BK Logo"
+        className="block h-[4.2em] w-[6.6em] bg-foreground"
+        style={{
+          WebkitMaskImage: 'url("/images/bk-logo.png")',
+          maskImage: 'url("/images/bk-logo.png")',
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center",
+          maskPosition: "center",
+          WebkitMaskSize: "contain",
+          maskSize: "contain",
+        }}
+      />
       <Finish />
     </span>
   );
@@ -595,7 +551,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
       <>
         <span
           data-face="front"
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1.35em] pt-[2.5em] pb-[0.95em] text-card-foreground [backface-visibility:hidden]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[1.35em] pt-[2.5em] pb-[1.1em] text-card-foreground [backface-visibility:hidden]"
           style={{ transform: "translateZ(1px)" }}
         >
           <Band tone={tone} />
@@ -611,28 +567,16 @@ const BadgeFaces = React.memo(function BadgeFaces({
           {item.bio && (
             <span
               data-bio
-              className="my-auto block text-[0.78em] leading-[1.46] text-card-foreground"
+              dir="auto"
+              className="my-auto block text-[0.8em] leading-[1.5] text-card-foreground"
             >
               {item.bio}
             </span>
           )}
-          <span className="flex items-center justify-between border-t border-dashed border-border pt-[0.45em] text-[0.58em] font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            <span>{item.team}</span>
-            <span>{digits.slice(0, 6)}</span>
-          </span>
+          <span aria-hidden="true" className="h-[0.2em]" />
           <Finish />
         </span>
-        {backFace}
-        {[0, 1].map((side) => (
-          <span
-            key={side}
-            aria-hidden="true"
-            className="absolute inset-y-0 left-1/2 -ml-px block w-[2px] bg-border"
-            style={{
-              transform: `rotateY(${side ? -90 : 90}deg) translateZ(${side ? 0 : 0}px)`,
-            }}
-          />
-        ))}
+        {logoOnlyBackFace}
       </>
     );
   }
@@ -643,7 +587,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
       <>
         <span
           data-face="front"
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1em] pt-[2.7em] pb-[0.85em] text-card-foreground [backface-visibility:hidden]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[1.05em] pt-[2.7em] pb-[0.85em] text-card-foreground [backface-visibility:hidden]"
           style={{ transform: "translateZ(1px)" }}
         >
           <Band tone={tone} />
@@ -651,16 +595,16 @@ const BadgeFaces = React.memo(function BadgeFaces({
           <span className="block border-b border-border pb-[0.4em] text-[0.66em] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
             {item.role}
           </span>
-          <span className="my-auto flex flex-col gap-[0.85em]">
+          <span className="my-auto flex flex-col gap-[1.05em]">
             {eduList.map((edu, idx) => (
-              <span key={idx} className="block space-y-[0.18em]">
+              <span key={idx} dir="auto" className="block space-y-[0.22em]">
                 <span className="block text-[0.58em] font-medium text-muted-foreground">
                   {edu.period}
                 </span>
-                <span className="block text-[0.82em] leading-[1.3] font-semibold text-card-foreground">
+                <span className="block text-[0.8em] leading-[1.35] font-semibold text-card-foreground">
                   {edu.degree}
                 </span>
-                <span className="block text-[0.66em] text-muted-foreground">
+                <span className="block text-[0.66em] leading-[1.35] text-muted-foreground">
                   {edu.school}
                 </span>
               </span>
@@ -678,17 +622,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
           </span>
           <Finish />
         </span>
-        {backFace}
-        {[0, 1].map((side) => (
-          <span
-            key={side}
-            aria-hidden="true"
-            className="absolute inset-y-0 left-1/2 -ml-px block w-[2px] bg-border"
-            style={{
-              transform: `rotateY(${side ? -90 : 90}deg) translateZ(${side ? 0 : 0}px)`,
-            }}
-          />
-        ))}
+        {logoOnlyBackFace}
       </>
     );
   }
@@ -697,7 +631,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
     <>
       <span
         data-face="front"
-        className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-border bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]"
+        className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-[#7c7e84]/45 bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]"
         style={{ transform: "translateZ(1px)" }}
       >
         <Band tone={tone} tall />
@@ -706,7 +640,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
           className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
           style={{
             boxShadow:
-              "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)",
+              "0 0.12em 0.35em color-mix(in oklab, var(--color-foreground) 14%, transparent)",
           }}
         >
           <span className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-background/60">
@@ -720,7 +654,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
           {item.role}
         </span>
         {item.team && (
-          <span className="mt-[0.5em] block w-full truncate text-center text-[0.6em] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+          <span className="mt-[0.5em] block w-full truncate text-center text-[0.6em] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             {item.team}
           </span>
         )}
@@ -739,20 +673,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
         </span>
         <Finish />
       </span>
-      {backFace}
-      {[0, 1].map((side) => (
-        <span
-          key={side}
-          aria-hidden="true"
-          className="absolute inset-y-[0.85em] block w-[2px]"
-          style={{
-            [side ? "right" : "left"]: 0,
-            transform: `translateX(${side ? 1 : -1}px) rotateY(90deg)`,
-            background:
-              "color-mix(in oklab, var(--color-foreground) 30%, var(--color-card))",
-          }}
-        />
-      ))}
+      {logoOnlyBackFace}
     </>
   );
 });
@@ -984,18 +905,18 @@ export function TeamLanyardRail({
           }
         }
         if (!carousel && n > 0) {
-          const [left, right] = stops(s, g.W, width, n);
+          const [left, right] = stops(s, g, width, n);
           if (s.drag >= 0) {
             const d = s.drag;
             for (let j = d - 1; j >= 0; j--) {
-              const limit = (s.x[j + 1] ?? 0) - minGap(s, g.W, j, j + 1);
+              const limit = (s.x[j + 1] ?? 0) - minGap(s, g, j, j + 1);
               if ((s.x[j] ?? 0) > limit) {
                 s.x[j] = limit;
                 s.vx[j] = Math.min(s.vx[j] ?? 0, s.vx[j + 1] ?? 0);
               }
             }
             for (let j = d + 1; j < n; j++) {
-              const limit = (s.x[j - 1] ?? 0) + minGap(s, g.W, j - 1, j);
+              const limit = (s.x[j - 1] ?? 0) + minGap(s, g, j - 1, j);
               if ((s.x[j] ?? 0) < limit) {
                 s.x[j] = limit;
                 s.vx[j] = Math.max(s.vx[j] ?? 0, s.vx[j - 1] ?? 0);
@@ -1006,7 +927,7 @@ export function TeamLanyardRail({
               for (let j = 0; j < n - 1; j++) {
                 const a = s.x[j] ?? 0;
                 const b = s.x[j + 1] ?? 0;
-                const overlap = minGap(s, g.W, j, j + 1) - (b - a);
+                const overlap = minGap(s, g, j, j + 1) - (b - a);
                 if (overlap <= 0) continue;
                 s.x[j] = a - overlap / 2;
                 s.x[j + 1] = b + overlap / 2;
@@ -1026,7 +947,7 @@ export function TeamLanyardRail({
             for (let j = 1; j < n; j++)
               s.x[j] = Math.max(
                 s.x[j] ?? 0,
-                (s.x[j - 1] ?? 0) + minGap(s, g.W, j - 1, j)
+                (s.x[j - 1] ?? 0) + minGap(s, g, j - 1, j)
               );
             if ((s.x[n - 1] ?? 0) > right) {
               s.x[n - 1] = right;
@@ -1035,7 +956,7 @@ export function TeamLanyardRail({
             for (let j = n - 2; j >= 0; j--)
               s.x[j] = Math.min(
                 s.x[j] ?? 0,
-                (s.x[j + 1] ?? 0) - minGap(s, g.W, j, j + 1)
+                (s.x[j + 1] ?? 0) - minGap(s, g, j, j + 1)
               );
           }
         }
@@ -1413,11 +1334,11 @@ export function TeamLanyardRail({
   const feasible = (d: number) => {
     const s = sim.current;
     const L = live.current;
-    const W = L.geo.W;
+    const g = L.geo;
     const n = L.count;
-    let [lo, hi] = stops(s, W, L.size.width, n);
-    for (let k = 0; k < d; k++) lo += minGap(s, W, k, k + 1);
-    for (let k = n - 1; k > d; k--) hi -= minGap(s, W, k - 1, k);
+    let [lo, hi] = stops(s, g, L.size.width, n);
+    for (let k = 0; k < d; k++) lo += minGap(s, g, k, k + 1);
+    for (let k = n - 1; k > d; k--) hi -= minGap(s, g, k - 1, k);
     return [lo, Math.max(lo, hi)] as const;
   };
 
@@ -1718,9 +1639,8 @@ export function TeamLanyardRail({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to bottom, color-mix(in oklab, var(--color-muted-foreground) 45%, white) 0%, color-mix(in oklab, var(--color-muted-foreground) 25%, white) 25%, var(--color-muted-foreground) 65%, color-mix(in oklab, var(--color-muted-foreground) 55%, black) 100%)",
-              boxShadow:
-                "0 1px 0 color-mix(in oklab, var(--color-foreground) 10%, transparent)",
+                "linear-gradient(to bottom, #d4d6db 0%, #b5b7bd 32%, #7c7e84 68%, #63656b 100%)",
+              boxShadow: "0 1px 0 rgba(0, 0, 0, 0.2)",
             }}
           />
           {!size.carousel &&
@@ -1731,13 +1651,12 @@ export function TeamLanyardRail({
                 style={{
                   [side ? "right" : "left"]: 6,
                   background:
-                    "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 60%, white), var(--color-muted-foreground) 55%, color-mix(in oklab, var(--color-muted-foreground) 60%, black))",
-                  boxShadow:
-                    "0 2px 4px color-mix(in oklab, var(--color-foreground) 12%, transparent)",
+                    "linear-gradient(to right, #8e9096, #d2d4d9 45%, #63656b 100%)",
+                  boxShadow: "0 2px 4px rgba(0, 0, 0, 0.16)",
                 }}
               >
-                <span className="absolute top-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
-                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
+                <span className="absolute top-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-black/30" />
+                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-black/30" />
               </div>
             ))}
         </div>
@@ -1985,7 +1904,7 @@ export function TeamLanyardRail({
                     aria-hidden="true"
                     className="pointer-events-none absolute block"
                     style={{
-                      left: W / 2 - g.clipW / 2,
+                      left: cardW / 2 - g.clipW / 2,
                       top: 0,
                       width: g.clipW,
                       height: g.clipH + 10 * g.u,
@@ -1999,8 +1918,8 @@ export function TeamLanyardRail({
                         height:
                           cardOffset -
                           g.clipH * 0.7 +
-                          0.72 * base +
-                          0.3 * base,
+                          0.72 * cardBase +
+                          0.3 * cardBase,
                         background: PLASTIC,
                       }}
                     />

@@ -7,19 +7,13 @@ import {
   TeamLanyardRail,
 } from "@/components/ui/team-lanyard-rail";
 import { TextEffect } from "@/components/ui/text-effect";
-import { aboutContent, profile } from "@/data/portfolio";
+import { aboutContent } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
 export function AboutSection() {
   const { lang } = useLanguage();
   const aboutRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(aboutRef, { once: true, amount: 0.15 });
-
-  const sharedLinks = [
-    { label: "Email", href: `mailto:${profile.email}` },
-    { label: "LinkedIn", href: profile.linkedin },
-    { label: "GitHub", href: profile.github },
-  ];
 
   const bandarBadge: LanyardMember = {
     id: "bandar-khaled",
@@ -28,11 +22,10 @@ export function AboutSection() {
     role: lang === "ar" ? "هندسة البرمجيات" : "Software Engineering",
     team:
       lang === "ar"
-        ? "جامعة سيتي • ماليزيا"
-        : "City University · Malaysia",
+        ? "جامعة سيتي الماليزية"
+        : "City University of Malaysia",
     tone: 1,
     drop: 8,
-    links: sharedLinks,
   };
 
   const bioBadge: LanyardMember = {
@@ -40,15 +33,12 @@ export function AboutSection() {
     variant: "bio",
     name: lang === "ar" ? "بندر خالد" : "Bandar Khaled",
     role: lang === "ar" ? "نبذة عني" : "About Me",
-    team: lang === "ar" ? "الهندسة والذكاء الاصطناعي" : "Web & AI Tools",
     tone: 2,
     drop: 18,
     bio:
       lang === "ar"
         ? "أنا بندر خالد، طالب هندسة برمجيات في جامعة سيتي ماليزيا ولدي خبرة في تحليل البيانات لدى مؤسسة سند المواسم. أركز على بناء تطبيقات ويب نظيفة ومرتكزة على المستخدم وأدوات ذكاء اصطناعي باستخدام React وTypeScript وPython وSupabase. أستمتع بتحويل الأفكار إلى منتجات عملية عبر الهاكاثونات والعمل الجماعي والتعلم المستمر."
         : "I’m Bandar Khaled, a Software Engineering student at City University Malaysia with a background in data analysis at Sanad Seasons. I focus on building clean, user-centered web applications and AI tools using React, TypeScript, Python, and Supabase. I enjoy turning ideas into working products through hackathons, teamwork, and continuous learning.",
-    tags: ["React", "TypeScript", "Python", "Supabase"],
-    links: sharedLinks,
   };
 
   const educationBadge: LanyardMember = {
@@ -56,18 +46,16 @@ export function AboutSection() {
     variant: "education",
     name: lang === "ar" ? "التعليم" : "Education",
     role: lang === "ar" ? "التعليم الأكاديمي" : "Education",
-    team:
-      lang === "ar"
-        ? "جامعة سيتي • ماليزيا"
-        : "City University · Malaysia",
     tone: 3,
     drop: 4,
     education: aboutContent.education.map((edu) => ({
       degree: edu.degree[lang],
-      school: edu.school[lang],
+      school:
+        lang === "ar"
+          ? "جامعة سيتي الماليزية"
+          : "City University of Malaysia",
       period: edu.period[lang],
     })),
-    links: sharedLinks,
   };
 
   return (
