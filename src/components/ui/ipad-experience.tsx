@@ -222,9 +222,10 @@ export function IpadExperience() {
                 dir="ltr"
                 drag
                 dragConstraints={screenRef}
-                dragElastic={0.15}
-                whileHover={{ scale: 1.04 }}
-                whileDrag={{ scale: 1.08 }}
+                dragMomentum={false}
+                dragElastic={0.05}
+                whileHover={{ scale: 1.02 }}
+                whileDrag={{ scale: 1.05 }}
                 onClick={(e) => e.stopPropagation()}
                 className="absolute top-1 left-0 hidden cursor-grab flex-col gap-3 active:cursor-grabbing sm:flex"
               >
@@ -376,7 +377,8 @@ export function IpadExperience() {
               <motion.div
                 drag
                 dragConstraints={screenRef}
-                dragElastic={0.18}
+                dragMomentum={false}
+                dragElastic={0.05}
                 whileHover={{ scale: 1.02 }}
                 whileDrag={{ scale: 1.05, zIndex: 40 }}
                 className="flex cursor-grab items-stretch gap-3 active:cursor-grabbing sm:col-span-5"
@@ -424,7 +426,8 @@ export function IpadExperience() {
                 dir="ltr"
                 drag
                 dragConstraints={screenRef}
-                dragElastic={0.18}
+                dragMomentum={false}
+                dragElastic={0.05}
                 whileHover={{ scale: 1.02 }}
                 whileDrag={{ scale: 1.05, zIndex: 40 }}
                 className={`hidden cursor-grab flex-col justify-between rounded-[22px] border p-3.5 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing sm:col-span-4 sm:flex ${
@@ -458,7 +461,8 @@ export function IpadExperience() {
                 dir="ltr"
                 drag
                 dragConstraints={screenRef}
-                dragElastic={0.18}
+                dragMomentum={false}
+                dragElastic={0.05}
                 whileHover={{ scale: 1.02 }}
                 whileDrag={{ scale: 1.05, zIndex: 40 }}
                 className={`hidden cursor-grab flex-col items-center justify-center rounded-[22px] border p-3 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing md:col-span-3 md:flex ${
