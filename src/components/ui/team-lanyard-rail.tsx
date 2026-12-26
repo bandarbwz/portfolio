@@ -169,7 +169,7 @@ function geometry(W: number, items: LanyardMember[]) {
     item.variant === "bio" ? Math.round(W * 1.48) : W
   );
   const Hs = items.map((item, i) =>
-    item.variant === "bio" ? Math.round(W * 1.08) : Math.round((Ws[i] ?? W) * RATIO)
+    item.variant === "bio" ? Math.round(W * 1.18) : Math.round((Ws[i] ?? W) * RATIO)
   );
   const H = Math.max(W * RATIO, ...Hs);
   const railR = Math.max(3, 4.2 * u);
@@ -595,12 +595,12 @@ const BadgeFaces = React.memo(function BadgeFaces({
       <>
         <span
           data-face="front"
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1.35em] pt-[2.7em] pb-[1.15em] text-card-foreground [backface-visibility:hidden]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[0.85em] border border-border bg-card px-[1.35em] pt-[2.5em] pb-[0.95em] text-card-foreground [backface-visibility:hidden]"
           style={{ transform: "translateZ(1px)" }}
         >
           <Band tone={tone} />
           <Hole />
-          <span className="flex items-center justify-between border-b border-border pb-[0.45em]">
+          <span className="flex items-center justify-between border-b border-border pb-[0.4em]">
             <span className="text-[0.68em] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
               {item.role}
             </span>
@@ -611,12 +611,12 @@ const BadgeFaces = React.memo(function BadgeFaces({
           {item.bio && (
             <span
               data-bio
-              className="my-auto block text-[0.85em] leading-[1.52] text-card-foreground"
+              className="my-auto block text-[0.78em] leading-[1.46] text-card-foreground"
             >
               {item.bio}
             </span>
           )}
-          <span className="flex items-center justify-between border-t border-dashed border-border pt-[0.55em] text-[0.58em] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+          <span className="flex items-center justify-between border-t border-dashed border-border pt-[0.45em] text-[0.58em] font-medium tracking-[0.18em] text-muted-foreground uppercase">
             <span>{item.team}</span>
             <span>{digits.slice(0, 6)}</span>
           </span>
