@@ -332,14 +332,8 @@ export function SkillsSection() {
 
   const marqueeItems = [...SKILLS_DATA, ...SKILLS_DATA];
 
-  const handleSelect = (
-    skill: SkillItem,
-    el: HTMLButtonElement
-  ) => {
-    if (selected?.skill.id === skill.id) {
-      setSelected(null);
-      return;
-    }
+  const handleOpen = (skill: SkillItem, el: HTMLButtonElement) => {
+    if (selected?.skill.id === skill.id) return;
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
     const wRect = wrapper.getBoundingClientRect();
@@ -382,10 +376,11 @@ export function SkillsSection() {
       <div
         ref={wrapperRef}
         dir="ltr"
+        onMouseLeave={() => setSelected(null)}
         className="relative w-screen py-4"
         style={{ marginInline: "calc(50% - 50vw)" }}
       >
-        {/* Compact Glassmorphic Info Overlay directly above the clicked skill */}
+        {/* Compact Glassmorphic Info Overlay directly above the hovered/touched skill */}
         <AnimatePresence mode="wait">
           {selected && (
             <motion.div
@@ -393,9 +388,9 @@ export function SkillsSection() {
               initial={{ opacity: 0, scale: 0.96, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 4 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               style={{ left: selected.anchorX }}
-              className="absolute bottom-full z-30 mb-1.5 w-[calc(100vw-2rem)] max-w-xs -translate-x-1/2 rounded-xl border border-foreground/15 bg-surface/40 p-3 backdrop-blur-sm"
+              className="absolute bottom-full z-30 mb-1.5 w-[calc(100vw-2rem)] max-w-xs -translate-x-1/2 rounded-xl border border-border bg-background/90 p-3.5 backdrop-blur-md"
             >
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex items-center gap-2">
@@ -403,7 +398,7 @@ export function SkillsSection() {
                     <TechLogo id={selected.skill.id} />
                   )}
                   <div>
-                    <p className="text-[10px] font-medium tracking-wider text-muted uppercase">
+                    <p className="text-[10px] font-normal tracking-wider text-muted uppercase">
                       {selected.skill.category === "technical"
                         ? lang === "ar"
                           ? "مهارة تقنية"
@@ -412,7 +407,7 @@ export function SkillsSection() {
                           ? "مهارة شخصية"
                           : "Soft Skill"}
                     </p>
-                    <h3 className="font-display text-sm font-bold text-foreground">
+                    <h3 className="font-display text-sm font-semibold text-foreground">
                       {selected.skill.name[lang]}
                     </h3>
                   </div>
@@ -422,7 +417,7 @@ export function SkillsSection() {
                   type="button"
                   aria-label={lang === "ar" ? "إغلاق" : "Close"}
                   onClick={() => setSelected(null)}
-                  className="cursor-pointer rounded-md p-1 text-muted transition-colors hover:bg-background/40 hover:text-foreground"
+                  className="cursor-pointer rounded-md p-1 text-muted transition-colors hover:bg-surface hover:text-foreground"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -430,17 +425,17 @@ export function SkillsSection() {
 
               <p
                 dir="auto"
-                className="mt-1.5 text-xs leading-relaxed text-foreground/90"
+                className="mt-2 text-xs font-normal leading-relaxed text-muted"
               >
                 {selected.skill.info[lang]}
               </p>
 
-              <div className="mt-2 flex justify-end">
+              <div className="mt-2.5 flex justify-end">
                 <a
                   href="/Bandar_Bawazir_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-foreground/20 bg-background/40 px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors hover:border-foreground/50"
+                  className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-foreground/50"
                 >
                   {lang === "ar" ? "عرض السيرة الذاتية" : "View CV"}
                   <ArrowUpRight className="size-3" />
@@ -470,7 +465,9 @@ export function SkillsSection() {
                 <button
                   key={`${skill.id}-${idx}`}
                   type="button"
-                  onClick={(e) => handleSelect(skill, e.currentTarget)}
+                  onMouseEnter={(e) => handleOpen(skill, e.currentTarget)}
+                  onFocus={(e) => handleOpen(skill, e.currentTarget)}
+                  onClick={(e) => handleOpen(skill, e.currentTarget)}
                   className={`group flex shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border bg-surface/40 px-5 py-3.5 text-center backdrop-blur-sm transition-colors ${
                     isTech ? "min-w-[116px] gap-2" : "min-w-[140px] gap-1"
                   } ${
