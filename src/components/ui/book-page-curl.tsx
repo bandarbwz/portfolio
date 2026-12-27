@@ -314,7 +314,7 @@ function RightTextPage({
               <img
                 src={src}
                 alt={`${item.title} photo ${idx + 1}`}
-                className="h-full w-full object-cover object-top"
+                className="h-full w-full rounded-lg object-contain"
                 draggable={false}
               />
             </div>
@@ -403,8 +403,16 @@ export function BookPageCurl({
   const stopAllAnims = () => {
     animRefs.current.px?.stop();
     animRefs.current.py?.stop();
-    animRefs.current.shift?.stop();
   };
+
+  useEffect(() => {
+    animRefs.current.shift?.stop();
+    animRefs.current.shift = animate(
+      shift,
+      isOpen ? 0 : -W / 2,
+      reduce ? tween : shiftSpring
+    );
+  }, [isOpen, reduce, shift]);
 
   const moveCorner = (
     target: Point,
