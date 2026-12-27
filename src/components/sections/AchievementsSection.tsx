@@ -1,26 +1,31 @@
 "use client";
 
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import {
   BookPageCurl,
   type BookSpreadItem,
 } from "@/components/ui/book-page-curl";
+import { TextEffect } from "@/components/ui/text-effect";
 import { useLanguage } from "@/lib/i18n";
 
 export function AchievementsSection() {
   const { lang } = useLanguage();
   const isAr = lang === "ar";
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   const items: BookSpreadItem[] = [
     {
       id: "deans-list-sep-2025",
       category: isAr ? "تميز أكاديمي" : "Academic Honor",
       title: isAr
-        ? "قائمة العميد للتميز الأكاديمي — سبتمبر 2025"
-        : "Dean’s List Award — Sep 2025",
+        ? "قائمة العميد للتميز الأكاديمي · سبتمبر 2025"
+        : "Dean’s List Award · Sep 2025",
       issuer: isAr ? "جامعة سيتي ماليزيا" : "City University Malaysia",
       date: isAr ? "سبتمبر 2025" : "Sep 2025",
       description: isAr
-        ? "تكريم للتميز الأكاديمي المستمر في برنامج بكالوريوس علوم الحاسب — هندسة البرمجيات للمرة الثانية على التوالي."
+        ? "تكريم للتميز الأكاديمي المستمر في برنامج بكالوريوس علوم الحاسب (هندسة البرمجيات) للمرة الثانية على التوالي."
         : "Recognized for consistent academic excellence in Bachelor of Computer Science (Hons) Software Engineering.",
       leftImages: ["/images/certs/deans-list-sep-2025.jpg"],
       rightImages: ["/images/certs/deans-list-sep-2025-photo.png"],
@@ -31,12 +36,12 @@ export function AchievementsSection() {
       id: "deans-list-may-2025",
       category: isAr ? "تميز أكاديمي" : "Academic Honor",
       title: isAr
-        ? "قائمة العميد للتميز الأكاديمي — مايو 2025"
-        : "Dean’s List Award — May 2025",
+        ? "قائمة العميد للتميز الأكاديمي · مايو 2025"
+        : "Dean’s List Award · May 2025",
       issuer: isAr ? "جامعة سيتي ماليزيا" : "City University Malaysia",
       date: isAr ? "مايو 2025" : "May 2025",
       description: isAr
-        ? "تكريم للأداء الأكاديمي المتميز في فصل مايو 2025 بكلية تقنية المعلومات — هندسة البرمجيات."
+        ? "تكريم للأداء الأكاديمي المتميز في فصل مايو 2025 بكلية تقنية المعلومات (هندسة البرمجيات)."
         : "Awarded for outstanding academic performance during the May 2025 semester in Software Engineering.",
       leftImages: ["/images/certs/deans-list-may-2025.jpg"],
       rightImages: ["/images/certs/deans-list-may-2025-photo.jpg"],
@@ -47,16 +52,16 @@ export function AchievementsSection() {
       id: "nmkkn-2026",
       category: isAr ? "إنجاز" : "Achievement",
       title: isAr
-        ? "المركز الأول — هاكاثون نمكّن للذكاء الاصطناعي 2026"
-        : "1st Place — NMKKN AI Hackathon 2026",
-      issuer: isAr ? "فريق FinTwin • السعودية" : "Team FinTwin • Saudi Arabia",
+        ? "المركز الأول · هاكاثون نمكّن للذكاء الاصطناعي 2026"
+        : "1st Place · NMKKN AI Hackathon 2026",
+      issuer: isAr ? "فريق FinTwin · السعودية" : "Team FinTwin · Saudi Arabia",
       date: isAr ? "ديسمبر 2026" : "Dec 2026",
       description: isAr
         ? "الفوز بالمركز الأول من بين أكثر من 10,000 مشارك عبر تطوير منصة FinTwin لمحاكاة التدفقات النقدية بالذكاء الاصطناعي."
         : "Won 1st place out of 10,000+ participants by building FinTwin, an AI cash flow simulation platform for SMEs.",
       leftImages: [
         "/images/certs/nmkkn-cert-1.jpg",
-        "/images/certs/nmkkn-cert-2.jpg",
+        "/images/certs/nmkkn-win-banner.jpg",
       ],
       rightImages: ["/images/certs/nmkkn-2026.jpg"],
       credentialUrl:
@@ -66,8 +71,8 @@ export function AchievementsSection() {
       id: "pmp-2026",
       category: isAr ? "إنجاز" : "Achievement",
       title: isAr
-        ? "المركز الأول — ورشة أساسيات إدارة المشاريع (PMP)"
-        : "1st Place — PMP Fundamentals Workshop",
+        ? "المركز الأول · ورشة أساسيات إدارة المشاريع (PMP)"
+        : "1st Place · PMP Fundamentals Workshop",
       issuer: "Creativity House",
       date: isAr ? "ديسمبر 2026" : "Dec 2026",
       description: isAr
@@ -82,8 +87,8 @@ export function AchievementsSection() {
       id: "fikra-2026",
       category: isAr ? "إنجاز" : "Achievement",
       title: isAr
-        ? "جائزة أفضل فريق — هاكاثون فكرة 2026"
-        : "Best Team Award — FIKRA Hackathon 2026",
+        ? "جائزة أفضل فريق · هاكاثون فكرة 2026"
+        : "Best Team Award · FIKRA Hackathon 2026",
       issuer: isAr
         ? "Creativity House واتحاد الطلبة اليمنيين (YSU)"
         : "Creativity House & YSU Malaysia",
@@ -91,10 +96,8 @@ export function AchievementsSection() {
       description: isAr
         ? "الحصول على جائزة أفضل فريق في اليوم الأول ومشاركة متميزة في هاكاثون فكرة 2026 في ماليزيا."
         : "Awarded Best Team (Day 1) and recognized for active participation in FIKRA Hackathon 2026 in Malaysia.",
-      leftImages: [
-        "/images/certs/fikra-2026.jpg",
-        "/images/certs/fikra-award-photo.jpg",
-      ],
+      leftImages: ["/images/certs/fikra-2026.jpg"],
+      rightImages: ["/images/certs/fikra-award-photo.jpg"],
       credentialUrl:
         "https://www.linkedin.com/feed/update/urn:li:activity:7532699185268199424/",
     },
@@ -102,8 +105,8 @@ export function AchievementsSection() {
       id: "top-coders-2026",
       category: isAr ? "مسابقة برمجية" : "Competition",
       title: isAr
-        ? "المركز 16 من أصل 70 فريق — Top Coders Malaysia"
-        : "16th Place / 70 Teams — Top Coders Malaysia",
+        ? "المركز 16 من أصل 70 فريق · Top Coders Malaysia"
+        : "16th Place / 70 Teams · Top Coders Malaysia",
       issuer: isAr
         ? "E-Box وجامعة سيتي ماليزيا"
         : "E-Box & City University Malaysia",
@@ -111,10 +114,8 @@ export function AchievementsSection() {
       description: isAr
         ? "تحقيق المركز السادس عشر من بين 70 فريقاً في تحدي البرمجة التنافسي بلغة Python."
         : "Ranked 16th out of 70 teams in the competitive Python Coding Challenge.",
-      leftImages: [
-        "/images/certs/top-coders-2026.jpg",
-        "/images/certs/top-coders-photo.jpg",
-      ],
+      leftImages: ["/images/certs/top-coders-2026.jpg"],
+      rightImages: ["/images/certs/top-coders-photo.jpg"],
       credentialUrl:
         "https://www.linkedin.com/feed/update/urn:li:activity:7472652825798389760/",
     },
@@ -122,17 +123,15 @@ export function AchievementsSection() {
       id: "darb-2026",
       category: isAr ? "هاكاثون" : "Hackathon",
       title: isAr
-        ? "مطور واجهات أمامية — هاكاثون درب 26"
-        : "Frontend & UI/UX Developer — Darb 26 Hackathon",
+        ? "مطور واجهات أمامية · هاكاثون درب 26"
+        : "Frontend & UI/UX Developer · Darb 26 Hackathon",
       issuer: isAr ? "اتحاد الطلبة اليمنيين (YSU)" : "YSU Malaysia",
       date: isAr ? "مايو 2026" : "May 2026",
       description: isAr
         ? "المشاركة في هاكاثون درب 26 كمطور واجهات أمامية وتجربة مستخدم بالتعاون مع Creativity House."
         : "Participated as Frontend & UI/UX Developer in Darb 26 Hackathon organized by YSU Malaysia & Creativity House.",
-      leftImages: [
-        "/images/certs/darb-2026.jpg",
-        "/images/certs/darb-award-photo.jpg",
-      ],
+      leftImages: ["/images/certs/darb-2026.jpg"],
+      rightImages: ["/images/certs/darb-award-photo.jpg"],
       credentialUrl:
         "https://www.linkedin.com/feed/update/urn:li:activity:7457712926896984064/",
     },
@@ -177,10 +176,8 @@ export function AchievementsSection() {
       description: isAr
         ? "إتمام ورشة تدريبية مكثفة لمدة 8 ساعات في بناء الهوية البصرية ومهارات العرض والتواصل."
         : "Completed an 8-hour intensive workshop in strategic branding, communication, and presentation skills.",
-      leftImages: [
-        "/images/certs/branding-2026.jpg",
-        "/images/certs/branding-award-photo.jpg",
-      ],
+      leftImages: ["/images/certs/branding-2026.jpg"],
+      rightImages: ["/images/certs/branding-award-photo.jpg"],
       credentialUrl:
         "https://www.linkedin.com/feed/update/urn:li:activity:7463270459401216001/",
     },
@@ -220,13 +217,25 @@ export function AchievementsSection() {
     <section id="achievements" className="space-y-8">
       <div id="certificates" className="scroll-mt-24" />
 
-      <div className="space-y-4">
-        <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+      <div ref={ref} className="space-y-3">
+        <TextEffect
+          key={`ach-title-${lang}`}
+          as="h2"
+          per="word"
+          preset="blur"
+          trigger={isInView}
+          className="text-center font-display text-3xl font-bold text-foreground sm:text-4xl"
+        >
           {isAr ? "الإنجازات والشهادات" : "Achievements & Certifications"}
-        </h2>
-        <div
-          className="h-px bg-border"
-          style={{ width: "100vw", marginInline: "calc(50% - 50vw)" }}
+        </TextEffect>
+
+        <motion.div
+          dir="ltr"
+          initial={{ scaleX: 0 }}
+          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="relative h-px w-screen origin-center bg-border"
+          style={{ marginInline: "calc(50% - 50vw)" }}
         />
       </div>
 
@@ -235,11 +244,6 @@ export function AchievementsSection() {
         coverTitle={
           isAr ? "الإنجازات والشهادات" : "Achievements & Certifications"
         }
-        coverTagline={isAr ? "بندر خالد باوزير" : "BANDAR KHALED BAWAZIR"}
-        coverCredit={
-          isAr ? "سجل الجوائز والدورات" : "HONORS · HACKATHONS · COURSES"
-        }
-        coverBadge={isAr ? `${items.length} صفحة` : `${items.length} Milestones`}
         isRtl={isAr}
         labels={{
           dragOpen: isAr

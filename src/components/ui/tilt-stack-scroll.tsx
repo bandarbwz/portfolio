@@ -122,7 +122,7 @@ const CSS = `
   background: var(--background);
   color: var(--foreground);
   box-sizing: border-box;
-  padding: clamp(72px, 10vh, 96px) 0 clamp(28px, 4vh, 48px);
+  padding: clamp(32px, 5vh, 56px) 0 clamp(24px, 4vh, 40px);
 }
 .tss-head {
   position: relative;
@@ -135,6 +135,7 @@ const CSS = `
   font-size: clamp(28px, 4.4vw, 44px);
   font-weight: 700;
   line-height: 1.05;
+  text-align: center;
   width: 100%;
   max-width: 1024px;
   margin: 0 auto;

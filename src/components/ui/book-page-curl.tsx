@@ -17,7 +17,7 @@ import {
   type MotionValue,
   type ValueAnimationTransition,
 } from "motion/react";
-import { ChevronLeft, ChevronRight, ExternalLink, RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 
 export interface BookSpreadItem {
   id: string;
@@ -37,9 +37,6 @@ export interface BookSpreadItem {
 export interface BookPageCurlProps {
   items: BookSpreadItem[];
   coverTitle: string;
-  coverTagline: string;
-  coverCredit: string;
-  coverBadge: string;
   isRtl?: boolean;
   labels?: {
     dragOpen: string;
@@ -59,7 +56,7 @@ const HIDDEN = "polygon(0px 0px, 0px 0px, 0px 0px)";
 const OPEN_THRESHOLD = 0.35;
 const HINT: [number, number] = [W - 68, H - 48];
 
-const turnEase = { duration: 1.15, ease: [0.22, 1, 0.36, 1] } as const;
+const turnEase = { duration: 1.1, ease: [0.22, 1, 0.36, 1] } as const;
 const hintSpring = { type: "spring", stiffness: 200, damping: 24 } as const;
 const shiftSpring = { type: "spring", stiffness: 95, damping: 22 } as const;
 const tween = { duration: 0.2, ease: "easeOut" } as const;
@@ -161,7 +158,7 @@ function computeFold(rawX: number, rawY: number): Fold {
   const f = -2 * nx * ny * W + 2 * k * ny;
 
   const angle = (Math.atan2(nx, -ny) * 180) / Math.PI;
-  const depth = Math.min(1, distance / 90);
+  const depth = Math.min(1, distance / 100);
   const underLength = W * Math.abs(nx) + H * Math.abs(ny);
   const underStop = k - ((W / 2) * nx + (H / 2) * ny) + underLength / 2;
   const flapLength = 2 * W * Math.abs(nx) + H * Math.abs(ny);
@@ -173,15 +170,15 @@ function computeFold(rawX: number, rawY: number): Fold {
     flapTransform: `matrix(${a}, ${b}, ${c}, ${d}, ${e}, ${f})`,
     underShade: `linear-gradient(${angle}deg, rgba(0,0,0,0) ${Math.max(
       0,
-      underStop - 18
-    )}px, rgba(0,0,0,${0.18 * depth}) ${underStop + 4}px, rgba(0,0,0,0) ${
-      underStop + 56
+      underStop - 20
+    )}px, rgba(0,0,0,${0.14 * depth}) ${underStop + 4}px, rgba(0,0,0,0) ${
+      underStop + 52
     }px)`,
     flapShade: `linear-gradient(${angle + 180}deg, rgba(0,0,0,0) ${Math.max(
       0,
       flapStop - 24
-    )}px, rgba(0,0,0,${0.16 * depth}) ${flapStop + 6}px, rgba(0,0,0,0) ${
-      flapStop + 72
+    )}px, rgba(0,0,0,${0.12 * depth}) ${flapStop + 6}px, rgba(0,0,0,0) ${
+      flapStop + 68
     }px)`,
   };
 }
@@ -201,26 +198,20 @@ interface DragState {
 
 function LeftImagePage({
   item,
-  pageNumber,
   noImageTitle,
 }: {
   item: BookSpreadItem;
-  pageNumber: number;
   noImageTitle: string;
 }) {
   const images = item.leftImages?.filter(Boolean) ?? [];
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-l-2xl bg-surface p-5 ring-1 ring-border">
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-black/15 to-transparent" />
-      <div className="flex items-center justify-between text-[11px] font-medium text-muted">
-        <span className="truncate uppercase tracking-wider">{item.category}</span>
-        <span className="tabular-nums">p. {pageNumber}</span>
-      </div>
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-linear-to-l from-black/10 to-transparent" />
 
       {images.length === 0 ? (
-        <div className="mt-3 flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-background/70 px-6 text-center">
-          <span className="rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-medium text-muted">
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
+          <span className="rounded-full border border-border bg-background px-3 py-1 text-[11px] font-medium text-muted">
             {noImageTitle}
           </span>
           <p className="font-display text-base font-semibold text-foreground">
@@ -229,16 +220,17 @@ function LeftImagePage({
           <p className="text-xs text-muted">{item.date}</p>
         </div>
       ) : images.length === 1 ? (
-        <div className="relative mt-3 flex flex-1 min-h-0 items-center justify-center overflow-hidden">
+        <div className="relative flex flex-1 min-h-0 items-center justify-center overflow-hidden">
           <img
             src={images[0]}
             alt={item.title}
+            decoding="async"
             className="max-h-full max-w-full rounded-2xl object-contain"
             draggable={false}
           />
         </div>
       ) : (
-        <div className="mt-3 grid flex-1 min-h-0 grid-rows-2 gap-3">
+        <div className="grid flex-1 min-h-0 grid-rows-2 gap-3">
           {images.slice(0, 2).map((src, idx) => (
             <div
               key={src}
@@ -247,6 +239,7 @@ function LeftImagePage({
               <img
                 src={src}
                 alt={`${item.title} ${idx + 1}`}
+                decoding="async"
                 className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
               />
@@ -260,12 +253,10 @@ function LeftImagePage({
 
 function RightTextPage({
   item,
-  pageNumber,
   isRtl,
   viewCredentialLabel,
 }: {
   item: BookSpreadItem;
-  pageNumber: number;
   isRtl: boolean;
   viewCredentialLabel: string;
 }) {
@@ -276,22 +267,19 @@ function RightTextPage({
       dir={isRtl ? "rtl" : "ltr"}
       className="relative flex h-full w-full flex-col overflow-hidden rounded-r-2xl bg-surface p-6 ring-1 ring-border"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-linear-to-r from-black/15 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-linear-to-r from-black/10 to-transparent" />
 
-      <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-muted">
-        <span className="rounded-full border border-border bg-background px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-foreground">
-          {item.category}
-        </span>
+      <div className="flex items-center justify-end text-[11px] font-medium text-muted">
         <span className="tabular-nums">{item.date}</span>
       </div>
 
-      <h3 className="mt-3.5 font-display text-xl font-bold leading-snug text-foreground">
+      <h3 className="mt-2 font-display text-xl font-bold leading-snug text-foreground">
         {item.title}
       </h3>
 
       <p className="mt-1 text-xs font-medium text-muted">{item.issuer}</p>
 
-      <div className="mt-3 h-px w-10 bg-foreground/40" />
+      <div className="mt-3 h-px w-10 bg-foreground/30" />
 
       {item.description && (
         <p className="mt-3 text-xs leading-relaxed text-foreground/85 sm:text-[13px]">
@@ -320,6 +308,7 @@ function RightTextPage({
               <img
                 src={src}
                 alt={`${item.title} photo ${idx + 1}`}
+                decoding="async"
                 className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
               />
@@ -328,8 +317,8 @@ function RightTextPage({
         </div>
       )}
 
-      <div className="mt-auto flex items-center justify-between pt-3">
-        {item.credentialUrl ? (
+      {item.credentialUrl && (
+        <div className="mt-auto flex items-center pt-3">
           <a
             href={item.credentialUrl}
             target="_blank"
@@ -340,13 +329,8 @@ function RightTextPage({
             <span>{viewCredentialLabel}</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
-        ) : (
-          <span />
-        )}
-        <span className="text-[11px] tabular-nums text-muted">
-          p. {pageNumber}
-        </span>
-      </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -354,9 +338,6 @@ function RightTextPage({
 export function BookPageCurl({
   items,
   coverTitle,
-  coverTagline,
-  coverCredit,
-  coverBadge,
   isRtl = false,
   labels = {
     dragOpen: "Drag the corner or click Open",
@@ -382,9 +363,9 @@ export function BookPageCurl({
 
   const [isOpen, setIsOpen] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
-  const [turningDir, setTurningDir] = useState<"cover" | "next" | "prev">(
-    "cover"
-  );
+  const [turningDir, setTurningDir] = useState<
+    "idle" | "cover" | "next" | "prev"
+  >("cover");
 
   const px = useMotionValue(W);
   const py = useMotionValue(H);
@@ -450,16 +431,21 @@ export function BookPageCurl({
     if (isOpen) return;
     setTurningDir("cover");
     setIsOpen(true);
-    animRefs.current.shift?.stop();
-    animRefs.current.shift = animate(shift, 0, reduce ? tween : shiftSpring);
-    moveCorner([-W, H], reduce ? tween : turnEase, reduce ? undefined : H * 0.72);
+    moveCorner(
+      [-W, H],
+      reduce ? tween : turnEase,
+      reduce ? undefined : H * 0.74,
+      () => {
+        setTurningDir("idle");
+      }
+    );
   };
 
   const closeBook = () => {
     if (!isOpen) return;
-    setTurningDir("cover");
     px.set(-W);
     py.set(H);
+    setTurningDir("cover");
     animRefs.current.shift?.stop();
     animRefs.current.shift = animate(
       shift,
@@ -469,7 +455,7 @@ export function BookPageCurl({
     moveCorner(
       [W, H],
       reduce ? tween : turnEase,
-      reduce ? undefined : H * 0.72,
+      reduce ? undefined : H * 0.74,
       () => {
         setIsOpen(false);
         setPageIndex(0);
@@ -483,16 +469,16 @@ export function BookPageCurl({
       return;
     }
     if (pageIndex >= total - 1) return;
-    setTurningDir("next");
     px.set(W);
     py.set(H);
+    setTurningDir("next");
     moveCorner(
       [-W, H],
       reduce ? tween : turnEase,
-      reduce ? undefined : H * 0.74,
+      reduce ? undefined : H * 0.76,
       () => {
         setPageIndex((p) => Math.min(total - 1, p + 1));
-        setTurningDir("cover");
+        setTurningDir("idle");
         px.set(-W);
         py.set(H);
       }
@@ -505,16 +491,16 @@ export function BookPageCurl({
       closeBook();
       return;
     }
-    setTurningDir("prev");
     px.set(-W);
     py.set(H);
+    setTurningDir("prev");
     moveCorner(
       [W, H],
       reduce ? tween : turnEase,
-      reduce ? undefined : H * 0.74,
+      reduce ? undefined : H * 0.76,
       () => {
         setPageIndex((p) => Math.max(0, p - 1));
-        setTurningDir("cover");
+        setTurningDir("idle");
         px.set(-W);
         py.set(H);
       }
@@ -567,9 +553,9 @@ export function BookPageCurl({
 
     if (localX < W) {
       const mode = pageIndex === 0 ? "cover" : "prev";
-      setTurningDir(mode);
       px.set(-W);
       py.set(H);
+      setTurningDir(mode);
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -579,9 +565,9 @@ export function BookPageCurl({
         mode,
       };
     } else if (pageIndex < total - 1) {
-      setTurningDir("next");
       px.set(W);
       py.set(H);
+      setTurningDir("next");
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -624,9 +610,11 @@ export function BookPageCurl({
         : x < -W * OPEN_THRESHOLD;
       if (shouldOpen) {
         setIsOpen(true);
-        animRefs.current.shift = animate(shift, 0, reduce ? tween : shiftSpring);
-        moveCorner([-W, H], reduce ? tween : turnEase);
+        moveCorner([-W, H], reduce ? tween : turnEase, undefined, () => {
+          setTurningDir("idle");
+        });
       } else {
+        animRefs.current.shift?.stop();
         animRefs.current.shift = animate(
           shift,
           -W / 2,
@@ -641,13 +629,13 @@ export function BookPageCurl({
       if (x < W * OPEN_THRESHOLD) {
         moveCorner([-W, H], reduce ? tween : turnEase, undefined, () => {
           setPageIndex((p) => Math.min(total - 1, p + 1));
-          setTurningDir("cover");
+          setTurningDir("idle");
           px.set(-W);
           py.set(H);
         });
       } else {
         moveCorner([W, H], reduce ? tween : turnEase, undefined, () => {
-          setTurningDir("cover");
+          setTurningDir("idle");
           px.set(-W);
           py.set(H);
         });
@@ -656,13 +644,13 @@ export function BookPageCurl({
       if (x > -W * OPEN_THRESHOLD) {
         moveCorner([W, H], reduce ? tween : turnEase, undefined, () => {
           setPageIndex((p) => Math.max(0, p - 1));
-          setTurningDir("cover");
+          setTurningDir("idle");
           px.set(-W);
           py.set(H);
         });
       } else {
         moveCorner([-W, H], reduce ? tween : turnEase, undefined, () => {
-          setTurningDir("cover");
+          setTurningDir("idle");
           px.set(-W);
           py.set(H);
         });
@@ -698,17 +686,8 @@ export function BookPageCurl({
 
   const leftBaseItem =
     turningDir === "prev" && nextItem ? nextItem : currentItem;
-  const leftBaseNum =
-    turningDir === "prev" && nextItem
-      ? (pageIndex - 1) * 2 + 1
-      : pageIndex * 2 + 1;
-
   const rightBaseItem =
     turningDir === "next" && nextItem ? nextItem : currentItem;
-  const rightBaseNum =
-    turningDir === "next" && nextItem
-      ? (pageIndex + 1) * 2 + 2
-      : pageIndex * 2 + 2;
 
   const sheetFrontItem =
     turningDir === "next"
@@ -716,8 +695,6 @@ export function BookPageCurl({
       : turningDir === "prev" && nextItem
       ? nextItem
       : null;
-  const sheetFrontNum =
-    turningDir === "next" ? pageIndex * 2 + 2 : pageIndex * 2;
 
   const sheetBackItem =
     turningDir === "next" && nextItem
@@ -725,13 +702,9 @@ export function BookPageCurl({
       : turningDir === "prev"
       ? currentItem
       : currentItem;
-  const sheetBackNum =
-    turningDir === "next" && nextItem
-      ? (pageIndex + 1) * 2 + 1
-      : pageIndex * 2 + 1;
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4 overflow-x-clip py-4">
+    <div className="flex w-full flex-col items-center justify-center gap-4 overflow-x-clip py-2">
       <div className="flex w-full justify-center overflow-visible">
         <div
           ref={stageRef}
@@ -750,8 +723,8 @@ export function BookPageCurl({
           className="relative shrink-0 origin-top scale-[0.4] cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing sm:scale-[0.68] lg:scale-100"
         >
           <motion.div style={{ x: shift }} className="absolute inset-0">
-            {/* Left base page */}
-            {isOpen && (
+            {/* Left base page — only mounted when open & not mid-cover-curl so cover unfolds seamlessly */}
+            {isOpen && turningDir !== "cover" && (
               <div
                 style={{ width: W, height: H }}
                 className="absolute top-0 left-0"
@@ -759,7 +732,6 @@ export function BookPageCurl({
                 <div className="absolute inset-0 -translate-x-1 translate-y-1 rounded-l-2xl bg-border/60 ring-1 ring-border" />
                 <LeftImagePage
                   item={leftBaseItem}
-                  pageNumber={leftBaseNum}
                   noImageTitle={labels.noImageTitle}
                 />
               </div>
@@ -774,44 +746,33 @@ export function BookPageCurl({
 
               <RightTextPage
                 item={rightBaseItem}
-                pageNumber={rightBaseNum}
                 isRtl={isRtl}
                 viewCredentialLabel={labels.viewCredential}
               />
 
-              <motion.div
-                aria-hidden
-                style={{ backgroundImage: underShade }}
-                className="pointer-events-none absolute inset-0 rounded-r-2xl"
-              />
+              {turningDir !== "idle" && (
+                <motion.div
+                  aria-hidden
+                  style={{ backgroundImage: underShade }}
+                  className="pointer-events-none absolute inset-0 rounded-r-2xl"
+                />
+              )}
 
+              {/* Cover or turning page front */}
               {turningDir === "cover" ? (
                 <motion.div
                   style={{ clipPath: coverClip }}
-                  className="absolute inset-0 overflow-hidden rounded-l-sm rounded-r-2xl bg-[#171615] text-[#ebe6dc] ring-1 ring-white/15 ring-inset"
+                  className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-l-sm rounded-r-2xl bg-surface text-foreground ring-1 ring-border ring-inset"
                 >
-                  <div className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-black/60" />
-                  <div className="absolute inset-y-0 left-0 w-4 bg-linear-to-r from-black/50 via-white/10 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-br from-foreground/5 via-transparent to-black/20" />
+                  <div className="absolute inset-y-0 left-0 w-4 bg-linear-to-r from-black/25 via-white/10 to-transparent" />
 
-                  <div className="absolute inset-x-8 top-8 flex flex-col gap-0.5 text-xs tracking-[0.2em] text-white/55 uppercase">
-                    <span>{coverTagline}</span>
-                  </div>
-
-                  <span className="absolute top-28 left-8 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-white/85">
-                    {coverBadge}
-                  </span>
-
-                  <div className="absolute inset-x-8 bottom-8 flex flex-col gap-3">
-                    <div className="h-0.5 w-12 rounded-full bg-white/70" />
-                    <p className="font-display text-3xl font-bold leading-tight tracking-tight text-white">
-                      {coverTitle}
-                    </p>
-                    <p className="text-xs tracking-[0.22em] text-white/55 uppercase">
-                      {coverCredit}
-                    </p>
-                  </div>
+                  <p className="relative px-6 text-center font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl whitespace-nowrap">
+                    {coverTitle}
+                  </p>
                 </motion.div>
               ) : (
+                turningDir !== "idle" &&
                 sheetFrontItem && (
                   <motion.div
                     style={{ clipPath: coverClip }}
@@ -819,7 +780,6 @@ export function BookPageCurl({
                   >
                     <RightTextPage
                       item={sheetFrontItem}
-                      pageNumber={sheetFrontNum}
                       isRtl={isRtl}
                       viewCredentialLabel={labels.viewCredential}
                     />
@@ -828,35 +788,36 @@ export function BookPageCurl({
               )}
 
               {/* Folded flap */}
-              <motion.div
-                style={{ clipPath: flapClip }}
-                className="pointer-events-none absolute inset-0"
-              >
+              {turningDir !== "idle" && (
                 <motion.div
-                  style={{
-                    transform: flapTransform,
-                    transformOrigin: "0 0",
-                    width: W,
-                    height: H,
-                  }}
-                  className="absolute inset-0 overflow-hidden rounded-l-2xl"
+                  style={{ clipPath: flapClip }}
+                  className="pointer-events-none absolute inset-0"
                 >
-                  <LeftImagePage
-                    item={sheetBackItem}
-                    pageNumber={sheetBackNum}
-                    noImageTitle={labels.noImageTitle}
+                  <motion.div
+                    style={{
+                      transform: flapTransform,
+                      transformOrigin: "0 0",
+                      width: W,
+                      height: H,
+                    }}
+                    className="absolute inset-0 overflow-hidden rounded-l-2xl"
+                  >
+                    <LeftImagePage
+                      item={sheetBackItem}
+                      noImageTitle={labels.noImageTitle}
+                    />
+                  </motion.div>
+                  <motion.div
+                    aria-hidden
+                    style={{
+                      backgroundImage: flapShade,
+                      left: 0,
+                      width: W,
+                    }}
+                    className="pointer-events-none absolute inset-y-0 rounded-l-2xl"
                   />
                 </motion.div>
-                <motion.div
-                  aria-hidden
-                  style={{
-                    backgroundImage: flapShade,
-                    left: 0,
-                    width: W,
-                  }}
-                  className="pointer-events-none absolute inset-y-0 rounded-l-2xl"
-                />
-              </motion.div>
+              )}
             </div>
           </motion.div>
         </div>
@@ -871,7 +832,7 @@ export function BookPageCurl({
           <button
             type="button"
             onClick={openBook}
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-foreground/10 px-6 py-2.5 text-xs font-semibold text-foreground backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-foreground/40 hover:bg-foreground/15 active:scale-95"
           >
             <span>{labels.open}</span>
           </button>
@@ -880,17 +841,17 @@ export function BookPageCurl({
             <button
               type="button"
               onClick={turnPrev}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+              aria-label={labels.prev}
+              className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:scale-110 hover:border-foreground active:scale-95"
             >
               {isRtl ? (
-                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               )}
-              <span>{labels.prev}</span>
             </button>
 
-            <span className="min-w-16 text-center text-xs font-medium tabular-nums text-muted">
+            <span className="min-w-14 text-center text-xs font-medium tabular-nums text-muted">
               <strong className="text-foreground">
                 {String(pageIndex + 1).padStart(2, "0")}
               </strong>{" "}
@@ -901,23 +862,23 @@ export function BookPageCurl({
               type="button"
               onClick={turnNext}
               disabled={pageIndex >= total - 1}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-foreground disabled:opacity-40"
+              aria-label={labels.next}
+              className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:scale-110 hover:border-foreground active:scale-95 disabled:opacity-35 disabled:hover:scale-100"
             >
-              <span>{labels.next}</span>
               {isRtl ? (
-                <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               )}
             </button>
 
             <button
               type="button"
               onClick={closeBook}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-foreground hover:text-foreground"
+              aria-label={labels.close}
+              className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-background text-muted transition-all duration-200 hover:scale-110 hover:border-foreground hover:text-foreground active:scale-95"
             >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>{labels.close}</span>
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </>
         )}

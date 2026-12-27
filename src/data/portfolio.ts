@@ -66,7 +66,7 @@ export const aboutContent = {
         en: "City University Malaysia",
       },
       degree: {
-        ar: "بكالوريوس علوم الحاسب (مع مرتبة الشرف) — هندسة برمجيات",
+        ar: "بكالوريوس علوم الحاسب (مع مرتبة الشرف) · هندسة برمجيات",
         en: "Bachelor of Computer Science (Hons) Software Engineering",
       },
       period: { ar: "مايو 2025 – مايو 2028", en: "May 2025 – May 2028" },
@@ -227,8 +227,8 @@ export const projects = [
     liveUrl: "https://fintwin-lab.vercel.app",
     githubUrl: null as string | null,
     highlight: {
-      ar: "المركز الأول — هاكاثون NMKKN 2026",
-      en: "1st Place — NMKKN AI Hackathon 2026",
+      ar: "المركز الأول · هاكاثون NMKKN 2026",
+      en: "1st Place · NMKKN AI Hackathon 2026",
     },
   },
   {
@@ -268,8 +268,8 @@ export const projects = [
 export const achievements = [
   {
     title: {
-      ar: "المركز الأول — هاكاثون NMKKN للذكاء الاصطناعي 2026",
-      en: "1st Place Winner — NMKKN AI Hackathon 2026",
+      ar: "المركز الأول · هاكاثون NMKKN للذكاء الاصطناعي 2026",
+      en: "1st Place Winner · NMKKN AI Hackathon 2026",
     },
     detail: {
       ar: "فريق FinTwin • من بين أكثر من 10,000 مشارك في المملكة العربية السعودية",
@@ -279,8 +279,8 @@ export const achievements = [
   },
   {
     title: {
-      ar: "جائزة أفضل فريق (اليوم الأول) — هاكاثون FIKRA 2026",
-      en: "Best Team Award (Day 1) — FIKRA Hackathon 2026",
+      ar: "جائزة أفضل فريق (اليوم الأول) · هاكاثون FIKRA 2026",
+      en: "Best Team Award (Day 1) · FIKRA Hackathon 2026",
     },
     detail: {
       ar: "تنظيم Creativity House واتحاد الطلبة اليمنيين بماليزيا (YSU)",
@@ -301,8 +301,8 @@ export const achievements = [
   },
   {
     title: {
-      ar: "المركز 16 من أصل 70 فريق — مسابقة Top Coders Malaysia",
-      en: "16th Place out of 70 Teams — Top Coders Malaysia",
+      ar: "المركز 16 من أصل 70 فريق · مسابقة Top Coders Malaysia",
+      en: "16th Place out of 70 Teams · Top Coders Malaysia",
     },
     detail: {
       ar: "تحدي البرمجة بلغة Python • بتنظيم E-Box وجامعة سيتي",
@@ -312,8 +312,8 @@ export const achievements = [
   },
   {
     title: {
-      ar: "مشاركة كمطور واجهات أمامية — هاكاثون درب 26",
-      en: "Frontend & UI/UX Developer — Darb 26 Hackathon",
+      ar: "مشاركة كمطور واجهات أمامية · هاكاثون درب 26",
+      en: "Frontend & UI/UX Developer · Darb 26 Hackathon",
     },
     detail: {
       ar: "تنظيم اتحاد الطلبة اليمنيين بماليزيا (YSU Malaysia)",

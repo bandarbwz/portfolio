@@ -348,7 +348,7 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="relative -mt-6">
+    <section id="skills" className="relative">
       {/* Centered Heading + Top Full-Width (100vw) Divider */}
       <div ref={ref} className="space-y-3">
         <TextEffect

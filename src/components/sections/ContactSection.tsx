@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { SectionHeading } from "@/components/SectionHeading";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { TextEffect } from "@/components/ui/text-effect";
 import { profile } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 
 export function ContactSection() {
   const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   const copyEmail = async () => {
     try {
@@ -21,14 +24,27 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="space-y-8">
-      <SectionHeading
-        title={lang === "ar" ? "تواصل معي" : "Contact"}
-        subtitle={
-          lang === "ar"
-            ? "متاح للتعاون في المشاريع التقنية، فرص التدريب، أو الحديث عن الأفكار الجديدة."
-            : "Open to collaborating on software and AI projects, internships, or new ideas."
-        }
-      />
+      <div ref={ref} className="space-y-3">
+        <TextEffect
+          key={`contact-title-${lang}`}
+          as="h2"
+          per="word"
+          preset="blur"
+          trigger={isInView}
+          className="text-center font-display text-3xl font-bold text-foreground sm:text-4xl"
+        >
+          {lang === "ar" ? "تواصل معي" : "Contact"}
+        </TextEffect>
+
+        <motion.div
+          dir="ltr"
+          initial={{ scaleX: 0 }}
+          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="relative h-px w-screen origin-center bg-border"
+          style={{ marginInline: "calc(50% - 50vw)" }}
+        />
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-3 rounded-2xl border border-border bg-surface p-6">

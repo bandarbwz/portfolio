@@ -14,7 +14,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Bandar Khaled | بندر خالد",
   description:
-    "Software Engineering, Data Science & AI Portfolio — Bandar Khaled",
+    "Software Engineering, Data Science & AI Portfolio · Bandar Khaled",
 };
 
 export default function RootLayout({
