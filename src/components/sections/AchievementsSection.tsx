@@ -205,7 +205,10 @@ export function AchievementsSection() {
         <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
           {isAr ? "الإنجازات والشهادات" : "Achievements & Certifications"}
         </h2>
-        <div className="relative left-1/2 h-px w-screen -translate-x-1/2 bg-border" />
+        <div
+          className="h-px bg-border"
+          style={{ width: "100vw", marginInline: "calc(50% - 50vw)" }}
+        />
       </div>
 
       <BookPageCurl
