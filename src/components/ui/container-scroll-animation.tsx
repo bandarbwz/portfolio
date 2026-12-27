@@ -93,34 +93,43 @@ export const Card = ({
         background:
           "linear-gradient(145deg, #d4d6db 0%, #7c7e84 22%, #b5b7bd 48%, #63656b 76%, #c8cacf 100%)",
       }}
-      className="relative mx-auto -mt-12 h-[30rem] w-full max-w-5xl transform-gpu rounded-[34px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:h-[40rem] md:p-[3px]"
+      className="relative mx-auto -mt-10 h-[38rem] w-full max-w-[330px] transform-gpu rounded-[46px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:-mt-12 md:h-[40rem] md:max-w-5xl md:rounded-[34px] md:p-[3px]"
     >
-      {/* Physical iPad Pro Hardware Buttons */}
+      {/* Physical Hardware Buttons */}
       <span
         aria-hidden="true"
-        className="absolute -top-[3px] left-12 h-[3px] w-10 rounded-t-sm bg-gradient-to-r from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
+        className="absolute -top-[3px] left-12 hidden h-[3px] w-10 rounded-t-sm bg-gradient-to-r from-[#8e9096] via-[#d2d4d9] to-[#8e9096] md:block"
       />
       <span
         aria-hidden="true"
-        className="absolute top-14 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
+        className="absolute top-20 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
       />
       <span
         aria-hidden="true"
-        className="absolute top-24 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
+        className="absolute top-32 -left-[3px] h-7 w-[3px] rounded-l-sm bg-gradient-to-b from-[#8e9096] via-[#d2d4d9] to-[#8e9096]"
       />
 
-      {/* Uniform Glossy Black Glass Bezel (no 1px seam gap on 3D rotation) */}
-      <div className="relative h-full w-full rounded-[31px] bg-[#08080a] p-3 md:p-4">
+      {/* Uniform Glossy Black Glass Bezel */}
+      <div className="relative h-full w-full rounded-[43px] bg-[#08080a] p-2.5 md:rounded-[31px] md:p-4">
+        {/* iPhone Dynamic Island on Mobile */}
         <div
           aria-hidden="true"
-          className="absolute top-1.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 md:top-2"
+          className="absolute top-4 left-1/2 z-40 flex h-5 w-20 -translate-x-1/2 items-center justify-end rounded-full bg-black px-2 ring-1 ring-white/10 md:hidden"
+        >
+          <span className="size-1.5 rounded-full bg-[#1a1f2e]" />
+        </div>
+
+        {/* iPad Camera on Desktop */}
+        <div
+          aria-hidden="true"
+          className="absolute top-2 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 md:flex"
         >
           <span className="size-1.5 rounded-full bg-[#1a1f2e] ring-1 ring-[#2b3145]" />
           <span className="size-1 rounded-full bg-[#151518]" />
         </div>
 
-        {/* Display Screen with 1px inner #08080a seal to prevent subpixel seam bleed */}
-        <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-[#08080a] ring-1 ring-[#08080a]">
+        {/* Display Screen */}
+        <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-[#08080a] ring-1 ring-[#08080a] md:rounded-[20px]">
           {children}
         </div>
       </div>

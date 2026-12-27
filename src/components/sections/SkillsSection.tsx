@@ -7,11 +7,13 @@ import {
   Database,
   FileSpreadsheet,
   Layers,
+  LayoutGrid,
   Sparkles,
   Webhook,
   X,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { openCvModal } from "@/components/ui/cv-modal";
 import { TextEffect } from "@/components/ui/text-effect";
 import { useLanguage } from "@/lib/i18n";
 
@@ -329,6 +331,7 @@ export function SkillsSection() {
     skill: SkillItem;
     anchorX: number;
   } | null>(null);
+  const [showAllModal, setShowAllModal] = useState(false);
 
   const marqueeItems = [...SKILLS_DATA, ...SKILLS_DATA];
 
@@ -431,15 +434,14 @@ export function SkillsSection() {
               </p>
 
               <div className="mt-2.5 flex justify-end">
-                <a
-                  href="/Bandar_Bawazir_CV.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-foreground/50"
+                <button
+                  type="button"
+                  onClick={() => openCvModal()}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-foreground/50"
                 >
                   {lang === "ar" ? "عرض السيرة الذاتية" : "View CV"}
                   <ArrowUpRight className="size-3" />
-                </a>
+                </button>
               </div>
             </motion.div>
           )}
@@ -487,6 +489,18 @@ export function SkillsSection() {
         </div>
       </div>
 
+      {/* Tiny Transparent Glass Button to Open All Skills on Same Page */}
+      <div className="mt-1 mb-4 flex justify-center">
+        <button
+          type="button"
+          onClick={() => setShowAllModal(true)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-foreground/15 bg-foreground/5 px-3 py-1 text-[11px] font-medium text-muted backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-foreground/30 hover:bg-foreground/10 hover:text-foreground active:scale-95"
+        >
+          <LayoutGrid className="size-3" aria-hidden="true" />
+          <span>{lang === "ar" ? "عرض كل المهارات" : "All Skills"}</span>
+        </button>
+      </div>
+
       {/* Matching Bottom Full-Width (100vw) Divider */}
       <motion.div
         dir="ltr"
@@ -496,6 +510,89 @@ export function SkillsSection() {
         className="relative h-px w-screen origin-center bg-border"
         style={{ marginInline: "calc(50% - 50vw)" }}
       />
+
+      {/* Very Transparent Glassmorphic All-Skills Overlay */}
+      <AnimatePresence>
+        {showAllModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setShowAllModal(false)}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/35 p-4 backdrop-blur-sm sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[82vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-foreground/20 bg-background/55 p-6 text-foreground backdrop-blur-2xl backdrop-saturate-150 sm:p-8"
+            >
+              <div className="flex items-center justify-between border-b border-foreground/10 pb-4">
+                <h3 className="font-display text-xl font-bold sm:text-2xl">
+                  {lang === "ar" ? "جميع المهارات" : "All Skills"}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowAllModal(false)}
+                  aria-label={lang === "ar" ? "إغلاق" : "Close"}
+                  className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-foreground/20 bg-foreground/10 text-foreground transition-all hover:scale-110 hover:bg-foreground/20"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="mt-6 space-y-6">
+                <div>
+                  <p className="mb-3 text-xs font-semibold tracking-wider text-muted uppercase">
+                    {lang === "ar" ? "المهارات التقنية" : "Technical Skills"}
+                  </p>
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                    {SKILLS_DATA.filter((s) => s.category === "technical").map(
+                      (skill) => (
+                        <div
+                          key={skill.id}
+                          className="flex items-center gap-2.5 rounded-2xl border border-foreground/12 bg-foreground/[0.04] p-3 backdrop-blur-md"
+                        >
+                          <TechLogo id={skill.id} />
+                          <span className="text-xs font-medium sm:text-sm">
+                            {skill.name[lang]}
+                          </span>
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-3 text-xs font-semibold tracking-wider text-muted uppercase">
+                    {lang === "ar" ? "المهارات الشخصية" : "Soft Skills"}
+                  </p>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {SKILLS_DATA.filter((s) => s.category === "soft").map(
+                      (skill) => (
+                        <div
+                          key={skill.id}
+                          className="rounded-2xl border border-foreground/12 bg-foreground/[0.04] p-3.5 backdrop-blur-md"
+                        >
+                          <p className="text-sm font-semibold">
+                            {skill.name[lang]}
+                          </p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted">
+                            {skill.info[lang]}
+                          </p>
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

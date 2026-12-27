@@ -11,8 +11,9 @@ export function AboutSection() {
   const { lang } = useLanguage();
 
   const contactLinks = [
-    { label: "Gmail", href: `mailto:${profile.email}` },
+    { label: "Email", href: `mailto:${profile.email}` },
     { label: "LinkedIn", href: profile.linkedin },
+    { label: "GitHub", href: profile.github },
   ];
 
   const bandarBadge: LanyardMember = {
@@ -51,6 +52,8 @@ export function AboutSection() {
     variant: "education",
     name: lang === "ar" ? "التعليم" : "Education",
     role: lang === "ar" ? "التعليم الأكاديمي" : "Education",
+    links: contactLinks,
+    cvUrl: "/Bandar_Bawazir_CV.pdf",
     tone: 3,
     drop: 4,
     education: aboutContent.education.map((edu) => ({
@@ -64,10 +67,7 @@ export function AboutSection() {
   };
 
   return (
-    <section
-      id="about"
-      className="-mt-16 flex flex-col justify-center md:-mt-28"
-    >
+    <section id="about" className="flex flex-col justify-center">
       {/* Full-bleed metallic rail spanning edge-to-edge with 3 hanging cards */}
       <div
         dir="ltr"

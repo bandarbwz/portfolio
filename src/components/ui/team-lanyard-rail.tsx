@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { openCvModal } from "@/components/ui/cv-modal";
 
 export interface LanyardLink {
   label: string;
@@ -582,15 +583,16 @@ const BadgeFaces = React.memo(function BadgeFaces({
             <span />
           )}
           {item.cvUrl && (
-            <a
-              href={item.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               tabIndex={isFlipped ? 0 : -1}
-              aria-label="Open CV PDF"
+              aria-label="Open CV"
               onPointerDown={(event) => event.stopPropagation()}
-              onClick={(event) => event.stopPropagation()}
-              className="flex flex-col items-center gap-[0.18em] rounded-[0.4em] p-[0.2em] transition-colors hover:bg-foreground/10"
+              onClick={(event) => {
+                event.stopPropagation();
+                openCvModal();
+              }}
+              className="flex cursor-pointer flex-col items-center gap-[0.18em] rounded-[0.4em] p-[0.2em] transition-colors hover:bg-foreground/10"
             >
               <span className="text-[0.56em] font-bold tracking-[0.16em] text-card-foreground uppercase">
                 CV
@@ -602,7 +604,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
               >
                 <path d={qr} fill="currentColor" />
               </svg>
-            </a>
+            </button>
           )}
         </span>
       )}
@@ -2020,19 +2022,6 @@ export function TeamLanyardRail({
             </div>
           );
         })}
-
-        {size.carousel && (
-          <>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-50 w-12 bg-gradient-to-r from-surface/80 from-25% to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-50 w-12 bg-gradient-to-l from-surface/80 from-25% to-transparent"
-            />
-          </>
-        )}
       </div>
 
       {size.carousel && count > 1 && (

@@ -13,7 +13,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="flex w-full items-center justify-center py-6"
+      className="flex w-full items-center justify-center"
     >
       <ContactCard
         name={isAr ? "بندر خالد" : "Bandar Khaled"}

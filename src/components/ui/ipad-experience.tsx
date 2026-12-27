@@ -36,10 +36,22 @@ export function IpadExperience() {
   const [hasUnlocked, setHasUnlocked] = useState(false);
   const [autoFillCount, setAutoFillCount] = useState(0);
   const [now, setNow] = useState<Date | null>(null);
+  const [visitorCity, setVisitorCity] = useState("Cyberjaya");
 
   useEffect(() => {
     const update = () => setNow(new Date());
     queueMicrotask(update);
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && tz.includes("/")) {
+        const rawCity = tz.split("/").pop()?.replace(/_/g, " ") ?? "";
+        if (rawCity) {
+          queueMicrotask(() => setVisitorCity(rawCity));
+        }
+      }
+    } catch {
+      // Keep default fallback
+    }
     const interval = window.setInterval(update, 1000);
     return () => window.clearInterval(interval);
   }, []);
@@ -372,7 +384,7 @@ export function IpadExperience() {
             className="relative z-10 flex h-[calc(100%-2.25rem)] flex-col justify-between px-5 pt-4 pb-3 sm:px-7"
           >
             {/* Interactive Draggable Apple iPadOS Widgets */}
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-12">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-12 sm:gap-3.5">
               {/* Left Draggable Profile / Calendar Mini Card */}
               <motion.div
                 drag
@@ -381,7 +393,7 @@ export function IpadExperience() {
                 dragElastic={0.05}
                 whileHover={{ scale: 1.02 }}
                 whileDrag={{ scale: 1.05, zIndex: 40 }}
-                className="flex cursor-grab items-stretch gap-3 active:cursor-grabbing sm:col-span-5"
+                className="col-span-2 flex cursor-grab items-stretch gap-3 active:cursor-grabbing sm:col-span-5"
               >
                 <div
                   className={`flex flex-1 flex-col justify-between rounded-[22px] border p-4 backdrop-blur-2xl backdrop-saturate-150 ${
@@ -421,7 +433,7 @@ export function IpadExperience() {
                 </div>
               </motion.div>
 
-              {/* Center Draggable Cyberjaya Weather Widget */}
+              {/* Center Draggable Visitor Location Weather Widget */}
               <motion.div
                 dir="ltr"
                 drag
@@ -430,25 +442,27 @@ export function IpadExperience() {
                 dragElastic={0.05}
                 whileHover={{ scale: 1.02 }}
                 whileDrag={{ scale: 1.05, zIndex: 40 }}
-                className={`hidden cursor-grab flex-col justify-between rounded-[22px] border p-3.5 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing sm:col-span-4 sm:flex ${
+                className={`col-span-1 flex cursor-grab flex-col justify-between rounded-[20px] border p-3 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing sm:col-span-4 sm:rounded-[22px] sm:p-3.5 ${
                   isLight
                     ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
                     : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
                 }`}
               >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-[11px] font-semibold">Cyberjaya</p>
-                    <p className="text-2xl leading-none font-light tracking-tight">
+                <div className="flex items-start justify-between gap-1">
+                  <div className="min-w-0">
+                    <p className="truncate text-[10px] font-semibold sm:text-[11px]">
+                      {visitorCity}
+                    </p>
+                    <p className="text-xl leading-none font-light tracking-tight sm:text-2xl">
                       27°
                     </p>
                   </div>
-                  <div className="text-right text-[10px] opacity-75">
-                    <CloudDrizzle className="ml-auto size-4" strokeWidth={1.75} />
-                    <p className="mt-0.5">Drizzle</p>
+                  <div className="shrink-0 text-right text-[9px] opacity-75 sm:text-[10px]">
+                    <CloudDrizzle className="ml-auto size-3.5 sm:size-4" strokeWidth={1.75} />
+                    <p className="mt-0.5">Clear</p>
                   </div>
                 </div>
-                <div className="mt-2 flex justify-between border-t border-current/10 pt-2 text-[10px] opacity-75">
+                <div className="mt-2 hidden justify-between border-t border-current/10 pt-2 text-[10px] opacity-75 sm:flex">
                   <span>8PM 26°</span>
                   <span>9PM 26°</span>
                   <span>10PM 25°</span>
@@ -465,17 +479,17 @@ export function IpadExperience() {
                 dragElastic={0.05}
                 whileHover={{ scale: 1.02 }}
                 whileDrag={{ scale: 1.05, zIndex: 40 }}
-                className={`hidden cursor-grab flex-col items-center justify-center rounded-[22px] border p-3 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing md:col-span-3 md:flex ${
+                className={`col-span-1 flex cursor-grab flex-col items-center justify-center rounded-[20px] border p-2.5 backdrop-blur-2xl backdrop-saturate-150 active:cursor-grabbing sm:col-span-3 sm:rounded-[22px] sm:p-3 ${
                   isLight
                     ? "border-black/15 bg-white/55 text-[#171615] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)]"
                     : "border-white/20 bg-white/[0.09] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"
                 }`}
               >
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5">
                   {[hours, minutes, seconds].map((unit, i) => (
                     <span
                       key={i}
-                      className={`flex h-11 w-9 items-center justify-center rounded-lg border text-xl font-semibold tracking-tight ${
+                      className={`flex h-8 w-7 items-center justify-center rounded-md border text-sm font-semibold tracking-tight sm:h-11 sm:w-9 sm:rounded-lg sm:text-xl ${
                         isLight
                           ? "border-black/10 bg-black/[0.06]"
                           : "border-white/15 bg-black/35"
@@ -485,7 +499,7 @@ export function IpadExperience() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-2 text-[10px] font-medium opacity-80">
+                <p className="mt-1.5 text-[9px] font-medium opacity-80 sm:mt-2 sm:text-[10px]">
                   {dateShort}
                 </p>
               </motion.div>
@@ -501,7 +515,7 @@ export function IpadExperience() {
                 animate={{ rotateX: 8, y: 0 }}
                 whileHover={{ rotateX: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={`flex items-center gap-2.5 rounded-[26px] border px-3.5 py-2 backdrop-blur-2xl backdrop-saturate-150 sm:gap-3.5 sm:px-5 sm:py-2.5 ${
+                className={`flex items-center gap-1.5 rounded-[22px] border px-2.5 py-1.5 backdrop-blur-2xl backdrop-saturate-150 sm:gap-3.5 sm:rounded-[26px] sm:px-5 sm:py-2.5 ${
                   isLight
                     ? "border-black/15 bg-white/55 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.85),0_18px_36px_rgba(0,0,0,0.14)]"
                     : "border-white/25 bg-white/[0.11] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.35),0_20px_40px_rgba(0,0,0,0.4)]"
@@ -523,7 +537,7 @@ export function IpadExperience() {
                     className="group flex flex-col items-center gap-1"
                   >
                     <span
-                      className={`flex size-11 items-center justify-center rounded-[14px] border backdrop-blur-xl sm:size-12 ${
+                      className={`flex size-9 items-center justify-center rounded-[12px] border backdrop-blur-xl sm:size-12 sm:rounded-[14px] ${
                         isLight
                           ? "border-black/15 bg-white/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_14px_rgba(0,0,0,0.1)]"
                           : "border-white/25 bg-white/[0.1] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_6px_14px_rgba(0,0,0,0.35)]"

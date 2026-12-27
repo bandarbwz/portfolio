@@ -705,7 +705,106 @@ export function BookPageCurl({
 
   return (
     <div className="flex w-full flex-col items-center justify-center gap-4 overflow-x-clip py-2">
-      <div className="flex w-full justify-center overflow-visible">
+      {/* Mobile-first Book View (< 768px): bigger, legible, zero clipped edges */}
+      <div className="flex w-full flex-col items-center gap-4 md:hidden">
+        {!isOpen ? (
+          <button
+            type="button"
+            onClick={openBook}
+            className="relative flex h-[360px] w-[280px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-surface text-foreground ring-1 ring-border transition-transform active:scale-98"
+          >
+            <div className="absolute inset-0 bg-linear-to-br from-foreground/5 via-transparent to-black/20" />
+            <div className="absolute inset-y-0 left-0 w-3.5 bg-linear-to-r from-black/25 via-white/10 to-transparent" />
+            <p className="relative px-4 text-center font-display text-lg font-bold tracking-tight text-foreground">
+              {coverTitle}
+            </p>
+          </button>
+        ) : (
+          <div
+            dir={isRtl ? "rtl" : "ltr"}
+            className="flex w-full max-w-[360px] flex-col overflow-hidden rounded-2xl bg-surface text-foreground ring-1 ring-border"
+          >
+            {/* Left Image(s) cleanly stacked on top for mobile */}
+            <div className="border-b border-border p-4">
+              {(currentItem.leftImages?.filter(Boolean) ?? []).length > 0 && (
+                <div
+                  className={`grid gap-2.5 ${
+                    (currentItem.leftImages?.length ?? 0) > 1
+                      ? "grid-cols-2"
+                      : "grid-cols-1"
+                  }`}
+                >
+                  {(currentItem.leftImages ?? []).slice(0, 2).map((src, idx) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${currentItem.title} ${idx + 1}`}
+                      decoding="async"
+                      className="max-h-56 w-full rounded-xl object-contain"
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Right Text + Photo cleanly below */}
+            <div className="flex flex-col p-5">
+              <div className="flex items-center justify-end text-[11px] font-medium text-muted">
+                <span className="tabular-nums">{currentItem.date}</span>
+              </div>
+              <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-foreground">
+                {currentItem.title}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-muted">
+                {currentItem.issuer}
+              </p>
+              <div className="mt-2.5 h-px w-10 bg-foreground/30" />
+              {currentItem.description && (
+                <p className="mt-2.5 text-xs leading-relaxed text-foreground/85">
+                  {currentItem.description}
+                </p>
+              )}
+              {currentItem.credentialId && (
+                <p className="mt-2 text-[11px] text-muted">
+                  ID:{" "}
+                  <span className="font-mono text-foreground">
+                    {currentItem.credentialId}
+                  </span>
+                </p>
+              )}
+              {(currentItem.rightImages?.filter(Boolean) ?? []).length > 0 && (
+                <div className="mt-3 grid grid-cols-1 gap-2">
+                  {(currentItem.rightImages ?? []).slice(0, 2).map((src, idx) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${currentItem.title} photo ${idx + 1}`}
+                      decoding="async"
+                      className="max-h-48 w-full rounded-xl object-contain"
+                    />
+                  ))}
+                </div>
+              )}
+              {currentItem.credentialUrl && (
+                <div className="mt-4">
+                  <a
+                    href={currentItem.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground"
+                  >
+                    <span>{labels.viewCredential}</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop 3D BookPageCurl (>= 768px) */}
+      <div className="hidden w-full justify-center overflow-visible md:flex">
         <div
           ref={stageRef}
           role="button"
@@ -720,7 +819,7 @@ export function BookPageCurl({
           onPointerLeave={(event) => handleHover(event, false)}
           onKeyDown={handleKeyDown}
           style={{ width: W * 2, height: H }}
-          className="relative shrink-0 origin-top scale-[0.4] cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing sm:scale-[0.68] lg:scale-100"
+          className="relative shrink-0 origin-top cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing md:scale-[0.78] lg:scale-100"
         >
           <motion.div style={{ x: shift }} className="absolute inset-0">
             {/* Left base page — only mounted when open & not mid-cover-curl so cover unfolds seamlessly */}
@@ -826,7 +925,7 @@ export function BookPageCurl({
       {/* Controls & pagination */}
       <div
         dir={isRtl ? "rtl" : "ltr"}
-        className="-mt-[325px] flex flex-wrap items-center justify-center gap-3 sm:-mt-[175px] lg:mt-2"
+        className="flex flex-wrap items-center justify-center gap-3 md:-mt-[110px] lg:mt-2"
       >
         {!isOpen ? (
           <button

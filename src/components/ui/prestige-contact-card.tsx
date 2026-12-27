@@ -10,6 +10,7 @@ import {
   useTransform,
 } from "motion/react";
 import { RotateCw } from "lucide-react";
+import { openCvModal } from "@/components/ui/cv-modal";
 import { cn } from "@/lib/utils";
 
 export interface ContactCardRow {
@@ -485,13 +486,14 @@ export function ContactCard(props: ContactCardProps) {
     setFlipped(!flipped);
   };
 
+  const whatsappDigits = phone?.replace(/[^\d]/g, "") ?? "";
   const rows: ContactCardRow[] = [
     email ? { label: labels.email, value: email, href: `mailto:${email}` } : null,
     phone
       ? {
           label: labels.phone,
           value: phone,
-          href: `tel:${phone.replace(/[^\d+]/g, "")}`,
+          href: `https://wa.me/${whatsappDigits}`,
         }
       : null,
     linkedin ?? null,
@@ -683,11 +685,13 @@ export function ContactCard(props: ContactCardProps) {
             </div>
 
             <div className="flex flex-col items-end justify-between">
-              <a
-                href={cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center transition-transform duration-200 hover:scale-105"
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openCvModal();
+                }}
+                className="group flex cursor-pointer flex-col items-center transition-transform duration-200 hover:scale-105"
                 style={{ gap: "1.4cqw" }}
                 aria-label={labels.scanCv}
               >
@@ -708,7 +712,7 @@ export function ContactCard(props: ContactCardProps) {
                 <span style={{ fontSize: "2.4cqw", color: t.muted }}>
                   {labels.scanCv}
                 </span>
-              </a>
+              </button>
 
               <TurnButton
                 ref={backButton}
@@ -766,8 +770,8 @@ function BkLogoMark() {
       aria-label="BK"
       className="inline-block"
       style={{
-        width: "8.2cqw",
-        height: "4.6cqw",
+        width: "12cqw",
+        height: "6.8cqw",
         backgroundColor: "currentColor",
         WebkitMaskImage: "url('/images/bk-logo.png')",
         maskImage: "url('/images/bk-logo.png')",
