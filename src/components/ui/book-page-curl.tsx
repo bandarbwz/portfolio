@@ -18,6 +18,7 @@ import {
   type ValueAnimationTransition,
 } from "motion/react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { playPageTurnSound } from "@/lib/sounds";
 
 export interface BookSpreadItem {
   id: string;
@@ -429,6 +430,7 @@ export function BookPageCurl({
 
   const openBook = () => {
     if (isOpen) return;
+    playPageTurnSound();
     setTurningDir("cover");
     setIsOpen(true);
     moveCorner(
@@ -443,6 +445,7 @@ export function BookPageCurl({
 
   const closeBook = () => {
     if (!isOpen) return;
+    playPageTurnSound();
     px.set(-W);
     py.set(H);
     setTurningDir("cover");
@@ -469,6 +472,7 @@ export function BookPageCurl({
       return;
     }
     if (pageIndex >= total - 1) return;
+    playPageTurnSound();
     px.set(W);
     py.set(H);
     setTurningDir("next");
@@ -491,6 +495,7 @@ export function BookPageCurl({
       closeBook();
       return;
     }
+    playPageTurnSound();
     px.set(-W);
     py.set(H);
     setTurningDir("prev");

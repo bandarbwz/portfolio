@@ -1,5 +1,6 @@
 "use client";
 
+import { ShaderAnimation } from "@/components/ui/shader-animation";
 import { navLinks } from "@/data/portfolio";
 import { useLanguage } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -9,82 +10,64 @@ export function Footer() {
   const { theme } = useTheme();
   const isLight = theme === "light";
 
-  // Diagonal glossy light beams matching site Dark (#ebe6dc) & Light (#171615) palette
-  const beamColor = isLight
-    ? "rgba(23, 22, 21, 0.22)"
-    : "rgba(235, 230, 220, 0.22)";
-  const beamHighlight = isLight
-    ? "rgba(23, 22, 21, 0.42)"
-    : "rgba(235, 230, 220, 0.42)";
-
   return (
-    <footer className="relative mt-auto w-full overflow-hidden bg-background pt-28 pb-12">
-      {/* Diagonal glossy beams above & softly reflecting below the hairline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-52 overflow-hidden"
-      >
+    <footer className="mt-auto w-full px-4 pb-8 pt-6 sm:px-6 sm:pb-10">
+      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-foreground/15 bg-background/45 backdrop-blur-xl backdrop-saturate-150">
+        {/* Subtle transparent ShaderAnimation inside the glassy footer rectangle */}
         <div
-          className="mx-auto flex h-full max-w-4xl items-start justify-center gap-6 sm:gap-10"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 75% 85% at 50% 45%, black 35%, transparent 90%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 75% 85% at 50% 45%, black 35%, transparent 90%)",
-          }}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 ${
+            isLight ? "opacity-25 invert" : "opacity-40"
+          }`}
         >
-          {[0, 1, 2, 3, 4].map((idx) => (
-            <div
-              key={idx}
-              className="h-56 w-12 shrink-0 -rotate-[38deg] transform-gpu backdrop-blur-md sm:w-16"
+          <ShaderAnimation />
+        </div>
+
+        {/* Contrast scrim so BK logo and links stay crisp over the shader */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 ${
+            isLight ? "bg-background/55" : "bg-background/50"
+          }`}
+        />
+
+        {/* BK logo + ordered menu links side-by-side on all screen sizes */}
+        <div className="relative z-10 flex flex-row items-center justify-between gap-4 px-5 py-5 sm:px-8 sm:py-6">
+          <a
+            href="#hero"
+            aria-label="BK"
+            className="inline-flex shrink-0 items-center transition-opacity hover:opacity-80"
+          >
+            <span
+              className="inline-block h-6 w-10 bg-foreground sm:h-7 sm:w-12"
               style={{
-                background: `linear-gradient(105deg, transparent 0%, ${beamColor} 45%, ${beamHighlight} 70%, transparent 100%)`,
-                opacity: 1 - idx * 0.14,
+                WebkitMaskImage: 'url("/images/bk-logo.png")',
+                maskImage: 'url("/images/bk-logo.png")',
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "left center",
+                maskPosition: "left center",
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
               }}
             />
-          ))}
+          </a>
+
+          <nav
+            aria-label={lang === "ar" ? "روابط التذييل" : "Footer navigation"}
+            className="flex flex-wrap items-center justify-end gap-x-3.5 gap-y-1.5 text-[11px] font-medium text-foreground/85 sm:gap-x-6 sm:text-sm"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="whitespace-nowrap transition-colors hover:text-foreground"
+              >
+                {link.label[lang]}
+              </a>
+            ))}
+          </nav>
         </div>
-      </div>
-
-      {/* Full-width hairline divider */}
-      <div className="relative z-10 h-px w-full bg-border" />
-
-      {/* Menu links in order + BK logo (no name, no website) */}
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-6 px-6 pt-8">
-        <a
-          href="#hero"
-          aria-label="BK"
-          className="inline-flex items-center transition-opacity hover:opacity-80"
-        >
-          <span
-            className="inline-block h-6 w-11 bg-foreground"
-            style={{
-              WebkitMaskImage: 'url("/images/bk-logo.png")',
-              maskImage: 'url("/images/bk-logo.png")',
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              WebkitMaskPosition: "left center",
-              maskPosition: "left center",
-              WebkitMaskSize: "contain",
-              maskSize: "contain",
-            }}
-          />
-        </a>
-
-        <nav
-          aria-label={lang === "ar" ? "روابط التذييل" : "Footer navigation"}
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted sm:gap-x-8 sm:text-sm"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="transition-colors hover:text-foreground"
-            >
-              {link.label[lang]}
-            </a>
-          ))}
-        </nav>
       </div>
     </footer>
   );

@@ -165,7 +165,7 @@ export function IpadExperience() {
           alt="iPad Wallpaper"
           fill
           className={`object-cover object-center transition-all duration-700 ${
-            isLight ? "opacity-75 invert" : "opacity-85"
+            isLight ? "opacity-85 invert" : "opacity-90"
           }`}
           priority
           draggable={false}

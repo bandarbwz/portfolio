@@ -28,20 +28,24 @@ export const ContainerScroll = ({
   }, []);
 
   const scaleDimensions = () => {
-    return isMobile ? [0.7, 0.9] : [1.05, 1];
+    return isMobile ? [0.9, 1] : [1.05, 1];
   };
 
   const rotate = useTransform(scrollYProgress, [0, 1], [20, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
-  const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const translate = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isMobile ? [18, -32] : [0, -100]
+  );
 
   return (
     <div
-      className="relative flex h-[60rem] items-center justify-center p-2 md:h-[80rem] md:p-20"
+      className="relative flex h-[54rem] items-center justify-center p-2 md:h-[80rem] md:p-20"
       ref={containerRef}
     >
       <div
-        className="relative w-full py-10 md:py-40"
+        className="relative w-full py-6 md:py-40"
         style={{
           perspective: "1000px",
         }}
@@ -67,7 +71,7 @@ export const Header = ({
       style={{
         translateY: translate,
       }}
-      className="mx-auto max-w-5xl text-center will-change-transform"
+      className="relative z-0 mx-auto max-w-5xl text-center will-change-transform"
     >
       {titleComponent}
     </motion.div>
@@ -93,7 +97,7 @@ export const Card = ({
         background:
           "linear-gradient(145deg, #d4d6db 0%, #7c7e84 22%, #b5b7bd 48%, #63656b 76%, #c8cacf 100%)",
       }}
-      className="relative mx-auto -mt-10 h-[38rem] w-full max-w-[330px] transform-gpu rounded-[46px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:-mt-12 md:h-[40rem] md:max-w-5xl md:rounded-[34px] md:p-[3px]"
+      className="relative z-10 mx-auto -mt-16 h-[38rem] w-full max-w-[330px] transform-gpu rounded-[46px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:-mt-12 md:h-[40rem] md:max-w-5xl md:rounded-[34px] md:p-[3px]"
     >
       {/* Physical Hardware Buttons */}
       <span

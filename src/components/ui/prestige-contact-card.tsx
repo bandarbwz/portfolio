@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import { RotateCw } from "lucide-react";
 import { openCvModal } from "@/components/ui/cv-modal";
+import { playVintagePhoneRing } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 
 export interface ContactCardRow {
@@ -477,12 +478,14 @@ export function ContactCard(props: ContactCardProps) {
   ) => {
     if ("detail" in event && event.detail === 0) turnedByKey.current = true;
     if ("key" in event) turnedByKey.current = true;
+    playVintagePhoneRing();
     setFlipped(next);
   };
 
   const onCardClick = (event: React.MouseEvent) => {
     if ((event.target as HTMLElement).closest("a, button")) return;
     if (window.getSelection()?.toString()) return;
+    playVintagePhoneRing();
     setFlipped(!flipped);
   };
 
