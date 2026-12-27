@@ -161,9 +161,10 @@ export function IpadExperience() {
         className="absolute inset-0 will-change-transform"
       >
         <Image
-          src="/images/ipad-wallpaper.jpg"
+          src="/images/ipad-wallpaper-m4.jpg"
           alt="iPad Wallpaper"
           fill
+          unoptimized
           className={`object-cover object-center transition-all duration-700 ${
             isLight ? "opacity-85 invert" : "opacity-90"
           }`}
