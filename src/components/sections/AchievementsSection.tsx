@@ -23,7 +23,7 @@ export function AchievementsSection() {
         ? "تكريم للتميز الأكاديمي المستمر في برنامج بكالوريوس علوم الحاسب — هندسة البرمجيات للمرة الثانية على التوالي."
         : "Recognized for consistent academic excellence in Bachelor of Computer Science (Hons) Software Engineering.",
       leftImages: ["/images/certs/deans-list-sep-2025.jpg"],
-      rightImages: ["/images/certs/deans-list-sep-2025-photo.jpg"],
+      rightImages: ["/images/certs/deans-list-sep-2025-photo.png"],
       credentialUrl:
         "https://www.linkedin.com/feed/update/urn:li:activity:7442060688623153152/",
     },
@@ -74,10 +74,7 @@ export function AchievementsSection() {
         ? "تحقيق المركز الأول في تحدي ورشة أساسيات إدارة المشاريع بتنظيم Creativity House."
         : "Achieved 1st place in the PMP Fundamentals Workshop challenge organized by Creativity House.",
       leftImages: ["/images/certs/pmp-cert-2026.jpg"],
-      rightImages: [
-        "/images/certs/pmp-award-photo.jpg",
-        "/images/certs/pmp-2026.jpg",
-      ],
+      rightImages: ["/images/certs/pmp-award-photo.jpg"],
       credentialUrl:
         "https://www.linkedin.com/feed/update/urn:li:activity:7542861216629637120/",
     },

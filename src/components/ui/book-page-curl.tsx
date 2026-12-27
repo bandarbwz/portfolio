@@ -59,9 +59,9 @@ const HIDDEN = "polygon(0px 0px, 0px 0px, 0px 0px)";
 const OPEN_THRESHOLD = 0.35;
 const HINT: [number, number] = [W - 68, H - 48];
 
-const turnEase = { duration: 0.62, ease: [0.3, 0.1, 0.2, 1] } as const;
-const hintSpring = { type: "spring", stiffness: 260, damping: 22 } as const;
-const shiftSpring = { type: "spring", stiffness: 150, damping: 24 } as const;
+const turnEase = { duration: 1.15, ease: [0.22, 1, 0.36, 1] } as const;
+const hintSpring = { type: "spring", stiffness: 200, damping: 24 } as const;
+const shiftSpring = { type: "spring", stiffness: 95, damping: 22 } as const;
 const tween = { duration: 0.2, ease: "easeOut" } as const;
 
 type Point = [number, number];
@@ -171,12 +171,18 @@ function computeFold(rawX: number, rawY: number): Fold {
     coverClip: toPolygon(cover),
     flapClip: toPolygon(flap),
     flapTransform: `matrix(${a}, ${b}, ${c}, ${d}, ${e}, ${f})`,
-    underShade: `linear-gradient(${angle}deg, rgba(0,0,0,${
-      0.28 * depth
-    }) ${underStop}px, rgba(0,0,0,0) ${underStop + 44}px)`,
-    flapShade: `linear-gradient(${angle + 180}deg, rgba(0,0,0,${
-      0.32 * depth
-    }) ${flapStop}px, rgba(0,0,0,0) ${flapStop + 88}px)`,
+    underShade: `linear-gradient(${angle}deg, rgba(0,0,0,0) ${Math.max(
+      0,
+      underStop - 18
+    )}px, rgba(0,0,0,${0.18 * depth}) ${underStop + 4}px, rgba(0,0,0,0) ${
+      underStop + 56
+    }px)`,
+    flapShade: `linear-gradient(${angle + 180}deg, rgba(0,0,0,0) ${Math.max(
+      0,
+      flapStop - 24
+    )}px, rgba(0,0,0,${0.16 * depth}) ${flapStop + 6}px, rgba(0,0,0,0) ${
+      flapStop + 72
+    }px)`,
   };
 }
 
@@ -223,25 +229,25 @@ function LeftImagePage({
           <p className="text-xs text-muted">{item.date}</p>
         </div>
       ) : images.length === 1 ? (
-        <div className="relative mt-3 flex flex-1 min-h-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background/70 p-2.5">
+        <div className="relative mt-3 flex flex-1 min-h-0 items-center justify-center overflow-hidden">
           <img
             src={images[0]}
             alt={item.title}
-            className="h-full w-full rounded-lg object-contain"
+            className="max-h-full max-w-full rounded-2xl object-contain"
             draggable={false}
           />
         </div>
       ) : (
-        <div className="mt-3 grid flex-1 min-h-0 grid-rows-2 gap-2.5">
+        <div className="mt-3 grid flex-1 min-h-0 grid-rows-2 gap-3">
           {images.slice(0, 2).map((src, idx) => (
             <div
               key={src}
-              className="relative flex min-h-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background/70 p-1.5"
+              className="relative flex min-h-0 items-center justify-center overflow-hidden"
             >
               <img
                 src={src}
                 alt={`${item.title} ${idx + 1}`}
-                className="h-full w-full rounded-lg object-contain"
+                className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
               />
             </div>
@@ -302,19 +308,19 @@ function RightTextPage({
 
       {photos.length > 0 && (
         <div
-          className={`mt-3 grid min-h-0 flex-1 gap-2 ${
+          className={`mt-3 grid min-h-0 flex-1 gap-2.5 ${
             photos.length > 1 ? "grid-cols-2" : "grid-cols-1"
           }`}
         >
           {photos.slice(0, 2).map((src, idx) => (
             <div
               key={src}
-              className="relative min-h-0 overflow-hidden rounded-xl border border-border bg-background/60"
+              className="relative flex min-h-0 items-center justify-center overflow-hidden"
             >
               <img
                 src={src}
                 alt={`${item.title} photo ${idx + 1}`}
-                className="h-full w-full rounded-lg object-contain"
+                className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
               />
             </div>
@@ -845,10 +851,10 @@ export function BookPageCurl({
                   aria-hidden
                   style={{
                     backgroundImage: flapShade,
-                    left: -W,
-                    width: W * 2,
+                    left: 0,
+                    width: W,
                   }}
-                  className="absolute inset-y-0"
+                  className="pointer-events-none absolute inset-y-0 rounded-l-2xl"
                 />
               </motion.div>
             </div>
