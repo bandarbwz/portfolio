@@ -22,8 +22,26 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("ar");
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get("lang");
+    if (urlLang === "en" || urlLang === "ar") {
+      queueMicrotask(() => setLangState(urlLang));
+      return;
+    }
+
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en") {
+    if (saved === "en" || saved === "ar") {
+      queueMicrotask(() => setLangState(saved));
+      return;
+    }
+
+    // Auto-detect language from Google search referrer or browser locale
+    const ref = document.referrer.toLowerCase();
+    if (ref.includes("hl=en") || ref.includes("lr=lang_en")) {
+      queueMicrotask(() => setLangState("en"));
+    } else if (ref.includes("hl=ar") || ref.includes("lr=lang_ar")) {
+      queueMicrotask(() => setLangState("ar"));
+    } else if (navigator.language?.toLowerCase().startsWith("en")) {
       queueMicrotask(() => setLangState("en"));
     }
   }, []);
