@@ -30,8 +30,8 @@ export function Footer() {
         }`}
       />
 
-      {/* Full-width website footer content */}
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-row items-center justify-between gap-4 px-6 py-8 sm:py-10">
+      {/* Full-width website footer content: BK logo + links centered together */}
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-row flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 py-8 sm:gap-x-8 sm:py-10">
         <a
           href="#hero"
           aria-label="BK"
@@ -44,8 +44,8 @@ export function Footer() {
               maskImage: 'url("/images/bk-logo.png")',
               WebkitMaskRepeat: "no-repeat",
               maskRepeat: "no-repeat",
-              WebkitMaskPosition: "left center",
-              maskPosition: "left center",
+              WebkitMaskPosition: "center",
+              maskPosition: "center",
               WebkitMaskSize: "contain",
               maskSize: "contain",
             }}
@@ -54,7 +54,7 @@ export function Footer() {
 
         <nav
           aria-label={lang === "ar" ? "روابط التذييل" : "Footer navigation"}
-          className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-xs font-medium text-foreground/85 sm:gap-x-7 sm:text-sm"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-foreground/85 sm:gap-x-7 sm:text-sm"
         >
           {navLinks.map((link) => (
             <a
