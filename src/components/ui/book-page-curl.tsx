@@ -193,6 +193,7 @@ interface DragState {
   origin: Point;
   scale: number;
   mode: "cover" | "next" | "prev";
+  started: boolean;
 }
 
 function LeftImagePage({
@@ -542,11 +543,8 @@ export function BookPageCurl({
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     const stage = stageRef.current;
-    if (!stage) return;
+    if (!stage || isAnimatingRef.current) return;
     interacted.current = true;
-    stopAllAnims();
-    isAnimatingRef.current = false;
-    turnTokenRef.current++;
     stage.setPointerCapture(event.pointerId);
 
     const rect = stage.getBoundingClientRect();
@@ -554,9 +552,6 @@ export function BookPageCurl({
     const localX = (event.clientX - rect.left) / scale;
 
     if (!isOpen) {
-      px.set(W);
-      py.set(H);
-      setTurningDir("cover");
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -564,15 +559,13 @@ export function BookPageCurl({
         origin: [W, H],
         scale,
         mode: "cover",
+        started: false,
       };
       return;
     }
 
     if (localX < W) {
       const mode = pageIndex === 0 ? "cover" : "prev";
-      px.set(-W);
-      py.set(H);
-      setTurningDir(mode);
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -580,11 +573,9 @@ export function BookPageCurl({
         origin: [-W, H],
         scale,
         mode,
+        started: false,
       };
     } else if (pageIndex < total - 1) {
-      px.set(W);
-      py.set(H);
-      setTurningDir("next");
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -592,6 +583,7 @@ export function BookPageCurl({
         origin: [W, H],
         scale,
         mode: "next",
+        started: false,
       };
     }
   };
@@ -599,27 +591,35 @@ export function BookPageCurl({
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const state = drag.current;
     if (!state || state.pointerId !== event.pointerId) return;
-    px.set(state.origin[0] + (event.clientX - state.startX) / state.scale);
-    py.set(state.origin[1] + (event.clientY - state.startY) / state.scale);
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+    if (!state.started) {
+      if (Math.hypot(dx, dy) < 8) return;
+      state.started = true;
+      stopAllAnims();
+      turnTokenRef.current++;
+      setFromIndex(pageIndex);
+      px.set(state.origin[0]);
+      py.set(state.origin[1]);
+      setTurningDir(state.mode);
+    }
+    px.set(state.origin[0] + dx / state.scale);
+    py.set(state.origin[1] + dy / state.scale);
   };
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const state = drag.current;
     if (!state || state.pointerId !== event.pointerId) return;
     drag.current = null;
-    const [x] = constrain(px.get(), py.get());
 
-    const moved = Math.hypot(
-      event.clientX - state.startX,
-      event.clientY - state.startY
-    );
-
-    if (moved < 8) {
+    if (!state.started) {
       if (!isOpen) openBook();
       else if (state.mode === "next") turnNext();
       else turnPrev();
       return;
     }
+
+    const [x] = constrain(px.get(), py.get());
 
     if (state.mode === "cover") {
       const shouldOpen = !isOpen
