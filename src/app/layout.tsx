@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { IntroOverlay } from "@/components/IntroOverlay";
 import { Navbar } from "@/components/Navbar";
 import { CvModalHost } from "@/components/ui/cv-modal";
 import { LanguageProvider } from "@/lib/i18n";
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col overflow-x-clip bg-background text-foreground font-sans selection:bg-accent/15 selection:text-accent">
         <ThemeProvider>
           <LanguageProvider>
+            <IntroOverlay />
             <Navbar />
             <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-12 sm:pt-28 sm:pb-16">
               {children}
