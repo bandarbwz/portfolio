@@ -113,13 +113,15 @@ export function ShaderAnimation({
     scene.add(mesh);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: false,
       alpha: variant !== "intro",
+      powerPreference: "low-power",
     });
+    // Cap DPR so high-density mobile screens stay smooth without rendering excess pixels
     renderer.setPixelRatio(
       variant === "intro"
-        ? Math.min(window.devicePixelRatio || 1, 1.75)
-        : Math.min(window.devicePixelRatio || 1, 3)
+        ? Math.min(window.devicePixelRatio || 1, 1.5)
+        : Math.min(window.devicePixelRatio || 1, 2)
     );
     if (variant !== "intro") {
       renderer.setClearColor(0x000000, 0);
@@ -138,7 +140,24 @@ export function ShaderAnimation({
     onWindowResize();
     window.addEventListener("resize", onWindowResize, false);
 
+    // Pause WebGL rendering when off-screen (e.g., footer while viewing top of page)
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nextVisible = entry?.isIntersecting ?? true;
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          animate();
+        } else {
+          isVisible = nextVisible;
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(container);
+
     const animate = () => {
+      if (!isVisible) return;
       const animationId = requestAnimationFrame(animate);
       uniforms.time.value += 0.05;
       renderer.render(scene, camera);
@@ -159,6 +178,8 @@ export function ShaderAnimation({
     animate();
 
     return () => {
+      isVisible = false;
+      observer.disconnect();
       window.removeEventListener("resize", onWindowResize);
 
       if (sceneRef.current) {

@@ -7,16 +7,19 @@ import { ShaderAnimation } from "@/components/ui/shader-animation";
 
 type IntroStage = "hello" | "logo" | "done";
 
+/**
+ * Full-screen intro overlay displaying the animated "hello" greeting followed by
+ * the BK monogram over the WebGL shader backdrop before revealing the portfolio.
+ */
 export function IntroOverlay() {
   const [stage, setStage] = useState<IntroStage>("hello");
 
   useEffect(() => {
-    // ~7.5s total intro:
-    // 0.0s - 3.3s: Fast, smooth AppleHelloEnglishEffect (speed=0.65)
-    // 3.3s - 6.5s: BK logo with site colors & flowing shimmer glow
-    // 6.5s - 7.5s: Blur + fade reveal into the portfolio
-    const logoTimer = window.setTimeout(() => setStage("logo"), 3300);
-    const doneTimer = window.setTimeout(() => setStage("done"), 6500);
+    // 0.0s - 3.2s: Cursive "hello" SVG reveal
+    // 3.2s - 6.2s: BK logo shimmer reveal
+    // 6.2s - 7.0s: Smooth fade-out into the portfolio
+    const logoTimer = window.setTimeout(() => setStage("logo"), 3200);
+    const doneTimer = window.setTimeout(() => setStage("done"), 6200);
 
     return () => {
       window.clearTimeout(logoTimer);
@@ -38,17 +41,16 @@ export function IntroOverlay() {
       {stage !== "done" && (
         <motion.div
           key="portfolio-intro"
-          initial={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-          animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+          initial={{ opacity: 1, scale: 1 }}
+          animate={{ opacity: 1, scale: 1 }}
           exit={{
             opacity: 0,
-            filter: "blur(18px)",
-            scale: 1.03,
-            transition: { duration: 1.0, ease: [0.22, 1, 0.36, 1] },
+            scale: 1.02,
+            transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
           }}
-          className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-black text-[#ebe6dc]"
+          className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-black text-[#ebe6dc] will-change-[opacity,transform]"
         >
-          {/* Exact ShaderAnimation from 21st.dev/@designali-in */}
+          {/* ShaderAnimation backdrop */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -62,11 +64,11 @@ export function IntroOverlay() {
               {stage === "hello" && (
                 <motion.div
                   key="intro-hello"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, filter: "blur(10px)", scale: 0.96 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center justify-center will-change-transform"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center will-change-[opacity,transform]"
                 >
                   <AppleHelloEnglishEffect
                     speed={0.68}
@@ -78,11 +80,11 @@ export function IntroOverlay() {
               {stage === "logo" && (
                 <motion.div
                   key="intro-logo"
-                  initial={{ opacity: 0, filter: "blur(12px)", scale: 0.92 }}
-                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                  exit={{ opacity: 0, filter: "blur(12px)", scale: 1.04 }}
-                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center justify-center"
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.04 }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center will-change-[opacity,transform]"
                 >
                   <span
                     aria-label="BK"

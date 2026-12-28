@@ -473,27 +473,6 @@ function Hole() {
   );
 }
 
-function Finish() {
-  return (
-    <>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 -left-1/2 block w-[200%] opacity-60"
-        style={{
-          background:
-            "linear-gradient(100deg, transparent 40%, color-mix(in oklab, white 22%, transparent) 48%, color-mix(in oklab, white 6%, transparent) 52%, transparent 58%)",
-          transform: "translateX(var(--gx, 0%))",
-        }}
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 block bg-black"
-        style={{ opacity: "var(--shade, 0)" }}
-      />
-    </>
-  );
-}
-
 function Silhouette() {
   return (
     <svg
@@ -1272,7 +1251,7 @@ export function TeamLanyardRail({
       s[key].length = count;
     if (fresh) for (let i = 0; i < count; i++) paint(i);
     kick();
-  }, [size, active, flipped, count, paint, kick]);
+  }, [size, active, flipped, count, geo.Ws, paint, kick]);
 
   React.useEffect(() => {
     if (reduced) kick();
@@ -1636,7 +1615,6 @@ export function TeamLanyardRail({
 
   const g = geo;
   const W = g.W;
-  const base = W / EM;
   const current = active ?? flipped;
   const person = current === null ? null : (items[current] ?? null);
   const showingBack = current !== null && current === flipped;
@@ -1739,7 +1717,6 @@ export function TeamLanyardRail({
           const reelTop = g.reelTops[i] ?? 0;
           const clipTop = g.clipTops[i] ?? 0;
           const cardOffset = (g.cardTops[i] ?? 0) - clipTop;
-          const links = (item.links ?? []).slice(0, 3);
           return (
             <div
               key={item.id}
