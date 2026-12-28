@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/apple-dock-icons";
 import { Auth30 } from "@/components/ui/auth30";
 import { useLanguage } from "@/lib/i18n";
+import { playDeviceLockSound } from "@/lib/sounds";
 import { useTheme } from "@/lib/theme";
 
 type IpadStage = "lock" | "pin" | "unlocked";
@@ -104,6 +105,7 @@ export function IpadExperience() {
   };
 
   const handleRelock = () => {
+    playDeviceLockSound();
     setHasUnlocked(false);
     setAutoFillCount(0);
     setStage("lock");

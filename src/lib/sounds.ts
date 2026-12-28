@@ -44,3 +44,40 @@ export function playVintagePhoneRing(): void {
     // Ignore autoplay or audio errors
   }
 }
+
+let activePinKeyAudio: HTMLAudioElement | null = null;
+let activeLockAudio: HTMLAudioElement | null = null;
+
+/** Plays a single iPhone keyboard click sound once per PIN key press. */
+export function playPinKeySound(): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (!activePinKeyAudio) {
+      activePinKeyAudio = new Audio("/sounds/pin-key.mp3");
+      activePinKeyAudio.volume = 0.65;
+    } else {
+      activePinKeyAudio.pause();
+      activePinKeyAudio.currentTime = 0;
+    }
+    activePinKeyAudio.play().catch(() => {});
+  } catch {
+    // Ignore autoplay or audio errors
+  }
+}
+
+/** Plays the iPhone lock sound when locking the device. */
+export function playDeviceLockSound(): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (!activeLockAudio) {
+      activeLockAudio = new Audio("/sounds/lock-click.mp3");
+      activeLockAudio.volume = 0.7;
+    } else {
+      activeLockAudio.pause();
+      activeLockAudio.currentTime = 0;
+    }
+    activeLockAudio.play().catch(() => {});
+  } catch {
+    // Ignore autoplay or audio errors
+  }
+}

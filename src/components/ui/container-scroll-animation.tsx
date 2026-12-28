@@ -124,7 +124,7 @@ export const Card = ({
       />
 
       {/* Uniform Glossy Black Glass Bezel */}
-      <div className="relative h-full w-full rounded-[43px] bg-[#08080a] p-2.5 md:rounded-[31px] md:p-4">
+      <div className="relative h-full w-full overflow-hidden rounded-[44px] bg-[#08080a] p-2.5 md:rounded-[31px] md:p-4">
         {/* iPhone Dynamic Island on Mobile */}
         <div
           aria-hidden="true"
@@ -143,7 +143,7 @@ export const Card = ({
         </div>
 
         {/* Display Screen */}
-        <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-[#08080a] ring-1 ring-[#08080a] md:rounded-[20px]">
+        <div className="relative h-full w-full transform-gpu overflow-hidden rounded-[34px] bg-[#08080a] md:rounded-[18px]">
           {children}
         </div>
       </div>

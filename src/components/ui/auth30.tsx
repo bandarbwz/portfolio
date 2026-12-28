@@ -1,8 +1,9 @@
 "use client";
 
 import { Delete, Fingerprint } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { playPinKeySound } from "@/lib/sounds";
 
 interface Auth30Props {
   heading?: string;
@@ -29,7 +30,16 @@ export function Auth30({
   className,
 }: Auth30Props) {
   const [pin, setPin] = useState("");
+  const prevAutoFillRef = useRef(0);
   const effectiveLength = Math.max(pin.length, Math.min(autoFillCount, pinLength));
+
+  useEffect(() => {
+    const clamped = Math.min(autoFillCount, pinLength);
+    if (clamped > prevAutoFillRef.current && clamped > pin.length) {
+      playPinKeySound();
+    }
+    prevAutoFillRef.current = clamped;
+  }, [autoFillCount, pinLength, pin.length]);
 
   useEffect(() => {
     if (pin.length === pinLength && onUnlock) {
@@ -40,9 +50,16 @@ export function Auth30({
     }
   }, [pin, pinLength, onUnlock]);
 
-  const append = (digit: string) =>
+  const append = (digit: string) => {
+    if (pin.length >= pinLength) return;
+    playPinKeySound();
     setPin((value) => (value.length < pinLength ? value + digit : value));
-  const backspace = () => setPin((value) => value.slice(0, -1));
+  };
+  const backspace = () => {
+    if (pin.length === 0) return;
+    playPinKeySound();
+    setPin((value) => value.slice(0, -1));
+  };
 
   const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
