@@ -206,7 +206,15 @@ function LeftImagePage({
   const images = item.leftImages?.filter(Boolean) ?? [];
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-l-2xl bg-surface p-5 ring-1 ring-border">
+    <div
+      style={{
+        transform: "translateZ(0)",
+        backfaceVisibility: "hidden",
+        WebkitBackfaceVisibility: "hidden",
+        contain: "layout paint",
+      }}
+      className="relative flex h-full w-full flex-col overflow-hidden rounded-l-2xl bg-surface p-5 ring-1 ring-border"
+    >
       <div className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-linear-to-l from-black/10 to-transparent" />
 
       {images.length === 0 ? (
@@ -267,6 +275,13 @@ function RightTextPage({
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
+      style={{
+        transform: "translateZ(0)",
+        backfaceVisibility: "hidden",
+        WebkitBackfaceVisibility: "hidden",
+        WebkitFontSmoothing: "antialiased",
+        contain: "layout paint",
+      }}
       className="relative flex h-full w-full flex-col overflow-hidden rounded-r-2xl bg-surface p-6 ring-1 ring-border"
     >
       <div className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-linear-to-r from-black/10 to-transparent" />
@@ -818,8 +833,13 @@ export function BookPageCurl({
                 turningDir !== "idle" &&
                 sheetFrontItem && (
                   <motion.div
-                    style={{ clipPath: coverClip }}
-                    className="absolute inset-0 overflow-hidden rounded-r-2xl"
+                    style={{
+                      clipPath: coverClip,
+                      transform: "translateZ(0)",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                    }}
+                    className="absolute inset-0 overflow-hidden rounded-r-2xl will-change-[clip-path]"
                   >
                     <RightTextPage
                       item={sheetFrontItem}
@@ -833,8 +853,13 @@ export function BookPageCurl({
               {/* Folded flap */}
               {turningDir !== "idle" && (
                 <motion.div
-                  style={{ clipPath: flapClip }}
-                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    clipPath: flapClip,
+                    transform: "translateZ(0)",
+                    backfaceVisibility: "hidden",
+                    WebkitBackfaceVisibility: "hidden",
+                  }}
+                  className="pointer-events-none absolute inset-0 will-change-[clip-path]"
                 >
                   <motion.div
                     style={{

@@ -71,7 +71,7 @@ export function CvModalHost() {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-foreground/20 bg-background/65 text-foreground backdrop-blur-2xl backdrop-saturate-150 shadow-2xl sm:h-[84vh] sm:rounded-3xl"
+            className="relative flex h-auto max-h-[92vh] w-fit max-w-[94vw] flex-col overflow-hidden rounded-2xl border border-foreground/20 bg-background/65 text-foreground backdrop-blur-2xl backdrop-saturate-150 shadow-2xl sm:rounded-3xl"
           >
             {/* Top-right icon-only controls: Download, Share, Close */}
             <div
@@ -113,18 +113,12 @@ export function CvModalHost() {
               </button>
             </div>
 
-            <div className="relative flex-1 overflow-y-auto bg-transparent p-2 sm:p-4">
-              {/* Mobile: full-width crisp WebP render so iOS/Android PDF iframe doesn't shrink */}
+            <div className="relative overflow-y-auto bg-transparent p-2 sm:p-3">
+              {/* Crisp CV render sized tightly to the exact A4 page ratio on mobile, iPad, and desktop */}
               <img
                 src="/images/cv-page-1.webp"
                 alt="Bandar Bawazir CV"
-                className="block h-auto w-full rounded-xl border border-foreground/10 bg-white md:hidden"
-              />
-              {/* Desktop: interactive PDF viewer */}
-              <iframe
-                src={`${CV_PATH}#view=FitH`}
-                title="Bandar Bawazir CV"
-                className="hidden h-full w-full rounded-2xl border border-foreground/10 bg-white/90 md:block"
+                className="block h-auto max-h-[calc(92vh-4.5rem)] w-auto max-w-full rounded-xl border border-foreground/10 bg-white object-contain"
               />
             </div>
           </motion.div>
