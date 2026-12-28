@@ -99,8 +99,8 @@ export const toTransform = (q: Pose) =>
 /** Maps raw scroll progress (0..1) into card index with dwell plateaus on first and last cards. */
 function mapScrollToCardProgress(raw: number, n: number): number {
   if (n <= 1) return 0;
-  const startHold = 0.34;
-  const endHold = 0.78;
+  const startHold = 0.24;
+  const endHold = 0.8;
   const normalized = clamp((raw - startHold) / (endHold - startHold), 0, 1);
   return normalized * (n - 1);
 }
@@ -381,7 +381,7 @@ export function TiltStackScroll({
       ref={trackRef}
       dir={dir}
       className={className ? `tss-track ${className}` : "tss-track"}
-      style={{ height: `calc(${n + 1.2} * ${height})` }}
+      style={{ height: `calc(${n + 0.35} * ${height})` }}
     >
       <style>{CSS}</style>
       <div className="tss-stage" style={{ height }}>

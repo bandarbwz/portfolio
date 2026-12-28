@@ -1,19 +1,14 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import {
   BookPageCurl,
   type BookSpreadItem,
 } from "@/components/ui/book-page-curl";
-import { TextEffect } from "@/components/ui/text-effect";
 import { useLanguage } from "@/lib/i18n";
 
 export function AchievementsSection() {
   const { lang } = useLanguage();
   const isAr = lang === "ar";
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   const items: BookSpreadItem[] = [
     {
@@ -217,24 +212,13 @@ export function AchievementsSection() {
     <section id="achievements" className="space-y-8">
       <div id="certificates" className="scroll-mt-24" />
 
-      <div ref={ref} className="space-y-3">
-        <TextEffect
-          key={`ach-title-${lang}`}
-          as="h2"
-          per="word"
-          preset="blur"
-          trigger={isInView}
-          className="text-center font-display text-3xl font-bold text-foreground sm:text-4xl"
-        >
+      <div className="space-y-3">
+        <h2 className="text-center font-display text-3xl font-bold text-foreground sm:text-4xl">
           {isAr ? "الإنجازات والشهادات" : "Achievements & Certifications"}
-        </TextEffect>
+        </h2>
 
-        <motion.div
-          dir="ltr"
-          initial={{ scaleX: 0 }}
-          animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative h-px w-screen origin-center bg-border"
+        <div
+          className="relative h-px w-screen bg-border"
           style={{ marginInline: "calc(50% - 50vw)" }}
         />
       </div>

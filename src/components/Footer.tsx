@@ -12,14 +12,14 @@ export function Footer() {
 
   return (
     <footer className="relative mt-auto w-full overflow-hidden border-t border-foreground/15 bg-background/55 backdrop-blur-xl backdrop-saturate-150">
-      {/* Full-width ShaderAnimation radiating from center across entire footer */}
+      {/* Full-width Intro ShaderAnimation inside the Footer */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${
-          isLight ? "opacity-25 invert" : "opacity-45"
+          isLight ? "opacity-30 invert" : "opacity-65"
         }`}
       >
-        <ShaderAnimation />
+        <ShaderAnimation variant="intro" />
       </div>
 
       {/* Subtle glass scrim so BK logo and links stay crisp */}
