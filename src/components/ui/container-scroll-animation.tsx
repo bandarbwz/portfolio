@@ -13,11 +13,12 @@ export const ContainerScroll = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
+    offset: ["start start", "end start"],
   });
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 22,
-    mass: 0.4,
+    stiffness: 140,
+    damping: 24,
+    mass: 0.35,
   });
   const [isMobile, setIsMobile] = React.useState(false);
 
@@ -33,24 +34,28 @@ export const ContainerScroll = ({
   }, []);
 
   const scaleDimensions = () => {
-    return isMobile ? [0.8, 0.96] : [1.05, 1];
+    return isMobile ? [0.82, 0.96] : [1.05, 1];
   };
 
-  const rotate = useTransform(smoothProgress, [0, 1], isMobile ? [24, 0] : [20, 0]);
-  const scale = useTransform(smoothProgress, [0, 1], scaleDimensions());
+  const rotate = useTransform(
+    smoothProgress,
+    [0, 0.2],
+    isMobile ? [24, 0] : [20, 0]
+  );
+  const scale = useTransform(smoothProgress, [0, 0.2], scaleDimensions());
   const translate = useTransform(
     smoothProgress,
-    [0, 1],
-    isMobile ? [20, -64] : [0, -100]
+    [0, 0.2],
+    isMobile ? [16, -40] : [0, -70]
   );
 
   return (
     <div
-      className="relative flex h-[58rem] items-center justify-center p-2 md:h-[80rem] md:p-20"
+      className="relative flex h-[48rem] items-center justify-center p-2 md:h-[64rem] md:p-16"
       ref={containerRef}
     >
       <div
-        className="relative w-full py-8 md:py-40"
+        className="relative w-full py-8 md:py-28"
         style={{
           perspective: "1000px",
         }}

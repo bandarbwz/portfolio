@@ -55,11 +55,9 @@ const W = 440;
 const H = 560;
 const HIDDEN = "polygon(0px 0px, 0px 0px, 0px 0px)";
 const OPEN_THRESHOLD = 0.35;
-const HINT: [number, number] = [W - 68, H - 48];
 
-const turnEase = { duration: 1.1, ease: [0.22, 1, 0.36, 1] } as const;
-const hintSpring = { type: "spring", stiffness: 200, damping: 24 } as const;
-const shiftSpring = { type: "spring", stiffness: 95, damping: 22 } as const;
+const turnEase = { duration: 0.72, ease: [0.22, 1, 0.36, 1] } as const;
+const shiftSpring = { type: "spring", stiffness: 110, damping: 22 } as const;
 const tween = { duration: 0.2, ease: "easeOut" } as const;
 
 type Point = [number, number];
@@ -225,7 +223,8 @@ function LeftImagePage({
           <img
             src={images[0]}
             alt={item.title}
-            decoding="async"
+            decoding="sync"
+            loading="eager"
             className="max-h-full max-w-full rounded-2xl object-contain"
             draggable={false}
           />
@@ -240,7 +239,8 @@ function LeftImagePage({
               <img
                 src={src}
                 alt={`${item.title} ${idx + 1}`}
-                decoding="async"
+                decoding="sync"
+                loading="eager"
                 className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
               />
@@ -309,7 +309,8 @@ function RightTextPage({
               <img
                 src={src}
                 alt={`${item.title} photo ${idx + 1}`}
-                decoding="async"
+                decoding="sync"
+                loading="eager"
                 className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
               />
@@ -369,7 +370,7 @@ export function BookPageCurl({
   const [fromIndex, setFromIndex] = useState(0);
   const [turningDir, setTurningDir] = useState<
     "idle" | "cover" | "next" | "prev"
-  >("cover");
+  >("idle");
 
   useEffect(() => {
     const el = outerRef.current;
@@ -440,8 +441,10 @@ export function BookPageCurl({
   };
 
   const openBook = () => {
-    if (isOpen) return;
+    if (isOpen || turningDir !== "idle") return;
     playPageTurnSound();
+    px.set(W);
+    py.set(H);
     setTurningDir("cover");
     setIsOpen(true);
     moveCorner(
@@ -450,12 +453,14 @@ export function BookPageCurl({
       reduce ? undefined : H * 0.74,
       () => {
         setTurningDir("idle");
+        px.set(-W);
+        py.set(H);
       }
     );
   };
 
   const closeBook = () => {
-    if (!isOpen) return;
+    if (!isOpen || turningDir !== "idle") return;
     playPageTurnSound();
     px.set(-W);
     py.set(H);
@@ -473,6 +478,9 @@ export function BookPageCurl({
       () => {
         setIsOpen(false);
         setPageIndex(0);
+        setTurningDir("idle");
+        px.set(W);
+        py.set(H);
       }
     );
   };
@@ -482,7 +490,7 @@ export function BookPageCurl({
       openBook();
       return;
     }
-    if (pageIndex >= total - 1) return;
+    if (turningDir !== "idle" || pageIndex >= total - 1) return;
     const prevIdx = pageIndex;
     const nextIdx = Math.min(total - 1, prevIdx + 1);
     playPageTurnSound();
@@ -504,7 +512,7 @@ export function BookPageCurl({
   };
 
   const turnPrev = () => {
-    if (!isOpen) return;
+    if (!isOpen || turningDir !== "idle") return;
     if (pageIndex === 0) {
       closeBook();
       return;
@@ -529,22 +537,6 @@ export function BookPageCurl({
     );
   };
 
-  useEffect(() => {
-    if (reduce) return;
-    const timer = setTimeout(() => {
-      if (interacted.current || isOpen) return;
-      animRefs.current.px = animate(px, [W, HINT[0], HINT[0], W], {
-        duration: 1.6,
-        times: [0, 0.3, 0.6, 1],
-      });
-      animRefs.current.py = animate(py, [H, HINT[1], HINT[1], H], {
-        duration: 1.6,
-        times: [0, 0.3, 0.6, 1],
-      });
-    }, 700);
-    return () => clearTimeout(timer);
-  }, [reduce, px, py, isOpen]);
-
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -558,15 +550,14 @@ export function BookPageCurl({
     const localX = (event.clientX - rect.left) / scale;
 
     if (!isOpen) {
+      px.set(W);
+      py.set(H);
       setTurningDir("cover");
-      const [x, y] = constrain(px.get(), py.get());
-      px.set(x);
-      py.set(y);
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
-        origin: [x, y],
+        origin: [W, H],
         scale,
         mode: "cover",
       };
@@ -634,6 +625,8 @@ export function BookPageCurl({
         setIsOpen(true);
         moveCorner([-W, H], reduce ? tween : turnEase, undefined, () => {
           setTurningDir("idle");
+          px.set(-W);
+          py.set(H);
         });
       } else {
         animRefs.current.shift?.stop();
@@ -645,6 +638,9 @@ export function BookPageCurl({
         moveCorner([W, H], reduce ? tween : turnEase, undefined, () => {
           setIsOpen(false);
           setPageIndex(0);
+          setTurningDir("idle");
+          px.set(W);
+          py.set(H);
         });
       }
     } else if (state.mode === "next") {
@@ -686,14 +682,6 @@ export function BookPageCurl({
     }
   };
 
-  const handleHover = (
-    event: PointerEvent<HTMLDivElement>,
-    entering: boolean
-  ) => {
-    if (event.pointerType !== "mouse" || drag.current || isOpen) return;
-    moveCorner(entering ? HINT : [W, H], reduce ? tween : hintSpring);
-  };
-
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter" || event.key === " ") {
       if (!isOpen) openBook();
@@ -712,7 +700,7 @@ export function BookPageCurl({
 
   if (total === 0) return null;
 
-  const leftBaseItem = currentItem;
+  const leftBaseItem = turningDir === "next" ? fromItem : currentItem;
   const rightBaseItem = turningDir === "prev" ? fromItem : currentItem;
 
   const sheetFrontItem =
@@ -753,8 +741,6 @@ export function BookPageCurl({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          onPointerEnter={(event) => handleHover(event, true)}
-          onPointerLeave={(event) => handleHover(event, false)}
           onKeyDown={handleKeyDown}
           style={{
             width: W * 2,
@@ -786,11 +772,13 @@ export function BookPageCurl({
             >
               <div className="absolute inset-0 translate-x-1 translate-y-1 rounded-r-2xl bg-border/60 ring-1 ring-border" />
 
-              <RightTextPage
-                item={rightBaseItem}
-                isRtl={isRtl}
-                viewCredentialLabel={labels.viewCredential}
-              />
+              {(isOpen || turningDir === "cover") && (
+                <RightTextPage
+                  item={rightBaseItem}
+                  isRtl={isRtl}
+                  viewCredentialLabel={labels.viewCredential}
+                />
+              )}
 
               {turningDir !== "idle" && (
                 <motion.div
@@ -800,8 +788,17 @@ export function BookPageCurl({
                 />
               )}
 
-              {/* Cover or turning page front */}
-              {turningDir === "cover" ? (
+              {/* Closed static cover OR curling cover */}
+              {!isOpen && turningDir === "idle" ? (
+                <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-l-sm rounded-r-2xl bg-surface text-foreground ring-1 ring-border ring-inset">
+                  <div className="absolute inset-0 bg-linear-to-br from-foreground/5 via-transparent to-black/20" />
+                  <div className="absolute inset-y-0 left-0 w-4 bg-linear-to-r from-black/25 via-white/10 to-transparent" />
+
+                  <p className="relative px-6 text-center font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl whitespace-nowrap">
+                    {coverTitle}
+                  </p>
+                </div>
+              ) : turningDir === "cover" ? (
                 <motion.div
                   style={{ clipPath: coverClip }}
                   className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-l-sm rounded-r-2xl bg-surface text-foreground ring-1 ring-border ring-inset"

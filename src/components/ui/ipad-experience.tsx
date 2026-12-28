@@ -58,12 +58,12 @@ export function IpadExperience() {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (hasUnlocked) return;
-    if (latest < 160) {
+    if (latest < 40) {
       setStage("lock");
       setAutoFillCount(0);
-    } else if (latest < 460) {
+    } else if (latest < 190) {
       setStage("pin");
-      const progress = Math.min(4, Math.floor(((latest - 160) / 260) * 4) + 1);
+      const progress = Math.min(4, Math.floor(((latest - 40) / 150) * 4) + 1);
       setAutoFillCount(progress);
     } else {
       setHasUnlocked(true);
