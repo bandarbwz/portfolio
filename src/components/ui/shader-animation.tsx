@@ -118,7 +118,7 @@ export function ShaderAnimation({
     });
     renderer.setPixelRatio(
       variant === "intro"
-        ? window.devicePixelRatio || 1
+        ? Math.min(window.devicePixelRatio || 1, 1.75)
         : Math.min(window.devicePixelRatio || 1, 3)
     );
     if (variant !== "intro") {

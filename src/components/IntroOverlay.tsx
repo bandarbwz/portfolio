@@ -62,15 +62,15 @@ export function IntroOverlay() {
               {stage === "hello" && (
                 <motion.div
                   key="intro-hello"
-                  initial={{ opacity: 0, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0, filter: "blur(10px)", scale: 0.96 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center justify-center"
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center will-change-transform"
                 >
                   <AppleHelloEnglishEffect
-                    speed={0.65}
-                    className="h-12 w-auto text-[#ebe6dc] drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] sm:h-14 md:h-16"
+                    speed={0.68}
+                    className="h-12 w-auto text-[#ebe6dc] sm:h-14 md:h-16"
                   />
                 </motion.div>
               )}

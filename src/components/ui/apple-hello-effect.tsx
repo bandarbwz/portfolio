@@ -49,9 +49,9 @@ function AppleHelloEnglishEffect({
         initial={initialProps}
         animate={animateProps}
         transition={{
-          duration: calc(0.8),
-          ease: "easeInOut",
-          opacity: { duration: 0.4 },
+          duration: calc(0.75),
+          ease: [0.4, 0, 0.2, 1],
+          opacity: { duration: 0.25 },
         }}
       />
 
@@ -62,10 +62,10 @@ function AppleHelloEnglishEffect({
         initial={initialProps}
         animate={animateProps}
         transition={{
-          duration: calc(2.8),
-          ease: "easeInOut",
-          delay: calc(0.7),
-          opacity: { duration: 0.7, delay: calc(0.7) },
+          duration: calc(2.7),
+          ease: [0.22, 0.08, 0.25, 1],
+          delay: calc(0.55),
+          opacity: { duration: 0.45, delay: calc(0.55) },
         }}
         onAnimationComplete={onAnimationComplete}
       />
