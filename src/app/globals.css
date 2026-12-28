@@ -80,6 +80,7 @@ html[lang="en"] .font-sans {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
 }
 
 body {

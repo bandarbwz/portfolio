@@ -732,13 +732,16 @@ export function BookPageCurl({
   return (
     <div
       ref={outerRef}
-      className="flex w-screen flex-col items-center justify-center gap-4 overflow-visible py-2"
-      style={{ marginInline: "calc(50% - 50vw)" }}
+      dir="ltr"
+      className="flex w-full flex-col items-center justify-center gap-4 overflow-x-clip py-2"
     >
       {/* Real 2-page 3D BookPageCurl sized dynamically to fit every viewport cleanly */}
       <div
-        className="flex w-full justify-center overflow-visible"
-        style={{ height: Math.round(H * bookScale) + 12 }}
+        className="relative overflow-visible"
+        style={{
+          width: Math.round(W * 2 * bookScale),
+          height: Math.round(H * bookScale) + 12,
+        }}
       >
         <div
           ref={stageRef}
@@ -757,7 +760,7 @@ export function BookPageCurl({
             width: W * 2,
             height: H,
             transform: `scale(${bookScale})`,
-            transformOrigin: "top center",
+            transformOrigin: "top left",
           }}
           className="relative shrink-0 cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing"
         >
