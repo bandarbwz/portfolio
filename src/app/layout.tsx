@@ -17,10 +17,9 @@ const SITE_URL = "https://bandar-khaled.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title:
-    "Bandar Khaled Bawazir | بندر خالد باوزير — Software Engineering & AI Portfolio",
+  title: "Bandar Khaled Bawazir — Software Engineering & AI Portfolio",
   description:
-    "الموقع الرسمي وبورتفوليو المهندس بندر خالد باوزير (مهندس كمبيوتر وهندسة برمجيات، علوم البيانات والذكاء الاصطناعي). Official portfolio of Bandar Khaled Bawazir — Software Engineering, Data Science & AI Developer, 1st Place NMKKN AI Hackathon 2026.",
+    "Official portfolio of Bandar Khaled Bawazir — Software Engineering student, Data Science & AI developer, and 1st Place Winner at NMKKN AI Hackathon 2026.",
   keywords: [
     "بندر خالد",
     "بندر خالد باوزير",
@@ -60,12 +59,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     url: SITE_URL,
-    siteName: "Bandar Khaled | بندر خالد",
-    title: "Bandar Khaled Bawazir | بندر خالد باوزير",
+    siteName: "Bandar Khaled Bawazir",
+    title: "Bandar Khaled Bawazir — Software Engineering & AI Portfolio",
     description:
-      "بورتفوليو المهندس بندر خالد باوزير — هندسة البرمجيات والذكاء الاصطناعي وعلوم البيانات. Software Engineering, Data Science & AI Portfolio.",
-    locale: "ar_SA",
-    alternateLocale: ["en_US"],
+      "Software Engineering, Data Science & AI Portfolio · 1st Place NMKKN AI Hackathon 2026.",
+    locale: "en_US",
+    alternateLocale: ["ar_SA"],
     images: [
       {
         url: "/images/og-cover.png",
