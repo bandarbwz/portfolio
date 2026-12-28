@@ -37,19 +37,27 @@ export function ShaderAnimation({ className = "" }: { className?: string }) {
 
       void main(void) {
         vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / resolution.xy;
-        uv.x *= 1.15;
-        float t = time*0.05;
-        float lineWidth = 0.0025;
+        uv.x *= resolution.x / max(resolution.y, 1.0) * 0.32;
+        float t = time * 0.04;
 
         vec3 color = vec3(0.0);
-        for(int j = 0; j < 3; j++){
-          for(int i=0; i < 5; i++){
-            color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*2.4 - length(uv) + mod(uv.x+uv.y, 0.25));
+        float r = length(uv);
+        float wave = sin((uv.x + uv.y) * 5.0 - t * 2.5) * 0.08;
+
+        for (int j = 0; j < 3; j++) {
+          for (int i = 1; i <= 5; i++) {
+            float phase = fract(t - 0.015 * float(j) + float(i) * 0.035) * 2.6;
+            float dist = abs(phase - r + wave);
+            float glow = 0.0045 * float(i) / (dist * dist + 0.0045);
+            color[j] += glow * 0.18;
           }
         }
 
-        float alpha = clamp(max(color[0], max(color[1], color[2])), 0.0, 1.0);
-        gl_FragColor = vec4(color[0],color[1],color[2], alpha * 0.5);
+        // Smooth monochrome-warm tint with soft edge fade
+        float lum = dot(color, vec3(0.34, 0.34, 0.32));
+        vec3 warm = mix(color, vec3(lum * 1.02, lum * 0.99, lum * 0.94), 0.72);
+        float alpha = clamp(lum * 0.65, 0.0, 0.75);
+        gl_FragColor = vec4(warm, alpha);
       }
     `;
 
@@ -75,7 +83,7 @@ export function ShaderAnimation({ className = "" }: { className?: string }) {
     scene.add(mesh);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
     renderer.setClearColor(0x000000, 0);
 
     container.appendChild(renderer.domElement);
