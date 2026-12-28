@@ -3,7 +3,13 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-export function ShaderAnimation({ className = "" }: { className?: string }) {
+export function ShaderAnimation({
+  variant = "footer",
+  className = "",
+}: {
+  variant?: "intro" | "footer";
+  className?: string;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<{
     camera: THREE.Camera;
@@ -27,7 +33,31 @@ export function ShaderAnimation({ className = "" }: { className?: string }) {
       }
     `;
 
-    const fragmentShader = `
+    const introFragmentShader = `
+      #define TWO_PI 6.2831853072
+      #define PI 3.14159265359
+
+      precision highp float;
+      uniform vec2 resolution;
+      uniform float time;
+
+      void main(void) {
+        vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+        float t = time*0.05;
+        float lineWidth = 0.002;
+
+        vec3 color = vec3(0.0);
+        for(int j = 0; j < 3; j++){
+          for(int i=0; i < 5; i++){
+            color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*5.0 - length(uv) + mod(uv.x+uv.y, 0.2));
+          }
+        }
+
+        gl_FragColor = vec4(color[0],color[1],color[2],1.0);
+      }
+    `;
+
+    const footerFragmentShader = `
       #define TWO_PI 6.2831853072
       #define PI 3.14159265359
 
@@ -53,7 +83,6 @@ export function ShaderAnimation({ className = "" }: { className?: string }) {
           }
         }
 
-        // Smooth monochrome-warm tint with soft edge fade
         float lum = dot(color, vec3(0.34, 0.34, 0.32));
         vec3 warm = mix(color, vec3(lum * 1.02, lum * 0.99, lum * 0.94), 0.72);
         float alpha = clamp(lum * 0.65, 0.0, 0.75);
@@ -75,16 +104,26 @@ export function ShaderAnimation({ className = "" }: { className?: string }) {
     const material = new THREE.ShaderMaterial({
       uniforms,
       vertexShader,
-      fragmentShader,
-      transparent: true,
+      fragmentShader:
+        variant === "intro" ? introFragmentShader : footerFragmentShader,
+      transparent: variant !== "intro",
     });
 
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
-    renderer.setClearColor(0x000000, 0);
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: variant !== "intro",
+    });
+    renderer.setPixelRatio(
+      variant === "intro"
+        ? window.devicePixelRatio || 1
+        : Math.min(window.devicePixelRatio || 1, 3)
+    );
+    if (variant !== "intro") {
+      renderer.setClearColor(0x000000, 0);
+    }
 
     container.appendChild(renderer.domElement);
 
@@ -137,12 +176,13 @@ export function ShaderAnimation({ className = "" }: { className?: string }) {
         material.dispose();
       }
     };
-  }, []);
+  }, [variant]);
 
   return (
     <div
       ref={containerRef}
       className={`h-full w-full overflow-hidden ${className}`}
+      style={variant === "intro" ? { background: "#000" } : undefined}
     />
   );
 }
