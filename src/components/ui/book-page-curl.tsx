@@ -353,6 +353,7 @@ export function BookPageCurl({
 }: BookPageCurlProps) {
   const reduce = useReducedMotion() ?? false;
   const stageRef = useRef<HTMLDivElement>(null);
+  const outerRef = useRef<HTMLDivElement>(null);
   const drag = useRef<DragState | null>(null);
   const interacted = useRef(false);
   const turnTokenRef = useRef(0);
@@ -362,11 +363,26 @@ export function BookPageCurl({
     shift?: AnimationPlaybackControlsWithThen;
   }>({});
 
+  const [bookScale, setBookScale] = useState(1);
   const [isOpen, setIsOpen] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
+  const [fromIndex, setFromIndex] = useState(0);
   const [turningDir, setTurningDir] = useState<
     "idle" | "cover" | "next" | "prev"
   >("cover");
+
+  useEffect(() => {
+    const el = outerRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      const available = el.clientWidth - 16;
+      setBookScale(Math.min(1, Math.max(0.32, available / (W * 2))));
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const px = useMotionValue(W);
   const py = useMotionValue(H);
@@ -381,12 +397,7 @@ export function BookPageCurl({
 
   const total = items.length;
   const currentItem = items[pageIndex] ?? items[0];
-  const nextItem =
-    turningDir === "next" && pageIndex + 1 < total
-      ? items[pageIndex + 1]
-      : turningDir === "prev" && pageIndex > 0
-      ? items[pageIndex - 1]
-      : null;
+  const fromItem = items[fromIndex] ?? currentItem;
 
   const stopAllAnims = () => {
     animRefs.current.px?.stop();
@@ -472,7 +483,11 @@ export function BookPageCurl({
       return;
     }
     if (pageIndex >= total - 1) return;
+    const prevIdx = pageIndex;
+    const nextIdx = Math.min(total - 1, prevIdx + 1);
     playPageTurnSound();
+    setFromIndex(prevIdx);
+    setPageIndex(nextIdx);
     px.set(W);
     py.set(H);
     setTurningDir("next");
@@ -481,7 +496,6 @@ export function BookPageCurl({
       reduce ? tween : turnEase,
       reduce ? undefined : H * 0.76,
       () => {
-        setPageIndex((p) => Math.min(total - 1, p + 1));
         setTurningDir("idle");
         px.set(-W);
         py.set(H);
@@ -495,7 +509,11 @@ export function BookPageCurl({
       closeBook();
       return;
     }
+    const prevIdx = pageIndex;
+    const targetIdx = Math.max(0, prevIdx - 1);
     playPageTurnSound();
+    setFromIndex(prevIdx);
+    setPageIndex(targetIdx);
     px.set(-W);
     py.set(H);
     setTurningDir("prev");
@@ -504,7 +522,6 @@ export function BookPageCurl({
       reduce ? tween : turnEase,
       reduce ? undefined : H * 0.76,
       () => {
-        setPageIndex((p) => Math.max(0, p - 1));
         setTurningDir("idle");
         px.set(-W);
         py.set(H);
@@ -632,8 +649,11 @@ export function BookPageCurl({
       }
     } else if (state.mode === "next") {
       if (x < W * OPEN_THRESHOLD) {
+        const nextIdx = Math.min(total - 1, pageIndex + 1);
+        setFromIndex(pageIndex);
+        setPageIndex(nextIdx);
+        playPageTurnSound();
         moveCorner([-W, H], reduce ? tween : turnEase, undefined, () => {
-          setPageIndex((p) => Math.min(total - 1, p + 1));
           setTurningDir("idle");
           px.set(-W);
           py.set(H);
@@ -647,8 +667,11 @@ export function BookPageCurl({
       }
     } else if (state.mode === "prev") {
       if (x > -W * OPEN_THRESHOLD) {
+        const prevIdx = Math.max(0, pageIndex - 1);
+        setFromIndex(pageIndex);
+        setPageIndex(prevIdx);
+        playPageTurnSound();
         moveCorner([W, H], reduce ? tween : turnEase, undefined, () => {
-          setPageIndex((p) => Math.max(0, p - 1));
           setTurningDir("idle");
           px.set(-W);
           py.set(H);
@@ -689,31 +712,33 @@ export function BookPageCurl({
 
   if (total === 0) return null;
 
-  const leftBaseItem =
-    turningDir === "prev" && nextItem ? nextItem : currentItem;
-  const rightBaseItem =
-    turningDir === "next" && nextItem ? nextItem : currentItem;
+  const leftBaseItem = currentItem;
+  const rightBaseItem = turningDir === "prev" ? fromItem : currentItem;
 
   const sheetFrontItem =
     turningDir === "next"
+      ? fromItem
+      : turningDir === "prev"
       ? currentItem
-      : turningDir === "prev" && nextItem
-      ? nextItem
       : null;
 
   const sheetBackItem =
-    turningDir === "next" && nextItem
-      ? nextItem
-      : turningDir === "prev"
+    turningDir === "next"
       ? currentItem
+      : turningDir === "prev"
+      ? fromItem
       : currentItem;
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-4 overflow-x-clip py-2">
-      {/* Real 2-page 3D BookPageCurl across all screen sizes */}
+    <div
+      ref={outerRef}
+      className="flex w-screen flex-col items-center justify-center gap-4 overflow-visible py-2"
+      style={{ marginInline: "calc(50% - 50vw)" }}
+    >
+      {/* Real 2-page 3D BookPageCurl sized dynamically to fit every viewport cleanly */}
       <div
-        className="flex w-screen justify-center overflow-visible"
-        style={{ marginInline: "calc(50% - 50vw)" }}
+        className="flex w-full justify-center overflow-visible"
+        style={{ height: Math.round(H * bookScale) + 12 }}
       >
         <div
           ref={stageRef}
@@ -728,8 +753,13 @@ export function BookPageCurl({
           onPointerEnter={(event) => handleHover(event, true)}
           onPointerLeave={(event) => handleHover(event, false)}
           onKeyDown={handleKeyDown}
-          style={{ width: W * 2, height: H }}
-          className="relative shrink-0 origin-top scale-[0.41] cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing sm:scale-[0.68] md:scale-[0.82] lg:scale-100"
+          style={{
+            width: W * 2,
+            height: H,
+            transform: `scale(${bookScale})`,
+            transformOrigin: "top center",
+          }}
+          className="relative shrink-0 cursor-grab touch-none rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background active:cursor-grabbing"
         >
           <motion.div style={{ x: shift }} className="absolute inset-0">
             {/* Left base page — only mounted when open & not mid-cover-curl so cover unfolds seamlessly */}
@@ -835,7 +865,7 @@ export function BookPageCurl({
       {/* Controls & pagination */}
       <div
         dir={isRtl ? "rtl" : "ltr"}
-        className="-mt-[320px] flex flex-wrap items-center justify-center gap-3 sm:-mt-[175px] md:-mt-[95px] lg:mt-2"
+        className="flex flex-wrap items-center justify-center gap-3 pt-1"
       >
         {!isOpen ? (
           <button

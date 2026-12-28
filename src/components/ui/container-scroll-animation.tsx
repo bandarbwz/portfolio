@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { MotionValue, motion, useScroll, useTransform } from "framer-motion";
+import { MotionValue, motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export const ContainerScroll = ({
   titleComponent,
@@ -13,6 +13,11 @@ export const ContainerScroll = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 22,
+    mass: 0.4,
   });
   const [isMobile, setIsMobile] = React.useState(false);
 
@@ -31,10 +36,10 @@ export const ContainerScroll = ({
     return isMobile ? [0.8, 0.96] : [1.05, 1];
   };
 
-  const rotate = useTransform(scrollYProgress, [0, 1], isMobile ? [24, 0] : [20, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
+  const rotate = useTransform(smoothProgress, [0, 1], isMobile ? [24, 0] : [20, 0]);
+  const scale = useTransform(smoothProgress, [0, 1], scaleDimensions());
   const translate = useTransform(
-    scrollYProgress,
+    smoothProgress,
     [0, 1],
     isMobile ? [20, -64] : [0, -100]
   );
