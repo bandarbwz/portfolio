@@ -417,6 +417,24 @@ export function BookPageCurl({
   const currentItem = items[pageIndex] ?? items[0];
   const fromItem = items[fromIndex] ?? currentItem;
 
+  // Preload spread images once the book is opened so pages never appear blank mid-curl
+  useEffect(() => {
+    if (!isOpen) return;
+    const ordered: string[] = [];
+    for (let offset = 1; offset < items.length; offset++) {
+      const spread = items[(pageIndex + offset) % items.length];
+      if (!spread) continue;
+      for (const src of [...(spread.leftImages ?? []), ...(spread.rightImages ?? [])]) {
+        if (src && !ordered.includes(src)) ordered.push(src);
+      }
+    }
+    ordered.forEach((src) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = src;
+    });
+  }, [isOpen, pageIndex, items]);
+
   const stopAllAnims = () => {
     animRefs.current.px?.stop();
     animRefs.current.py?.stop();
@@ -435,15 +453,17 @@ export function BookPageCurl({
     target: Point,
     transition: ValueAnimationTransition<number>,
     liftY?: number,
-    onDone?: () => void
+    onDone?: () => void,
+    startFrom?: Point
   ) => {
     stopAllAnims();
     isAnimatingRef.current = true;
     const token = ++turnTokenRef.current;
-    const [x, y] = constrain(px.get(), py.get());
+    const [x, y] = startFrom ?? constrain(px.get(), py.get());
     px.set(x);
     py.set(y);
-    const a1 = animate(px, target[0], transition);
+    // Use explicit [start, target] keyframes so motion never short-circuits when start === prevTarget
+    const a1 = animate(px, [x, target[0]], transition);
     const a2 = animate(
       py,
       liftY === undefined ? [y, target[1]] : [y, liftY, target[1]],
@@ -462,8 +482,6 @@ export function BookPageCurl({
   const openBook = () => {
     if (isOpen || isAnimatingRef.current) return;
     playPageTurnSound();
-    px.set(W);
-    py.set(H);
     setTurningDir("cover");
     setIsOpen(true);
     moveCorner(
@@ -474,15 +492,14 @@ export function BookPageCurl({
         setTurningDir("idle");
         px.set(-W);
         py.set(H);
-      }
+      },
+      [W, H]
     );
   };
 
   const closeBook = () => {
     if (!isOpen || isAnimatingRef.current) return;
     playPageTurnSound();
-    px.set(-W);
-    py.set(H);
     setTurningDir("cover");
     animRefs.current.shift?.stop();
     animRefs.current.shift = animate(
@@ -500,7 +517,8 @@ export function BookPageCurl({
         setTurningDir("idle");
         px.set(W);
         py.set(H);
-      }
+      },
+      [-W, H]
     );
   };
 
@@ -515,8 +533,6 @@ export function BookPageCurl({
     playPageTurnSound();
     setFromIndex(prevIdx);
     setPageIndex(nextIdx);
-    px.set(W);
-    py.set(H);
     setTurningDir("next");
     moveCorner(
       [-W, H],
@@ -526,7 +542,8 @@ export function BookPageCurl({
         setTurningDir("idle");
         px.set(-W);
         py.set(H);
-      }
+      },
+      [W, H]
     );
   };
 
@@ -541,8 +558,6 @@ export function BookPageCurl({
     playPageTurnSound();
     setFromIndex(prevIdx);
     setPageIndex(targetIdx);
-    px.set(-W);
-    py.set(H);
     setTurningDir("prev");
     moveCorner(
       [W, H],
@@ -552,7 +567,8 @@ export function BookPageCurl({
         setTurningDir("idle");
         px.set(-W);
         py.set(H);
-      }
+      },
+      [-W, H]
     );
   };
 
