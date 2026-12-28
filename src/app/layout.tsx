@@ -17,9 +17,9 @@ const SITE_URL = "https://bandar-khaled.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Bandar Khaled Bawazir — Software Engineering & AI Portfolio",
+  title: "Bandar Khaled — Portfolio",
   description:
-    "Official portfolio of Bandar Khaled Bawazir — Software Engineering student, Data Science & AI developer, and 1st Place Winner at NMKKN AI Hackathon 2026.",
+    "Bandar Khaled | Software Engineering, Data Science — Portfolio",
   keywords: [
     "بندر خالد",
     "بندر خالد باوزير",
@@ -59,10 +59,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     url: SITE_URL,
-    siteName: "Bandar Khaled Bawazir",
-    title: "Bandar Khaled Bawazir — Software Engineering & AI Portfolio",
+    siteName: "Bandar Khaled",
+    title: "Bandar Khaled — Portfolio",
     description:
-      "Software Engineering, Data Science & AI Portfolio · 1st Place NMKKN AI Hackathon 2026.",
+      "Bandar Khaled | Software Engineering, Data Science — Portfolio",
     locale: "en_US",
     alternateLocale: ["ar_SA"],
     images: [
