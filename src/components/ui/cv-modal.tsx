@@ -71,12 +71,12 @@ export function CvModalHost() {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-[84vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-foreground/20 bg-background/65 text-foreground backdrop-blur-2xl backdrop-saturate-150 shadow-2xl"
+            className="relative flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-foreground/20 bg-background/65 text-foreground backdrop-blur-2xl backdrop-saturate-150 shadow-2xl sm:h-[84vh] sm:rounded-3xl"
           >
             {/* Top-right icon-only controls: Download, Share, Close */}
             <div
               dir="ltr"
-              className="flex items-center justify-end gap-2 border-b border-foreground/15 px-4 py-3"
+              className="flex items-center justify-end gap-2 border-b border-foreground/15 px-3 py-2.5 sm:px-4 sm:py-3"
             >
               <a
                 href={CV_PATH}
@@ -113,11 +113,18 @@ export function CvModalHost() {
               </button>
             </div>
 
-            <div className="relative flex-1 bg-transparent p-2 sm:p-4">
+            <div className="relative flex-1 overflow-y-auto bg-transparent p-2 sm:p-4">
+              {/* Mobile: full-width crisp WebP render so iOS/Android PDF iframe doesn't shrink */}
+              <img
+                src="/images/cv-page-1.webp"
+                alt="Bandar Bawazir CV"
+                className="block h-auto w-full rounded-xl border border-foreground/10 bg-white md:hidden"
+              />
+              {/* Desktop: interactive PDF viewer */}
               <iframe
                 src={`${CV_PATH}#view=FitH`}
                 title="Bandar Bawazir CV"
-                className="h-full w-full rounded-2xl border border-foreground/10 bg-white/90"
+                className="hidden h-full w-full rounded-2xl border border-foreground/10 bg-white/90 md:block"
               />
             </div>
           </motion.div>

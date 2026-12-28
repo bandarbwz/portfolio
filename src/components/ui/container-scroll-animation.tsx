@@ -107,7 +107,7 @@ export const Card = ({
         background:
           "linear-gradient(145deg, #d4d6db 0%, #7c7e84 22%, #b5b7bd 48%, #63656b 76%, #c8cacf 100%)",
       }}
-      className="relative z-10 mx-auto -mt-16 h-[38rem] w-full max-w-[330px] transform-gpu rounded-[46px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:-mt-12 md:h-[40rem] md:max-w-5xl md:rounded-[34px] md:p-[3px]"
+      className="relative z-10 mx-auto -mt-16 h-[38rem] w-[min(330px,calc(100vw-2.5rem))] transform-gpu rounded-[46px] p-[2.5px] will-change-transform [backface-visibility:hidden] md:-mt-12 md:h-[40rem] md:w-full md:max-w-5xl md:rounded-[34px] md:p-[3px]"
     >
       {/* Physical Hardware Buttons */}
       <span
