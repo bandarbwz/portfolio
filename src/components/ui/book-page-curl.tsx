@@ -358,6 +358,7 @@ export function BookPageCurl({
   const drag = useRef<DragState | null>(null);
   const interacted = useRef(false);
   const turnTokenRef = useRef(0);
+  const isAnimatingRef = useRef(false);
   const animRefs = useRef<{
     px?: AnimationPlaybackControlsWithThen;
     py?: AnimationPlaybackControlsWithThen;
@@ -421,6 +422,7 @@ export function BookPageCurl({
     onDone?: () => void
   ) => {
     stopAllAnims();
+    isAnimatingRef.current = true;
     const token = ++turnTokenRef.current;
     const [x, y] = constrain(px.get(), py.get());
     px.set(x);
@@ -435,13 +437,14 @@ export function BookPageCurl({
     animRefs.current.py = a2;
     a1.then(() => {
       if (turnTokenRef.current === token) {
+        isAnimatingRef.current = false;
         onDone?.();
       }
     });
   };
 
   const openBook = () => {
-    if (isOpen || turningDir !== "idle") return;
+    if (isOpen || isAnimatingRef.current) return;
     playPageTurnSound();
     px.set(W);
     py.set(H);
@@ -460,7 +463,7 @@ export function BookPageCurl({
   };
 
   const closeBook = () => {
-    if (!isOpen || turningDir !== "idle") return;
+    if (!isOpen || isAnimatingRef.current) return;
     playPageTurnSound();
     px.set(-W);
     py.set(H);
@@ -490,7 +493,7 @@ export function BookPageCurl({
       openBook();
       return;
     }
-    if (turningDir !== "idle" || pageIndex >= total - 1) return;
+    if (isAnimatingRef.current || pageIndex >= total - 1) return;
     const prevIdx = pageIndex;
     const nextIdx = Math.min(total - 1, prevIdx + 1);
     playPageTurnSound();
@@ -512,7 +515,7 @@ export function BookPageCurl({
   };
 
   const turnPrev = () => {
-    if (!isOpen || turningDir !== "idle") return;
+    if (!isOpen || isAnimatingRef.current) return;
     if (pageIndex === 0) {
       closeBook();
       return;
@@ -542,6 +545,7 @@ export function BookPageCurl({
     if (!stage) return;
     interacted.current = true;
     stopAllAnims();
+    isAnimatingRef.current = false;
     turnTokenRef.current++;
     stage.setPointerCapture(event.pointerId);
 
