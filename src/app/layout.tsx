@@ -13,7 +13,7 @@ import {
 } from "./fonts";
 import "./globals.css";
 
-const SITE_URL = "https://bandar-portfolio-mu.vercel.app";
+const SITE_URL = "https://bandar-khaled.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

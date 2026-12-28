@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://bandar-portfolio-mu.vercel.app";
+const BASE_URL = "https://bandar-khaled.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
