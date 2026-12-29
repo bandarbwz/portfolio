@@ -8,19 +8,37 @@ const PAGE_TURN_TRACKS = [
 let pageTurnIndex = 0;
 let activePageAudio: HTMLAudioElement | null = null;
 let activePhoneAudio: HTMLAudioElement | null = null;
+const cachedPageAudios: HTMLAudioElement[] = [];
+
+/** Preloads page-turn audio clips into memory so playback has zero network delay. */
+export function preloadPageTurnSounds(): void {
+  if (typeof window === "undefined" || cachedPageAudios.length > 0) return;
+  try {
+    for (const src of PAGE_TURN_TRACKS) {
+      const audio = new Audio(src);
+      audio.preload = "auto";
+      audio.volume = 0.75;
+      cachedPageAudios.push(audio);
+    }
+  } catch {
+    // Ignore audio errors
+  }
+}
 
 /** Plays a single real page-turn clip sliced from the book sound effect. */
 export function playPageTurnSound(): void {
   if (typeof window === "undefined") return;
   try {
+    preloadPageTurnSounds();
     if (activePageAudio) {
       activePageAudio.pause();
       activePageAudio.currentTime = 0;
     }
-    const src = PAGE_TURN_TRACKS[pageTurnIndex % PAGE_TURN_TRACKS.length];
+    const idx = pageTurnIndex % PAGE_TURN_TRACKS.length;
     pageTurnIndex += 1;
-    const audio = new Audio(src);
+    const audio = cachedPageAudios[idx] ?? new Audio(PAGE_TURN_TRACKS[idx]);
     audio.volume = 0.75;
+    audio.currentTime = 0;
     activePageAudio = audio;
     audio.play().catch(() => {});
   } catch {

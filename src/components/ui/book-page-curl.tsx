@@ -18,7 +18,7 @@ import {
   type ValueAnimationTransition,
 } from "motion/react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
-import { playPageTurnSound } from "@/lib/sounds";
+import { playPageTurnSound, preloadPageTurnSounds } from "@/lib/sounds";
 
 export interface BookSpreadItem {
   id: string;
@@ -211,7 +211,6 @@ function LeftImagePage({
         transform: "translateZ(0)",
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
-        contain: "layout paint",
       }}
       className="relative flex h-full w-full flex-col overflow-hidden rounded-l-2xl bg-surface p-5 ring-1 ring-border"
     >
@@ -232,7 +231,7 @@ function LeftImagePage({
           <img
             src={images[0]}
             alt={item.title}
-            decoding="sync"
+            decoding="async"
             loading="eager"
             className="max-h-full max-w-full rounded-2xl object-contain"
             draggable={false}
@@ -248,7 +247,7 @@ function LeftImagePage({
               <img
                 src={src}
                 alt={`${item.title} ${idx + 1}`}
-                decoding="sync"
+                decoding="async"
                 loading="eager"
                 className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
@@ -280,7 +279,6 @@ function RightTextPage({
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
         WebkitFontSmoothing: "antialiased",
-        contain: "layout paint",
       }}
       className="relative flex h-full w-full flex-col overflow-hidden rounded-r-2xl bg-surface p-6 ring-1 ring-border"
     >
@@ -325,7 +323,7 @@ function RightTextPage({
               <img
                 src={src}
                 alt={`${item.title} photo ${idx + 1}`}
-                decoding="sync"
+                decoding="async"
                 loading="eager"
                 className="max-h-full max-w-full rounded-2xl object-contain"
                 draggable={false}
@@ -375,6 +373,7 @@ export function BookPageCurl({
   const interacted = useRef(false);
   const turnTokenRef = useRef(0);
   const isAnimatingRef = useRef(false);
+  const preloadedImgsRef = useRef<HTMLImageElement[]>([]);
   const animRefs = useRef<{
     px?: AnimationPlaybackControlsWithThen;
     py?: AnimationPlaybackControlsWithThen;
@@ -417,23 +416,45 @@ export function BookPageCurl({
   const currentItem = items[pageIndex] ?? items[0];
   const fromItem = items[fromIndex] ?? currentItem;
 
-  // Preload spread images once the book is opened so pages never appear blank mid-curl
+  // Preload and decode all spread images & audio when book nears viewport so flaps never flash blank
   useEffect(() => {
-    if (!isOpen) return;
-    const ordered: string[] = [];
-    for (let offset = 1; offset < items.length; offset++) {
-      const spread = items[(pageIndex + offset) % items.length];
-      if (!spread) continue;
-      for (const src of [...(spread.leftImages ?? []), ...(spread.rightImages ?? [])]) {
-        if (src && !ordered.includes(src)) ordered.push(src);
+    const el = outerRef.current;
+    if (!el) return;
+    let started = false;
+    const warmCache = () => {
+      if (started) return;
+      started = true;
+      preloadPageTurnSounds();
+      const urls: string[] = [];
+      for (const spread of items) {
+        for (const src of [
+          ...(spread.leftImages ?? []),
+          ...(spread.rightImages ?? []),
+        ]) {
+          if (src && !urls.includes(src)) urls.push(src);
+        }
       }
-    }
-    ordered.forEach((src) => {
-      const img = new window.Image();
-      img.decoding = "async";
-      img.src = src;
-    });
-  }, [isOpen, pageIndex, items]);
+      preloadedImgsRef.current = urls.map((src) => {
+        const img = new window.Image();
+        img.decoding = "async";
+        img.src = src;
+        img.decode?.().catch(() => {});
+        return img;
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          warmCache();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [items]);
 
   const stopAllAnims = () => {
     animRefs.current.px?.stop();
@@ -505,7 +526,7 @@ export function BookPageCurl({
     animRefs.current.shift = animate(
       shift,
       -W / 2,
-      reduce ? tween : shiftSpring
+      reduce ? tween : turnEase
     );
     moveCorner(
       [W, H],
